@@ -2,18 +2,18 @@
   "evaluations": [
     {
       "confidence": "low",
-      "created_at": "2026-09-02T01:10:01.996436+00:00",
-      "data_snapshot": "2026-09-02",
+      "created_at": "2026-09-04T00:59:40.545151+00:00",
+      "data_snapshot": "2026-09-04",
       "direction": "insufficient_data",
       "drivers": [],
-      "forecast_id": "trend-quarter-2026-09-02",
+      "forecast_id": "trend-quarter-2026-09-04",
       "horizon": "quarter",
       "invalidation_conditions": [],
       "model_version": "rules-v1",
       "realized_result": {
         "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
+        "evaluated_at": "2026-12-04",
+        "value": -0.096218
       },
       "reason": "数据不足",
       "scenarios": [
@@ -35,71 +35,34 @@
       ],
       "status": "incorrect",
       "target": "combined_trend",
-      "target_date": "2026-12-02"
-    },
-    {
-      "confidence": "low",
-      "created_at": "2026-09-03T01:11:05.656981+00:00",
-      "data_snapshot": "2026-09-03",
-      "direction": "insufficient_data",
-      "drivers": [],
-      "forecast_id": "trend-quarter-2026-09-03",
-      "horizon": "quarter",
-      "invalidation_conditions": [],
-      "model_version": "rules-v1",
-      "realized_result": {
-        "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
-      },
-      "reason": "数据不足",
-      "scenarios": [
-        {
-          "description": "多空信号接近，趋势暂未确认。",
-          "direction": "neutral",
-          "name": "基准"
-        },
-        {
-          "description": "主题动量重新加速。",
-          "direction": "positive",
-          "name": "上行"
-        },
-        {
-          "description": "风险事件增加且市场广度收缩。",
-          "direction": "negative",
-          "name": "下行"
-        }
-      ],
-      "status": "incorrect",
-      "target": "combined_trend",
-      "target_date": "2026-12-03"
+      "target_date": "2026-12-04"
     },
     {
       "confidence": "high",
-      "created_at": "2026-11-02T01:15:11.202792+00:00",
-      "data_snapshot": "2026-11-02",
+      "created_at": "2026-11-04T01:53:16.845065+00:00",
+      "data_snapshot": "2026-11-04",
       "direction": "positive",
       "drivers": [
         {
-          "momentum": 0.477649,
+          "momentum": 0.390179,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "topic": "funding_ma"
         },
         {
-          "momentum": 0.282143,
+          "momentum": 0.359554,
           "name": "基础模型",
           "name_en": "Foundation models",
           "topic": "foundation_models"
         },
         {
-          "momentum": 0.167917,
+          "momentum": 0.150714,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "topic": "chips_compute"
         }
       ],
-      "forecast_id": "trend-month-2026-11-02",
+      "forecast_id": "trend-month-2026-11-04",
       "horizon": "month",
       "invalidation_conditions": [
         "数据覆盖率低于最低阈值",
@@ -108,8 +71,8 @@
       "model_version": "rules-v1",
       "realized_result": {
         "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
+        "evaluated_at": "2026-12-04",
+        "value": -0.096218
       },
       "reason": "规则模型",
       "scenarios": [
@@ -137,142 +100,12 @@
       ],
       "status": "incorrect",
       "target": "combined_trend",
-      "target_date": "2026-12-02"
+      "target_date": "2026-12-04"
     },
     {
       "confidence": "high",
-      "created_at": "2026-11-03T03:17:09.924981+00:00",
-      "data_snapshot": "2026-11-03",
-      "direction": "positive",
-      "drivers": [
-        {
-          "momentum": 0.289911,
-          "name": "融资与并购",
-          "name_en": "Funding & M&A",
-          "topic": "funding_ma"
-        },
-        {
-          "momentum": 0.271964,
-          "name": "基础模型",
-          "name_en": "Foundation models",
-          "topic": "foundation_models"
-        },
-        {
-          "momentum": 0.207143,
-          "name": "芯片与算力",
-          "name_en": "Chips & compute",
-          "topic": "chips_compute"
-        }
-      ],
-      "forecast_id": "trend-month-2026-11-03",
-      "horizon": "month",
-      "invalidation_conditions": [
-        "数据覆盖率低于最低阈值",
-        "主要驱动主题在下一周期明显降温"
-      ],
-      "model_version": "rules-v1",
-      "realized_result": {
-        "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
-      },
-      "reason": "规则模型",
-      "scenarios": [
-        {
-          "description": "主题动量与市场信号维持当前方向。",
-          "description_en": "Topic momentum and market signals hold their current direction.",
-          "direction": "positive",
-          "name": "基准",
-          "name_en": "Base case"
-        },
-        {
-          "description": "多源事件持续确认，风险偏好继续改善。",
-          "description_en": "More sources confirm the events and risk appetite keeps improving.",
-          "direction": "positive",
-          "name": "上行",
-          "name_en": "Upside"
-        },
-        {
-          "description": "热点退潮或宏观风险重新抬升。",
-          "description_en": "Hot topics fade or macro risk rises again.",
-          "direction": "negative",
-          "name": "下行",
-          "name_en": "Downside"
-        }
-      ],
-      "status": "incorrect",
-      "target": "combined_trend",
-      "target_date": "2026-12-03"
-    },
-    {
-      "confidence": "high",
-      "created_at": "2026-11-25T04:45:55.486785+00:00",
-      "data_snapshot": "2026-11-25",
-      "direction": "negative",
-      "drivers": [
-        {
-          "momentum": 0.0,
-          "name": "基础模型",
-          "name_en": "Foundation models",
-          "topic": "foundation_models"
-        },
-        {
-          "momentum": 0.0,
-          "name": "芯片与算力",
-          "name_en": "Chips & compute",
-          "topic": "chips_compute"
-        },
-        {
-          "momentum": 0.0,
-          "name": "AI 应用与商业化",
-          "name_en": "AI apps & business",
-          "topic": "applications"
-        }
-      ],
-      "forecast_id": "trend-week-2026-11-25",
-      "horizon": "week",
-      "invalidation_conditions": [
-        "数据覆盖率低于最低阈值",
-        "主要驱动主题在下一周期明显降温"
-      ],
-      "model_version": "rules-v1",
-      "realized_result": {
-        "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
-      },
-      "reason": "规则模型",
-      "scenarios": [
-        {
-          "description": "风险信号延续，市场偏向防御。",
-          "description_en": "Risk signals persist and markets stay defensive.",
-          "direction": "negative",
-          "name": "基准",
-          "name_en": "Base case"
-        },
-        {
-          "description": "流动性改善并出现新的产业催化。",
-          "description_en": "Liquidity improves and a new industry catalyst appears.",
-          "direction": "positive",
-          "name": "上行",
-          "name_en": "Upside"
-        },
-        {
-          "description": "波动率和负面事件同时上升。",
-          "description_en": "Volatility and negative events rise together.",
-          "direction": "negative",
-          "name": "下行",
-          "name_en": "Downside"
-        }
-      ],
-      "status": "correct",
-      "target": "combined_trend",
-      "target_date": "2026-12-02"
-    },
-    {
-      "confidence": "high",
-      "created_at": "2026-11-26T03:55:38.878956+00:00",
-      "data_snapshot": "2026-11-26",
+      "created_at": "2026-11-27T03:57:02.684555+00:00",
+      "data_snapshot": "2026-11-27",
       "direction": "positive",
       "drivers": [
         {
@@ -294,7 +127,7 @@
           "topic": "applications"
         }
       ],
-      "forecast_id": "trend-week-2026-11-26",
+      "forecast_id": "trend-week-2026-11-27",
       "horizon": "week",
       "invalidation_conditions": [
         "数据覆盖率低于最低阈值",
@@ -303,8 +136,8 @@
       "model_version": "rules-v1",
       "realized_result": {
         "direction": "negative",
-        "evaluated_at": "2026-12-03",
-        "value": -0.03465
+        "evaluated_at": "2026-12-04",
+        "value": -0.096218
       },
       "reason": "规则模型",
       "scenarios": [
@@ -332,14 +165,14 @@
       ],
       "status": "incorrect",
       "target": "combined_trend",
-      "target_date": "2026-12-03"
+      "target_date": "2026-12-04"
     }
   ],
   "forecasts": [
     {
       "confidence": "medium",
-      "created_at": "2026-12-02T17:12:08.157254+00:00",
-      "data_snapshot": "2026-12-03",
+      "created_at": "2026-12-03T21:20:03.004278+00:00",
+      "data_snapshot": "2026-12-04",
       "direction": "negative",
       "drivers": [
         {
@@ -361,7 +194,7 @@
           "topic": "applications"
         }
       ],
-      "forecast_id": "trend-week-2026-12-03",
+      "forecast_id": "trend-week-2026-12-04",
       "horizon": "week",
       "invalidation_conditions": [
         "数据覆盖率低于最低阈值",
@@ -395,34 +228,34 @@
       ],
       "status": "open",
       "target": "combined_trend",
-      "target_date": "2026-12-10"
+      "target_date": "2026-12-11"
     },
     {
       "confidence": "high",
-      "created_at": "2026-12-02T17:12:08.157292+00:00",
-      "data_snapshot": "2026-12-03",
+      "created_at": "2026-12-03T21:20:03.004321+00:00",
+      "data_snapshot": "2026-12-04",
       "direction": "negative",
       "drivers": [
         {
-          "momentum": -0.565238,
+          "momentum": -0.607738,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "topic": "funding_ma"
         },
         {
-          "momentum": -0.403393,
+          "momentum": -0.287232,
           "name": "基础模型",
           "name_en": "Foundation models",
           "topic": "foundation_models"
         },
         {
-          "momentum": 0.152827,
-          "name": "政策、安全与监管",
-          "name_en": "Policy, safety & regulation",
-          "topic": "policy_safety"
+          "momentum": 0.179821,
+          "name": "开源生态",
+          "name_en": "Open source",
+          "topic": "open_source"
         }
       ],
-      "forecast_id": "trend-month-2026-12-03",
+      "forecast_id": "trend-month-2026-12-04",
       "horizon": "month",
       "invalidation_conditions": [
         "数据覆盖率低于最低阈值",
@@ -456,34 +289,34 @@
       ],
       "status": "open",
       "target": "combined_trend",
-      "target_date": "2027-01-02"
+      "target_date": "2027-01-03"
     },
     {
       "confidence": "high",
-      "created_at": "2026-12-02T17:12:08.157305+00:00",
-      "data_snapshot": "2026-12-03",
+      "created_at": "2026-12-03T21:20:03.004343+00:00",
+      "data_snapshot": "2026-12-04",
       "direction": "negative",
       "drivers": [
         {
-          "momentum": -0.565238,
+          "momentum": -0.607738,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "topic": "funding_ma"
         },
         {
-          "momentum": -0.403393,
+          "momentum": -0.287232,
           "name": "基础模型",
           "name_en": "Foundation models",
           "topic": "foundation_models"
         },
         {
-          "momentum": 0.152827,
-          "name": "政策、安全与监管",
-          "name_en": "Policy, safety & regulation",
-          "topic": "policy_safety"
+          "momentum": 0.179821,
+          "name": "开源生态",
+          "name_en": "Open source",
+          "topic": "open_source"
         }
       ],
-      "forecast_id": "trend-quarter-2026-12-03",
+      "forecast_id": "trend-quarter-2026-12-04",
       "horizon": "quarter",
       "invalidation_conditions": [
         "数据覆盖率低于最低阈值",
@@ -517,15 +350,15 @@
       ],
       "status": "open",
       "target": "combined_trend",
-      "target_date": "2027-03-04"
+      "target_date": "2027-03-05"
     },
     {
       "confidence": "low",
-      "created_at": "2026-12-02T17:12:08.157314+00:00",
-      "data_snapshot": "2026-12-03",
+      "created_at": "2026-12-03T21:20:03.004359+00:00",
+      "data_snapshot": "2026-12-04",
       "direction": "insufficient_data",
       "drivers": [],
-      "forecast_id": "trend-year-2026-12-03",
+      "forecast_id": "trend-year-2026-12-04",
       "horizon": "year",
       "invalidation_conditions": [],
       "model_version": "rules-v1",
@@ -556,7 +389,7 @@
       ],
       "status": "open",
       "target": "combined_trend",
-      "target_date": "2027-12-03"
+      "target_date": "2027-12-04"
     }
   ],
   "periods": {
@@ -566,7 +399,7 @@
         "status": "ok",
         "warnings": []
       },
-      "end_date": "2026-12-03",
+      "end_date": "2026-12-04",
       "evidence": [
         {
           "date": "2026-11-30",
@@ -681,6 +514,36 @@
           ]
         },
         {
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "title": "未经修改的 748B DeepSeek-v4.1-Flash 在单张 RTX 4090 上运行",
+          "title_en": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+          "topics": [
+            "foundation_models"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling",
+          "title": "英伟达 CEO 黄仁勋：芯片走私源于供应链“漏洞”",
+          "title_en": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
+          "topics": [
+            "chips_compute"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "title": "MiniMax-M4：开放权重的原生多模态混合专家（MoE）模型",
+          "title_en": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+          "topics": [
+            "open_source"
+          ]
+        },
+        {
           "date": "2026-12-03",
           "importance": 8.0,
           "link": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
@@ -741,43 +604,12 @@
           "topics": [
             "unclassified"
           ]
-        },
-        {
-          "date": "2026-11-28",
-          "importance": 8.0,
-          "link": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
-          "title": "热门购物网站发现利用WebRTC的信用卡侧录脚本",
-          "title_en": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-          "topics": [
-            "policy_safety"
-          ]
-        },
-        {
-          "date": "2026-11-25",
-          "importance": 8.0,
-          "link": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-          "title": "GPT-6 模型展现出内在的蛋白质设计能力",
-          "title_en": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-          "topics": [
-            "foundation_models",
-            "policy_safety"
-          ]
-        },
-        {
-          "date": "2026-11-24",
-          "importance": 8.0,
-          "link": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes",
-          "title": "Anthropic推出Claude Ship，允许AI代理审查、修复并批准代码变更",
-          "title_en": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
-          "topics": [
-            "foundation_models"
-          ]
         }
       ],
       "market": {
-        "average_breadth": 0.442006,
-        "latest_momentum": -0.03465,
-        "momentum": -0.096636,
+        "average_breadth": 0.435737,
+        "latest_momentum": -0.096218,
+        "momentum": -0.099706,
         "news_risk": 0
       },
       "market_sessions": 29,
@@ -786,12 +618,6 @@
       "sample_days": 29,
       "schema_version": 1,
       "series": [
-        {
-          "coverage": 1.0,
-          "date": "2026-11-04",
-          "market": -0.00719,
-          "technology": 6.294999
-        },
         {
           "coverage": 1.0,
           "date": "2026-11-05",
@@ -959,65 +785,71 @@
           "date": "2026-12-03",
           "market": -0.03465,
           "technology": 4.82
+        },
+        {
+          "coverage": 1.0,
+          "date": "2026-12-04",
+          "market": -0.096218,
+          "technology": 5.35
         }
       ],
-      "start_date": "2026-11-04",
+      "start_date": "2026-11-05",
       "topics": {
         "applications": {
-          "activity": 10.724166,
-          "average_daily_activity": 0.369799,
-          "event_count": 31,
-          "momentum": -0.112173,
+          "activity": 11.149166,
+          "average_daily_activity": 0.384454,
+          "event_count": 32,
+          "momentum": -0.083512,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.43,
           "source_count_peak": 4
         },
         "chips_compute": {
-          "activity": 30.109166,
-          "average_daily_activity": 1.038247,
+          "activity": 30.660833,
+          "average_daily_activity": 1.05727,
           "event_count": 78,
-          "momentum": -0.040684,
+          "momentum": -0.123095,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 2.14,
           "source_count_peak": 5
         },
         "foundation_models": {
-          "activity": 34.2675,
-          "average_daily_activity": 1.181638,
-          "event_count": 87,
-          "momentum": -0.403393,
+          "activity": 33.2625,
+          "average_daily_activity": 1.146983,
+          "event_count": 84,
+          "momentum": -0.287232,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 2.47,
           "source_count_peak": 4
         },
         "funding_ma": {
-          "activity": 20.162499,
-          "average_daily_activity": 0.695259,
-          "event_count": 47,
-          "momentum": -0.565238,
+          "activity": 19.226666,
+          "average_daily_activity": 0.662988,
+          "event_count": 44,
+          "momentum": -0.607738,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "peak_daily_activity": 1.9275,
           "source_count_peak": 3
         },
         "open_source": {
-          "activity": 8.476666,
-          "average_daily_activity": 0.292299,
-          "event_count": 31,
-          "momentum": 0.051161,
+          "activity": 9.026666,
+          "average_daily_activity": 0.311264,
+          "event_count": 32,
+          "momentum": 0.179821,
           "name": "开源生态",
           "name_en": "Open source",
-          "peak_daily_activity": 0.9075,
+          "peak_daily_activity": 0.9625,
           "source_count_peak": 2
         },
         "policy_safety": {
-          "activity": 43.384999,
-          "average_daily_activity": 1.496034,
-          "event_count": 108,
-          "momentum": 0.152827,
+          "activity": 42.854166,
+          "average_daily_activity": 1.47773,
+          "event_count": 105,
+          "momentum": 0.11872,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 2.965,
@@ -1031,7 +863,7 @@
         "status": "ok",
         "warnings": []
       },
-      "end_date": "2026-12-03",
+      "end_date": "2026-12-04",
       "evidence": [
         {
           "date": "2026-11-03",
@@ -1112,16 +944,6 @@
           "title_en": "发现新的OpenAI智能体留言板",
           "topics": [
             "applications"
-          ]
-        },
-        {
-          "date": "2026-09-04",
-          "importance": 10.0,
-          "link": "https://techcrunch.com/2026/09/03/openai-launches-astra-its-powerful-and-controversial-new-model",
-          "title": "OpenAI发布Astra：强大且备受争议的新模型",
-          "title_en": "OpenAI发布Astra：强大且备受争议的新模型",
-          "topics": [
-            "policy_safety"
           ]
         },
         {
@@ -1235,12 +1057,22 @@
           "topics": [
             "funding_ma"
           ]
+        },
+        {
+          "date": "2026-11-03",
+          "importance": 9.0,
+          "link": "https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai",
+          "title": "Anthropic警告：已非常接近RSI能力，即AI自我构建",
+          "title_en": "Anthropic warns that it’s very close to RSI capability, aka self-building AI",
+          "topics": [
+            "unclassified"
+          ]
         }
       ],
       "market": {
-        "average_breadth": 0.443434,
-        "latest_momentum": -0.03465,
-        "momentum": -0.057666,
+        "average_breadth": 0.442424,
+        "latest_momentum": -0.096218,
+        "momentum": -0.058931,
         "news_risk": 0
       },
       "market_sessions": 90,
@@ -1249,12 +1081,6 @@
       "sample_days": 90,
       "schema_version": 1,
       "series": [
-        {
-          "coverage": 1.0,
-          "date": "2026-09-04",
-          "market": 0.01762,
-          "technology": 6.83
-        },
         {
           "coverage": 1.0,
           "date": "2026-09-05",
@@ -1788,65 +1614,71 @@
           "date": "2026-12-03",
           "market": -0.03465,
           "technology": 4.82
+        },
+        {
+          "coverage": 1.0,
+          "date": "2026-12-04",
+          "market": -0.096218,
+          "technology": 5.35
         }
       ],
-      "start_date": "2026-09-04",
+      "start_date": "2026-09-05",
       "topics": {
         "applications": {
-          "activity": 36.134166,
-          "average_daily_activity": 0.401491,
-          "event_count": 108,
-          "momentum": -0.112173,
+          "activity": 36.559166,
+          "average_daily_activity": 0.406213,
+          "event_count": 109,
+          "momentum": -0.083512,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.6225,
           "source_count_peak": 4
         },
         "chips_compute": {
-          "activity": 72.5525,
-          "average_daily_activity": 0.806139,
-          "event_count": 193,
-          "momentum": -0.040684,
+          "activity": 73.3175,
+          "average_daily_activity": 0.814639,
+          "event_count": 194,
+          "momentum": -0.123095,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 2.14,
           "source_count_peak": 5
         },
         "foundation_models": {
-          "activity": 123.2475,
-          "average_daily_activity": 1.369417,
-          "event_count": 314,
-          "momentum": -0.403393,
+          "activity": 122.165,
+          "average_daily_activity": 1.357389,
+          "event_count": 313,
+          "momentum": -0.287232,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 4.295,
           "source_count_peak": 6
         },
         "funding_ma": {
-          "activity": 52.099166,
-          "average_daily_activity": 0.57888,
-          "event_count": 128,
-          "momentum": -0.565238,
+          "activity": 50.781666,
+          "average_daily_activity": 0.564241,
+          "event_count": 125,
+          "momentum": -0.607738,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "peak_daily_activity": 1.9275,
           "source_count_peak": 5
         },
         "open_source": {
-          "activity": 27.873166,
-          "average_daily_activity": 0.309702,
-          "event_count": 91,
-          "momentum": 0.051161,
+          "activity": 28.070666,
+          "average_daily_activity": 0.311896,
+          "event_count": 92,
+          "momentum": 0.179821,
           "name": "开源生态",
           "name_en": "Open source",
           "peak_daily_activity": 1.045,
           "source_count_peak": 2
         },
         "policy_safety": {
-          "activity": 121.315999,
-          "average_daily_activity": 1.347956,
-          "event_count": 313,
-          "momentum": 0.152827,
+          "activity": 120.848499,
+          "average_daily_activity": 1.342761,
+          "event_count": 312,
+          "momentum": 0.11872,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 2.965,
@@ -1860,7 +1692,7 @@
         "status": "ok",
         "warnings": []
       },
-      "end_date": "2026-12-03",
+      "end_date": "2026-12-04",
       "evidence": [
         {
           "date": "2026-11-30",
@@ -1873,13 +1705,33 @@
           ]
         },
         {
-          "date": "2026-11-27",
-          "importance": 9.0,
-          "link": "https://techcrunch.com/2026/11/26/nvidia-hits-pause-on-chip-shipments-to-southeast-asia",
-          "title": "英伟达暂停向东南亚发货AI芯片",
-          "title_en": "Nvidia hits pause on chip shipments to Southeast Asia",
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+          "title": "未经修改的 748B DeepSeek-v4.1-Flash 在单张 RTX 4090 上运行",
+          "title_en": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+          "topics": [
+            "foundation_models"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling",
+          "title": "英伟达 CEO 黄仁勋：芯片走私源于供应链“漏洞”",
+          "title_en": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
           "topics": [
             "chips_compute"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "importance": 8.0,
+          "link": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "title": "MiniMax-M4：开放权重的原生多模态混合专家（MoE）模型",
+          "title_en": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+          "topics": [
+            "open_source"
           ]
         },
         {
@@ -1955,6 +1807,27 @@
           ]
         },
         {
+          "date": "2026-12-04",
+          "importance": 7.0,
+          "link": "https://openeurollm.eu/blog/prelude-announcement",
+          "title": "Prelude 9B：开源欧洲模型发布",
+          "title_en": "Prelude 9B open European model",
+          "topics": [
+            "foundation_models",
+            "open_source"
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "importance": 7.0,
+          "link": "https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security",
+          "title": "AI加密风险警告后比特币价格暴跌",
+          "title_en": "Bitcoin prices plunge after warnings of AI cryptography risks",
+          "topics": [
+            "policy_safety"
+          ]
+        },
+        {
           "date": "2026-12-03",
           "importance": 7.0,
           "link": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
@@ -2015,64 +1888,20 @@
           ]
         },
         {
-          "date": "2026-11-27",
-          "importance": 7.0,
-          "link": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant",
-          "title": "AI 智能体现已掌控 DeepMind 部分算力用于 Gemini 实验",
-          "title_en": "AI agents now control part of DeepMind's compute for Gemini experiments",
+          "date": "2026-12-04",
+          "importance": 6.0,
+          "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+          "title": "开源权重模型落后多少？",
+          "title_en": "How Far Behind Are Open-Weight Models?",
           "topics": [
-            "foundation_models",
-            "chips_compute",
-            "applications"
-          ]
-        },
-        {
-          "date": "2026-11-27",
-          "importance": 7.0,
-          "link": "https://devnull.land/amd-specific-llama-cpp",
-          "title": "llama.cpp出现AMD专用分支",
-          "title_en": "AMD-specific fork of llama.cpp",
-          "topics": [
-            "foundation_models",
-            "chips_compute",
             "open_source"
-          ]
-        },
-        {
-          "date": "2026-11-30",
-          "importance": 6.0,
-          "link": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
-          "title": "MIT 密码学工作坊设立“理解 Anthropic 成果”专题讨论",
-          "title_en": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
-          "topics": [
-            "unclassified"
-          ]
-        },
-        {
-          "date": "2026-11-29",
-          "importance": 6.0,
-          "link": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
-          "title": "Gmail“以他人身份发送”功能将于 2027 年 1 月终止",
-          "title_en": "Gmail \"Send as\" ends January 2027",
-          "topics": [
-            "unclassified"
-          ]
-        },
-        {
-          "date": "2026-11-27",
-          "importance": 6.0,
-          "link": "https://diseasescuredbyai.com",
-          "title": "网站追踪 AI 辅助治愈的疾病案例",
-          "title_en": "Tracking Diseases Cured by AI",
-          "topics": [
-            "unclassified"
           ]
         }
       ],
       "market": {
-        "average_breadth": 0.712121,
-        "latest_momentum": -0.03465,
-        "momentum": 0.210197,
+        "average_breadth": 0.651515,
+        "latest_momentum": -0.096218,
+        "momentum": 0.140332,
         "news_risk": 0
       },
       "market_sessions": 6,
@@ -2081,12 +1910,6 @@
       "sample_days": 6,
       "schema_version": 1,
       "series": [
-        {
-          "coverage": 1.0,
-          "date": "2026-11-27",
-          "market": 0.322971,
-          "technology": 4.45
-        },
         {
           "coverage": 1.0,
           "date": "2026-11-28",
@@ -2116,14 +1939,20 @@
           "date": "2026-12-03",
           "market": -0.03465,
           "technology": 4.82
+        },
+        {
+          "coverage": 1.0,
+          "date": "2026-12-04",
+          "market": -0.096218,
+          "technology": 5.35
         }
       ],
-      "start_date": "2026-11-27",
+      "start_date": "2026-11-28",
       "topics": {
         "applications": {
-          "activity": 1.703333,
-          "average_daily_activity": 0.283889,
-          "event_count": 5,
+          "activity": 1.575,
+          "average_daily_activity": 0.2625,
+          "event_count": 4,
           "momentum": 0.0,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
@@ -2131,9 +1960,9 @@
           "source_count_peak": 2
         },
         "chips_compute": {
-          "activity": 5.276667,
-          "average_daily_activity": 0.879444,
-          "event_count": 14,
+          "activity": 5.1125,
+          "average_daily_activity": 0.852083,
+          "event_count": 12,
           "momentum": 0.0,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
@@ -2141,13 +1970,13 @@
           "source_count_peak": 3
         },
         "foundation_models": {
-          "activity": 4.6325,
-          "average_daily_activity": 0.772083,
-          "event_count": 14,
+          "activity": 5.140833,
+          "average_daily_activity": 0.856805,
+          "event_count": 13,
           "momentum": 0.0,
           "name": "基础模型",
           "name_en": "Foundation models",
-          "peak_daily_activity": 1.193333,
+          "peak_daily_activity": 1.3975,
           "source_count_peak": 3
         },
         "funding_ma": {
@@ -2161,18 +1990,18 @@
           "source_count_peak": 1
         },
         "open_source": {
-          "activity": 2.374166,
-          "average_daily_activity": 0.395694,
-          "event_count": 9,
+          "activity": 2.933333,
+          "average_daily_activity": 0.488889,
+          "event_count": 10,
           "momentum": 0.0,
           "name": "开源生态",
           "name_en": "Open source",
-          "peak_daily_activity": 0.495,
+          "peak_daily_activity": 0.9625,
           "source_count_peak": 2
         },
         "policy_safety": {
-          "activity": 9.593333,
-          "average_daily_activity": 1.598889,
+          "activity": 9.718333,
+          "average_daily_activity": 1.619722,
           "event_count": 21,
           "momentum": 0.0,
           "name": "政策、安全与监管",
@@ -2184,14 +2013,14 @@
     },
     "year": {
       "data_quality": {
-        "ratio": 0.3151,
+        "ratio": 0.3178,
         "status": "partial",
         "warnings": [
-          "news coverage 115/274",
-          "market sessions 115/180"
+          "news coverage 116/274",
+          "market sessions 116/180"
         ]
       },
-      "end_date": "2026-12-03",
+      "end_date": "2026-12-04",
       "evidence": [
         {
           "date": "2026-11-03",
@@ -2398,15 +2227,15 @@
         }
       ],
       "market": {
-        "average_breadth": 0.44585,
-        "latest_momentum": -0.03465,
-        "momentum": -0.05022,
+        "average_breadth": 0.445141,
+        "latest_momentum": -0.096218,
+        "momentum": -0.050616,
         "news_risk": 0
       },
-      "market_sessions": 115,
-      "news_days": 115,
+      "market_sessions": 116,
+      "news_days": 116,
       "period": "year",
-      "sample_days": 115,
+      "sample_days": 116,
       "schema_version": 1,
       "series": [
         {
@@ -3098,35 +2927,41 @@
           "date": "2026-12-03",
           "market": -0.03465,
           "technology": 4.82
+        },
+        {
+          "coverage": 1.0,
+          "date": "2026-12-04",
+          "market": -0.096218,
+          "technology": 5.35
         }
       ],
-      "start_date": "2025-12-04",
+      "start_date": "2025-12-05",
       "topics": {
         "applications": {
-          "activity": 42.853332,
-          "average_daily_activity": 0.372638,
-          "event_count": 128,
-          "momentum": -0.112173,
+          "activity": 43.278332,
+          "average_daily_activity": 0.373089,
+          "event_count": 129,
+          "momentum": -0.083512,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.6225,
           "source_count_peak": 4
         },
         "chips_compute": {
-          "activity": 87.76,
-          "average_daily_activity": 0.76313,
-          "event_count": 231,
-          "momentum": -0.040684,
+          "activity": 88.865,
+          "average_daily_activity": 0.766078,
+          "event_count": 233,
+          "momentum": -0.123095,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 2.2525,
           "source_count_peak": 5
         },
         "foundation_models": {
-          "activity": 154.525,
-          "average_daily_activity": 1.343696,
-          "event_count": 397,
-          "momentum": -0.403393,
+          "activity": 155.9225,
+          "average_daily_activity": 1.344159,
+          "event_count": 400,
+          "momentum": -0.287232,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 4.295,
@@ -3134,29 +2969,29 @@
         },
         "funding_ma": {
           "activity": 68.017499,
-          "average_daily_activity": 0.591457,
+          "average_daily_activity": 0.586358,
           "event_count": 166,
-          "momentum": -0.565238,
+          "momentum": -0.607738,
           "name": "融资与并购",
           "name_en": "Funding & M&A",
           "peak_daily_activity": 1.955,
           "source_count_peak": 5
         },
         "open_source": {
-          "activity": 39.422333,
-          "average_daily_activity": 0.342803,
-          "event_count": 126,
-          "momentum": 0.051161,
+          "activity": 40.384833,
+          "average_daily_activity": 0.348145,
+          "event_count": 129,
+          "momentum": 0.179821,
           "name": "开源生态",
           "name_en": "Open source",
           "peak_daily_activity": 1.725,
           "source_count_peak": 4
         },
         "policy_safety": {
-          "activity": 149.454332,
-          "average_daily_activity": 1.299603,
-          "event_count": 392,
-          "momentum": 0.152827,
+          "activity": 150.914332,
+          "average_daily_activity": 1.300986,
+          "event_count": 395,
+          "momentum": 0.11872,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 2.965,
@@ -3173,820 +3008,854 @@
       "overall_ratio": 1.0
     },
     "data_warnings": [],
-    "date": "2026-12-03",
-    "generated_at": "2026-12-02T17:12:08.088792+00:00",
+    "date": "2026-12-04",
+    "generated_at": "2026-12-03T21:20:02.871103+00:00",
     "macro_events": [
       {
         "actual": "",
-        "consensus": "",
-        "country": "EUR",
-        "previous": "",
-        "title": "EUR ECB President Lagarde Speaks"
+        "consensus": "19.2K",
+        "country": "CAD",
+        "previous": "-4.7K",
+        "title": "CAD Employment Change"
       },
       {
         "actual": "",
-        "consensus": "54.6",
+        "consensus": "6.7%",
+        "country": "CAD",
+        "previous": "6.7%",
+        "title": "CAD Unemployment Rate"
+      },
+      {
+        "actual": "",
+        "consensus": "0.3%",
         "country": "USD",
-        "previous": "54.5",
-        "title": "USD ISM Services PMI"
+        "previous": "0.4%",
+        "title": "USD Average Hourly Earnings m/m"
+      },
+      {
+        "actual": "",
+        "consensus": "92K",
+        "country": "USD",
+        "previous": "165K",
+        "title": "USD Non-Farm Employment Change"
+      },
+      {
+        "actual": "",
+        "consensus": "4.1%",
+        "country": "USD",
+        "previous": "4.1%",
+        "title": "USD Unemployment Rate"
+      },
+      {
+        "actual": "",
+        "consensus": "53.4",
+        "country": "USD",
+        "previous": "51.0",
+        "title": "USD Prelim UoM Consumer Sentiment"
+      },
+      {
+        "actual": "",
+        "consensus": "",
+        "country": "USD",
+        "previous": "4.3%",
+        "title": "USD Prelim UoM Inflation Expectations"
       }
     ],
     "market_metrics": {
-      "breadth": 0.636364,
-      "cross_asset_momentum": -0.03465,
-      "liquidity": 835437352073.2,
-      "macro_event_count": 2,
+      "breadth": 0.363636,
+      "cross_asset_momentum": -0.096218,
+      "liquidity": 728719919026.6,
+      "macro_event_count": 7,
       "metric_version": "metric-v1",
       "news_risk": 0,
       "valid_quote_count": 11,
-      "volatility": 2.699896
+      "volatility": 0.217628
     },
     "market_quotes": [
       {
-        "amount": 835437352073.2,
-        "change_pct": 0.4,
+        "amount": 728719919026.6,
+        "change_pct": -0.1,
         "currency": "CNY",
         "is_stale": false,
         "market": "CN",
         "name": "上证指数",
         "observed_at": null,
-        "price": 3667.76,
+        "price": 3664.02,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "上证指数",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
-        "amount": 982838230519.6696,
-        "change_pct": 0.55,
+        "amount": 899550389525.6877,
+        "change_pct": -0.25,
         "currency": "CNY",
         "is_stale": false,
         "market": "CN",
         "name": "深证成指",
         "observed_at": null,
-        "price": 11062.43,
+        "price": 11035.2,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "深证成指",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
-        "amount": 491092992043.25,
-        "change_pct": 0.62,
+        "amount": 428140551523.28,
+        "change_pct": -0.8,
         "currency": "CNY",
         "is_stale": false,
         "market": "CN",
         "name": "创业板指",
         "observed_at": null,
-        "price": 2484.3,
+        "price": 2464.51,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "创业板指",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
-        "amount": 191516164096.0,
-        "change_pct": -0.6,
+        "amount": 174247723008.0,
+        "change_pct": -0.56,
         "currency": "USD",
         "is_stale": false,
         "market": "HK",
         "name": "恒生指数",
         "observed_at": null,
-        "price": 22663.35,
+        "price": 22536.62,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "恒生指数",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
-        "amount": 53435787776.0,
-        "change_pct": -1.3,
+        "amount": 47443948288.0,
+        "change_pct": -0.64,
         "currency": "USD",
         "is_stale": false,
         "market": "HK",
         "name": "恒生科技",
         "observed_at": null,
-        "price": 3540.35,
+        "price": 3517.81,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "恒生科技",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": 0.01,
+        "change_pct": 0.06,
         "currency": "USD",
         "is_stale": false,
         "market": "US",
         "name": "标普500",
         "observed_at": null,
-        "price": 7405.17,
+        "price": 7405.98,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "标普500",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": -0.56,
+        "change_pct": 0.34,
         "currency": "USD",
         "is_stale": false,
         "market": "US",
         "name": "纳斯达克",
         "observed_at": null,
-        "price": 24661.04,
+        "price": 24773.02,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "纳斯达克",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": 0.73,
+        "change_pct": -0.2,
         "currency": "USD",
         "is_stale": false,
         "market": "US",
         "name": "道琼斯",
         "observed_at": null,
-        "price": 51307.28,
+        "price": 51156.87,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "道琼斯",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": 0.94,
+        "change_pct": 2.15,
         "currency": "USD",
         "is_stale": false,
         "market": "GLOBAL",
         "name": "黄金",
         "observed_at": null,
-        "price": 3640.45,
+        "price": 3739.42,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "黄金",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": 0.14,
+        "change_pct": -3.18,
         "currency": "USD",
         "is_stale": false,
         "market": "GLOBAL",
         "name": "原油",
         "observed_at": null,
-        "price": 86.53,
+        "price": 84.22,
         "session_status": "unknown",
         "source": "eastmoney",
         "symbol": "原油",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       },
       {
         "amount": null,
-        "change_pct": -2.699896157840099,
+        "change_pct": 0.2176278563656295,
         "currency": "USD",
         "is_stale": false,
         "market": "GLOBAL",
         "name": "VIX",
         "observed_at": null,
-        "price": 18.74,
+        "price": 18.42,
         "session_status": "unknown",
         "source": "yahoo",
         "symbol": "VIX",
-        "trading_date": "2026-12-03"
+        "trading_date": "2026-12-04"
       }
     ],
     "news_signals": [
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "ad7d66a5b55df464ed8fd19421c3e035b7841dba",
-        "id": "d4e0fb67bcd5cf3afceac0b0247ecf869da4baa8",
+        "event_id": "a61e8f7b7b5eb368b4c5d50b0838f2f5a9684043",
+        "id": "c77d1193880997caec0b4b7b961d6faef8381ebb",
         "importance": 5.0,
-        "link": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html",
+        "link": "https://www.cnbc.com/2026/12/03/foundation-mike-leblanc-loan-dispute.html",
         "novelty": 1.0,
-        "published_at": "2026-12-02T17:07:07+00:00",
+        "published_at": "2026-12-03T21:03:24+00:00",
         "section": "market",
         "sentiment": 0.0,
         "source": "CNBC Markets",
         "source_ids": [
-          "d4e0fb67bcd5cf3afceac0b0247ecf869da4baa8",
-          "d4e0fb67bcd5cf3afceac0b0247ecf869da4baa8"
+          "c77d1193880997caec0b4b7b961d6faef8381ebb",
+          "c77d1193880997caec0b4b7b961d6faef8381ebb"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "美国商务部长卢特尼克将于12月17日赴参议院银行委员会接受笔录式问询。问询涉及他如何处理与英伟达CEO黄仁勋及该公司与Megaspeed关系相关的情报。",
-        "title": "美商务部长卢特尼克将于12月17日赴参议院银行委员会接受笔录式问询",
-        "title_en": "Commerce Sec. Lutnick will sit for ‘transcribed interview’ before Senate banking on Dec. 17",
+        "summary": "据消息人士透露，Foundation首席执行官Sankaet Pathak解雇了联合创始人Mike LeBlanc。此前LeBlanc要求Pathak偿还公司向其提供的460万美元贷款。",
+        "title": "机器人士兵初创公司Foundation首席执行官解雇联合创始人Mike LeBlanc",
+        "title_en": "Robot soldier startup Foundation CEO fires co-founder Mike LeBlanc after dispute over $4.6M loan",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "83d7fc50906b2d51dc24ada57db2f0e1eabb2f3b",
-        "id": "2cfebd304bab20db640e5791ecd33b3951192259",
+        "event_id": "b85acd2bd27fcb3ea326ccbd58b1e8ce4eed0888",
+        "id": "02fe27a1406a19078f3eec34207ae8e3ad9d8edd",
         "importance": 5.0,
-        "link": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-gtc.html",
+        "link": "https://www.cnbc.com/2026/12/03/trump-energy-permitting-bill.html",
         "novelty": 1.0,
-        "published_at": "2026-12-02T17:04:56+00:00",
+        "published_at": "2026-12-03T20:59:41+00:00",
         "section": "market",
         "sentiment": 0.0,
         "source": "CNBC Markets",
         "source_ids": [
-          "2cfebd304bab20db640e5791ecd33b3951192259",
-          "2cfebd304bab20db640e5791ecd33b3951192259"
+          "02fe27a1406a19078f3eec34207ae8e3ad9d8edd",
+          "02fe27a1406a19078f3eec34207ae8e3ad9d8edd"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "黄仁勋因在国会山作证而缺席GTC DC首日，随后在台上拿“被罢免”开玩笑，称自己大约两周没在英伟达。该玩笑呼应了他的缺席。",
-        "title": "黄仁勋在GTC DC台上调侃“被罢免”：我大约两周没在英伟达",
-        "title_en": "Huang jokes about his ouster on stage from GTC DC: ‘I missed Nvidia for like two weeks’",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "bba71b78a3a2636841d51a62f48b857d3faf1fbf",
-        "id": "d34106b09ab5a0bd364ffefae725571bc5fa7707",
-        "importance": 7.0,
-        "link": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T16:00:00+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "The Verge AI",
-        "source_ids": [
-          "d34106b09ab5a0bd364ffefae725571bc5fa7707"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "Meta 宣布新规，要求对逼真图像进行 AI 标注，并规定未清晰标注的逼真 AI 内容不得出现在 Instagram 和 Facebook 的推荐流中。",
-        "title": "Instagram 禁止“未标注的逼真 AI 内容”进入推荐",
-        "title_en": "Instagram bans ‘unlabeled realistic AI content’ from recommendations",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "ff206b56a73b036ec1cdc1fbdd17e8e1e379d110",
-        "id": "bf55831474d78237ad18a5b1cff81d0621a6eb60",
-        "importance": 8.0,
-        "link": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T14:35:00+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "TechCrunch AI",
-        "source_ids": [
-          "bf55831474d78237ad18a5b1cff81d0621a6eb60"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "OpenAI 为 ChatGPT Plus 用户上线名为 Dots 的智能体功能，并同步改版 ChatGPT 移动应用界面，新增 Dots 标签页以方便访问。",
-        "title": "OpenAI 向 ChatGPT Plus 用户推出 Dots 智能体",
-        "title_en": "OpenAI rolls out Dots agent to ChatGPT Plus",
-        "topics": [
-          "foundation_models",
-          "applications"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "63e4fd3f1c6706e5832b8d3aeefe2c02f5a4e141",
-        "id": "8c5d30bc595d65a855f05e117d67f58c961c2e17",
-        "importance": 8.0,
-        "link": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T14:00:00+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "TechCrunch AI",
-        "source_ids": [
-          "8c5d30bc595d65a855f05e117d67f58c961c2e17"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "Claude 成为 AWS 全托管 AI Factories 基础设施的一个选项，从而首次进入客户自有数据中心。这标志着 Anthropic 模型首次支持本地化部署。",
-        "title": "AWS 首次实现 Anthropic Claude 的本地部署",
-        "title_en": "AWS is making Anthropic Claude available on-premises for the first time",
-        "topics": [
-          "foundation_models",
-          "chips_compute"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "ab384416a9921d8689b70d6f55dcc3975654c7ba",
-        "id": "c1b0894fbc804d6ee4429083de06d191e0cb10c8",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0wNERXMU54anAya3FHbWRYSmg0ODN4VWJBcWpzbGhCSVV5NmNobm0yWk1VcWc5cEgyN3gza25SUG1uM0pWSFpwd3JIZzRxQnBLd1hj?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T12:21:09+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "第一财经",
-        "source_ids": [
-          "c1b0894fbc804d6ee4429083de06d191e0cb10c8",
-          "c1b0894fbc804d6ee4429083de06d191e0cb10c8"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "超达装备公告称，董事长等拟合计增持公司股份，金额区间为2000万元至4000万元，以传递信心。",
-        "title": "超达装备：董事长等拟合计2000万元—4000万元增持公司股份",
-        "title_en": "Chaoda Equipment: Chairman and Others Plan to Increase Shareholdings by RMB 20–40 Million in Total",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "9ad3c30af96fe65058988d5d190a864dcaa39274",
-        "id": "63013fdf849b0961ad17549910519fc5461f7727",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA1R21uUUNiTEI0bktWemMzcUFIdDNydUF4dWlKN1ZVdDJ4QllWX1V5VkpSekE3R3FoaU9kblJLQmVBaEFZTjZ4cFduY3FpTXNqb0htSm5EZ0g?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T10:36:12+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "界面新闻",
-        "source_ids": [
-          "63013fdf849b0961ad17549910519fc5461f7727",
-          "63013fdf849b0961ad17549910519fc5461f7727"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "报道称，车企现金流因频繁推出新车而被掏空，随着新规落地，部分车企正暂缓新车投放节奏以缓解压力。",
-        "title": "电厂 | 车企现金流被“频繁上新”掏空 借新规落地暂缓新车投放节奏",
-        "title_en": "Power Plant | Automakers' Cash Flow Drained by Frequent New Launches; New Rules Prompt Slower Model Rollout",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "568256e6606b948eb283deb853ce52d45ac94ae4",
-        "id": "632f9c39b5ec3c3acb86b64dfd5b3ab1228e02cf",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBZY0FvbXdVSEhTMnRNbUJ4bVZFS0pYTUNYUVNESWxCNlNxdGRBR3VfRG5SRTN6US1ZQ1p4WGlCdmF1eUhBSE93clNSak1fbEd5dTlJeWtIM3k?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T09:10:02+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "界面新闻",
-        "source_ids": [
-          "632f9c39b5ec3c3acb86b64dfd5b3ab1228e02cf",
-          "632f9c39b5ec3c3acb86b64dfd5b3ab1228e02cf"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "蔚来因投资长鑫科技使亏损收窄，公司计划明年力保毛利率稳定，显示其在成本与盈利之间寻求平衡。",
-        "title": "电厂｜投资长鑫科技致亏损收窄，蔚来明年力保毛利率稳定",
-        "title_en": "Power Plant | Investment in ChangXin Technology Narrows Losses; NIO Aims to Keep Gross Margin Stable Next Year",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "488a7947952353fda6b3ecc703815ebcea109f5a",
-        "id": "47823b23141e71c3cdac47553047702a8e15a95e",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE05TlR0c293UC0yUWZkbHFRdjU2WXhCS2NsM2xVekoxYURqWEVPTzl1SVRONkVkeHJMS2NpTzJYeVo5VWdOSlFWaDA2T2VpMXVNMVhrVg?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T09:08:58+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "第一财经",
-        "source_ids": [
-          "47823b23141e71c3cdac47553047702a8e15a95e",
-          "47823b23141e71c3cdac47553047702a8e15a95e"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "在“停摆”传闻后，追觅又有一家门店撤店；工作人员称北京已无直营店，但代理商表示供货和售后均正常。",
-        "title": "“停摆”传闻后 又一追觅门店撤店 工作人员称北京已无直营店 代理商：供货售后都正常 | 一探",
-        "title_en": "After 'Suspension' Rumors, Another Dreame Store Closes; Staff Say No Direct-Operated Stores Remain in Beijing, Agent Says Supply and After-Sales Normal",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "a85f368feb88f3591e809187b3807ed15ad199e3",
-        "id": "3f1b9d17615bbcd20439cf6eb16775c94a605d5c",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DVk9mQ0ZxMUFJVHRaclI2NlpoY1ZIREZRUjIxMGRQYTBOX2wyTVgybGM4TzByUUgxMUg0WHNmTkJjcm1VbGUtZTNLT2NhVFE1dno4VnNyd1JxU3hXTFlGX2Fn?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T09:03:34+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "财新",
-        "source_ids": [
-          "3f1b9d17615bbcd20439cf6eb16775c94a605d5c",
-          "3f1b9d17615bbcd20439cf6eb16775c94a605d5c"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "财新王喆指出，中国新经济指数继续刷新高点，劳动和资本投入同步上升，显示新经济部门扩张动能仍在。",
-        "title": "王喆：中国新经济指数续创新高，劳动和资本投入上升",
-        "title_en": "Wang Zhe: China New Economy Index Hits New High Again as Labor and Capital Inputs Rise",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "31ddf8e7d63dbe5f182564adac41e624fe480ab9",
-        "id": "486c975ac405aef083ced777d938d6485be1d5be",
-        "importance": 5.0,
-        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1CT1k1eEdrb21xaGI3SEFvWG9zclVWUjg0eWZXQlZTT2hQeDlCcmNDaGxPR0Rhb3Y4d3JDMTFDU0swRy1LZHFUU1p4aGtNa3Z4ajFZYmdlSGc5MzJoN2hTWFFR?oc=5",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T08:54:52+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "财新",
-        "source_ids": [
-          "486c975ac405aef083ced777d938d6485be1d5be",
-          "486c975ac405aef083ced777d938d6485be1d5be"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "财新火线评论梳理外界对巴菲特的看法从质疑其年事已高，转向关注其卸任与交班，并回顾其投资理念及市场影响。",
-        "title": "火线评论｜从“巴菲特老了”到“巴菲特走了”",
-        "title_en": "Frontline Commentary: From 'Buffett Is Old' to 'Buffett Is Leaving'",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "2f992345524e633341be7b211da5cad9b0528aa5",
-        "id": "15bdad2e162849afe11a2eb901d2132eea19e7b1",
-        "importance": 7.0,
-        "link": "https://deepmind.google/models/gemma/cellgemma",
-        "novelty": 1.0,
-        "published_at": "2026-12-02T08:41:23+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "Hacker News Best",
-        "source_ids": [
-          "15bdad2e162849afe11a2eb901d2132eea19e7b1"
-        ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "谷歌 DeepMind 发布 CellGemma 模型，目标是帮助加速新型癌症疗法的发现进程。该消息在技术社区引发较多讨论。",
-        "title": "CellGemma：旨在加速发现癌症新疗法的模型",
-        "title_en": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "c90c55aafb9ceb99107900ef9f02f60ce96e8a97",
-        "id": "4d2abafa8912315cc30705abc8fa56bf83138532",
-        "importance": 10.0,
-        "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-        "novelty": 1.0,
-        "published_at": "2026-12-01T23:04:12+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "Hacker News Best",
-        "source_ids": [
-          "4d2abafa8912315cc30705abc8fa56bf83138532"
-        ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "伯克希尔-哈撒韦官网发布公告，宣布沃伦·巴菲特去世，NBC新闻等多家媒体跟进报道。该消息在Hacker News上引发大量讨论，获得逾2000点关注和780条评论。",
-        "title": "沃伦·巴菲特去世",
-        "title_en": "Warren Buffett has died",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "a566b3b9d2227890051bc4e0f72d086695a18fe4",
-        "id": "ec929b59765655d2a618ee0c00d07292e0568f3e",
-        "importance": 7.0,
-        "link": "https://www.theverge.com/tech/1048416/google-ai-training-settings-search-history",
-        "novelty": 1.0,
-        "published_at": "2026-12-01T22:15:33+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "The Verge AI",
-        "source_ids": [
-          "ec929b59765655d2a618ee0c00d07292e0568f3e"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "谷歌推出新设置，用户可禁止其 AI 模型使用自己的活动数据进行训练，同时保留搜索历史。此举推翻了今年早前要求关闭“搜索服务历史”才能阻止 AI 训练的政策。",
-        "title": "谷歌允许用户退出 AI 训练而不必关闭搜索历史",
-        "title_en": "Google will allow you to opt out of AI training without losing your search history",
+        "summary": "特朗普签署《两党美国可负担性与就业法案》，旨在加快能源项目审批、简化环境审查流程。该法案在共和党控制的国会通过，并获得相当数量民主党议员支持。",
+        "title": "特朗普签署许可改革法案，加快能源项目审批并简化环境审查",
+        "title_en": "Trump signs permit reform law to speed energy projects, streamline environmental reviews",
         "topics": [
           "policy_safety"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "49020f92d96dbc783d91790ac7b100ea16099380",
-        "id": "9243b7c2dcaa250ae3936e006c0b72e77c9435f3",
+        "event_id": "4c1cc8d0da58986f2bfad04638acda59c8a9e60f",
+        "id": "68bf163bbab6a3dcc29fafb492c885a609c90879",
         "importance": 8.0,
-        "link": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year",
+        "link": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
         "novelty": 1.0,
-        "published_at": "2026-12-01T21:31:12+00:00",
+        "published_at": "2026-12-03T20:30:54+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Frontpage",
+        "source_ids": [
+          "68bf163bbab6a3dcc29fafb492c885a609c90879"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "有研究团队称在单张 RTX 4090 显卡上运行了未修改的 748B 参数 DeepSeek-v4.1-Flash 模型。该实验若成立，将大幅降低超大模型的硬件门槛，目前社区讨论规模尚小。",
+        "title": "未经修改的 748B DeepSeek-v4.1-Flash 在单张 RTX 4090 上运行",
+        "title_en": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+        "topics": [
+          "foundation_models"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "2e9c170b3c8eb49d4e11601d05dbe2dd9cf74009",
+        "id": "28ab320617eff310308b35269a3a9991fbe41516",
+        "importance": 8.0,
+        "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T19:52:11+00:00",
         "section": "ai",
         "sentiment": 0.0,
         "source": "TechCrunch AI",
         "source_ids": [
-          "9243b7c2dcaa250ae3936e006c0b72e77c9435f3"
+          "28ab320617eff310308b35269a3a9991fbe41516"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "SpaceX 与英伟达公布了马斯克未来 Starmind 星座项目的芯片配置方案。据报道，SpaceX 计划每年向太空发射价值约190亿美元的芯片。",
-        "title": "SpaceX 计划每年向太空发射价值190亿美元的芯片",
-        "title_en": "SpaceX is planning to launch $19 billion of chips into space every year",
+        "summary": "英伟达 CEO 黄仁勋在参议院听证会上作证称，若客户转售芯片，公司无法可靠追踪其流向，并将芯片走私归因于供应链“漏洞”。此番表态涉及出口管制的执行问题。",
+        "title": "英伟达 CEO 黄仁勋：芯片走私源于供应链“漏洞”",
+        "title_en": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
         "topics": [
           "chips_compute"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "1e02c9140dde3d44c32c04ee745083b781a6d56e",
-        "id": "9504de5d2f5142407c0ca3150f36aa44924e471b",
-        "importance": 8.0,
-        "link": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+        "event_id": "149e53bbfb532af74441ace81166dfb682739a7a",
+        "id": "50fb380fcd9190e2b3f7c889eefbedcd793b1c68",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9VZE9Bd3RrSE1HR3hRLTNNSjF3V0xtVW5HekRhbFYwR1NYVGoxXzJTLWhMWUNaOXBKV1YzOEpNcVRVb2RBUndHbFkzdFBnYXZCdjlFVENpZ2hmM0lUVGdMUmRR?oc=5",
         "novelty": 1.0,
-        "published_at": "2026-12-01T20:45:10+00:00",
-        "section": "ai",
+        "published_at": "2026-12-03T19:30:00+00:00",
+        "section": "market",
         "sentiment": 0.0,
-        "source": "The Verge AI",
+        "source": "财新",
         "source_ids": [
-          "9504de5d2f5142407c0ca3150f36aa44924e471b"
+          "50fb380fcd9190e2b3f7c889eefbedcd793b1c68",
+          "50fb380fcd9190e2b3f7c889eefbedcd793b1c68"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "据 Business Insider 报道，谷歌计划把搜索打造成“个人知识代理”，能了解用户兴趣并代替用户采取行动。搜索负责人 Liz Reid 在面向2027年及以后的内部路线图中提出，要“根本改变人们对谷歌搜索的认知”。",
-        "title": "谷歌据报拟以 AI “根本性转变”搜索业务",
-        "title_en": "Google reportedly plans to ‘fundamentally shift’ Search with AI",
+        "summary": "财新“大西洋观察”从三重维度解读西班牙选举，关注其对国内政局、欧洲政治版图以及西班牙对外关系的影响。",
+        "title": "大西洋观察｜西班牙选举的三重意义",
+        "title_en": "Atlantic Observer: The Triple Significance of Spain's Election",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "6c2d380484736182c79b74e74e05b4f6a1fc8bb1",
-        "id": "f0d8b04b84c8ed9de2014b05ec527f8664d8852f",
-        "importance": 6.0,
-        "link": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+        "event_id": "8a133ed56c13cac9b495e25e8d67b56ffd55cc62",
+        "id": "cecbd2131dbdc6bdc6667df7dc1c2dc2c9cdf29b",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1uSS1JdDVmT1UtVGFCZkhvNFRtVnlBRWlkdXNueXVHUHRjUGNSNnRZU29ydUJxdnd1dFotN3ZXeXYxQ00yUVNuVEFyakZabnlQdXpzSA?oc=5",
         "novelty": 1.0,
-        "published_at": "2026-12-01T19:07:37+00:00",
-        "section": "ai",
+        "published_at": "2026-12-03T18:38:04+00:00",
+        "section": "market",
         "sentiment": 0.0,
-        "source": "Hacker News Best",
+        "source": "第一财经",
         "source_ids": [
-          "f0d8b04b84c8ed9de2014b05ec527f8664d8852f"
+          "cecbd2131dbdc6bdc6667df7dc1c2dc2c9cdf29b",
+          "cecbd2131dbdc6bdc6667df7dc1c2dc2c9cdf29b"
         ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "Bluesky 所基于的 AT 协议宣布 Spaces 进入公开测试，为网络加入私有数据支持。该功能允许数据在不公开可见的情况下存储与共享，被视为去中心化社交生态的重要扩展。",
-        "title": "ATProto 的私有数据协议进入测试阶段",
-        "title_en": "ATProto's private data protocol is now in beta",
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "猪肉消费旺季未能提振价格，猪价一度跌至4.1元/斤，养殖户每卖一头猪亏损约500元。市场关注春节行情能否带来反弹。",
+        "title": "旺季失灵：猪价一度跌至4.1元/斤，养猪户每头亏500元",
+        "title_en": "Peak Season Fails: Pig Prices Fall to RMB4.1 per Jin, Farmers Lose RMB500 per Head",
         "topics": [
-          "chips_compute"
+          "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "9b97e973bac9d5e8819c17c7e25e8b82cc5a5643",
-        "id": "982c31265ae3000ceadb3a5138457e63c598d012",
-        "importance": 9.0,
-        "link": "https://www.aboutamazon.com/amazon-ergo",
+        "event_id": "0fbef6a46e88da9137d308b2b7d3d0b21e333472",
+        "id": "27013ee30fa14ffde4ca5f4dd6237426b76d074a",
+        "importance": 7.0,
+        "link": "https://openeurollm.eu/blog/prelude-announcement",
         "novelty": 1.0,
-        "published_at": "2026-12-01T17:52:30+00:00",
+        "published_at": "2026-12-03T17:32:51+00:00",
         "section": "ai",
         "sentiment": 0.0,
         "source": "Hacker News Best",
         "source_ids": [
-          "982c31265ae3000ceadb3a5138457e63c598d012"
+          "27013ee30fa14ffde4ca5f4dd6237426b76d074a"
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "亚马逊推出其首个开放权重模型 Ergo，主打推理速度快、成本低，并已在 Hugging Face 上线。该模型发布在技术社区获得高度关注。",
-        "title": "亚马逊发布 Ergo：一款快速、高性价比的开源权重模型",
-        "title_en": "Amazon Ergo: A fast, cost-effective open-weights model",
+        "summary": "欧洲开源大模型项目 Prelude 宣布推出 9B 参数模型，相关博客与讨论在技术社区引发关注。该发布被视为欧洲在开放权重模型领域的一次新尝试。",
+        "title": "Prelude 9B：开源欧洲模型发布",
+        "title_en": "Prelude 9B open European model",
+        "topics": [
+          "foundation_models",
+          "open_source"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "ee51a4f90325d5a12f3d1422db631f64895899e3",
+        "id": "e320273d07e810e569a02aab79845e3c1d9a3a37",
+        "importance": 6.0,
+        "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T16:22:57+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "e320273d07e810e569a02aab79845e3c1d9a3a37"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "Sebastian Raschka 撰文评估开放权重模型与闭源前沿模型之间的性能差距。文章结合近期基准与架构进展，讨论开源模型追赶的速度与局限。",
+        "title": "开源权重模型落后多少？",
+        "title_en": "How Far Behind Are Open-Weight Models?",
         "topics": [
           "open_source"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "f416f18137cb0b877743e3ff9bae38c64c44e71c",
-        "id": "60ac92a8e32976f595308ea3f090107f84accd5c",
+        "event_id": "75313953f50a563290c0c08d4476b2c05f312854",
+        "id": "386f9e1a00807ab0ccbfc1f804ec039d9ac24c5a",
+        "importance": 8.0,
+        "link": "https://github.com/MiniMax-AI/MiniMax-M4",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T15:52:34+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Frontpage",
+        "source_ids": [
+          "386f9e1a00807ab0ccbfc1f804ec039d9ac24c5a"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "MiniMax 在 GitHub 发布 M4 模型，为开放权重的原生多模态混合专家（MoE）架构。该消息在技术社区引发关注，讨论热度较高。",
+        "title": "MiniMax-M4：开放权重的原生多模态混合专家（MoE）模型",
+        "title_en": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts (MoE) model",
+        "topics": [
+          "open_source"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "dc8bb76e771e2b7d0261b2a9d572c08e91d22ff0",
+        "id": "79ba6ee54a20a2fafb49bf1eb1d11d833589112a",
         "importance": 7.0,
-        "link": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066",
+        "link": "https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security",
         "novelty": 1.0,
-        "published_at": "2026-12-01T17:09:12+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "Hacker News Best",
-        "source_ids": [
-          "60ac92a8e32976f595308ea3f090107f84accd5c"
-        ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "英国演员迈克尔·凯恩去世，BBC、《卫报》与《纽约时报》等媒体均作了报道。他是影坛标志性人物，曾两度获得奥斯卡奖。",
-        "title": "演员迈克尔·凯恩去世",
-        "title_en": "Michael Caine has died",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "e31ccfe4eec6307af89a693cc0aa82abd3b1705e",
-        "id": "224096a5afab3620eb29c9eec18ee654132aa99c",
-        "importance": 6.0,
-        "link": "https://astral.sh/blog/ty-1.0",
-        "novelty": 1.0,
-        "published_at": "2026-12-01T16:55:20+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "Hacker News Best",
-        "source_ids": [
-          "224096a5afab3620eb29c9eec18ee654132aa99c"
-        ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "Astral 发布 Ty 1.0，这是一款用 Rust 编写的高速 Python 类型检查器与语言服务器，现已推出稳定版本。该项目旨在为 Python 开发者提供更快的类型检查体验。",
-        "title": "Ty 1.0 发布：快速的 Python 类型检查器与语言服务器",
-        "title_en": "Ty 1.0: Fast Python type checker and language server",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "4884f95cd1a9f7d4cb194c4c8e5d9270f655bbc3",
-        "id": "7407e5910cc4fc2ded8239a0c5d2be40d560fe2c",
-        "importance": 9.0,
-        "link": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress",
-        "novelty": 1.0,
-        "published_at": "2026-12-01T15:21:28+00:00",
+        "published_at": "2026-12-03T15:16:24+00:00",
         "section": "ai",
         "sentiment": 0.0,
         "source": "The Verge AI",
         "source_ids": [
-          "7407e5910cc4fc2ded8239a0c5d2be40d560fe2c"
+          "79ba6ee54a20a2fafb49bf1eb1d11d833589112a"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "英伟达CEO黄仁勋在国会作证时表示，在与 Alice Huang 的交往中“并不认为”她是间谍或中方人员。他承认自己“犯了严重错误”，议员将就其与 Megaspeed 前高管关系引发的国家安全疑虑提出质询。",
-        "title": "黄仁勋国会作证开场白：“我犯了严重错误”",
-        "title_en": "Read Jensen Huang’s opening remarks to Congress: ‘I made serious mistakes’",
+        "summary": "亚马逊、Anthropic、苹果、谷歌、OpenAI、微软、Cloudflare 与甲骨文表态支持政府关于迁移至后量子加密系统的指引后，比特币价格跌至约5.2万美元，为2024年9月以来最低。相关警告提及未公开的 AI 安全风险。",
+        "title": "AI加密风险警告后比特币价格暴跌",
+        "title_en": "Bitcoin prices plunge after warnings of AI cryptography risks",
         "topics": [
           "policy_safety"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "bf58ab913b9ed7cae32c63a9d60515523a79400d",
-        "id": "297c6a54c35e268b5bfd6a034708c10d194aef98",
-        "importance": 6.0,
-        "link": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads",
+        "event_id": "3c1b1f463f1d7de05ae1133ac3df80aab17ba743",
+        "id": "be08b5a8e56ad7fc4b2ce1be3793c2640c6dfd10",
+        "importance": 7.0,
+        "link": "https://www.wsj.com/economy/jobs/american-workers-gross-domestic-income-73176236",
         "novelty": 1.0,
-        "published_at": "2026-12-01T13:36:15+00:00",
+        "published_at": "2026-12-03T13:25:18+00:00",
         "section": "ai",
         "sentiment": 0.0,
         "source": "Hacker News Best",
         "source_ids": [
-          "297c6a54c35e268b5bfd6a034708c10d194aef98"
+          "be08b5a8e56ad7fc4b2ce1be3793c2640c6dfd10"
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "有开发者披露，多款假冒 Meta Ads Manager 的应用通过了苹果 App Store 审核，其中两款还成为苹果搜索广告的置顶结果。此事引发外界对应用商店审核流程与广告投放把关的质疑。",
-        "title": "假冒 Meta Ads Manager 应用通过 App Store 审核，其中两款曾位居苹果广告榜首",
-        "title_en": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+        "summary": "《华尔街日报》报道，美国劳动者在国民收入中的份额已跌破50%，反映劳动与资本分配格局的长期变化。相关数据再次引发对工资增长、生产率与不平等的讨论。",
+        "title": "美国劳动者在经济总量中的份额降至50%以下",
+        "title_en": "Workers' share of economic pie has slid to less than 50%",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-02T17:12:08.088792+00:00",
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "396d592adbd838787272f12b665b2986f3ccc9c8",
-        "id": "ab55ebcb78ed05718392f297560229ad89eda374",
-        "importance": 7.0,
-        "link": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually",
+        "event_id": "279b8b87663ca16400e93fc846bbc1c8898eec3f",
+        "id": "a32de3da78d3cf753238cba0a1747d57484b072e",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE02UmxjVXlHam1LTGVTX1FDVWtCWkJQR1ZJakNKekdrUkR0UWJkek5ZTUpqYmhNZVhGZW1ZV2IzUGdCXzNGSjlDSXAxTkNCSUswNVAw?oc=5",
         "novelty": 1.0,
-        "published_at": "2026-12-01T10:25:16+00:00",
-        "section": "ai",
+        "published_at": "2026-12-03T13:11:31+00:00",
+        "section": "market",
         "sentiment": 0.0,
-        "source": "MIT Technology Review AI",
+        "source": "第一财经",
         "source_ids": [
-          "ab55ebcb78ed05718392f297560229ad89eda374"
+          "a32de3da78d3cf753238cba0a1747d57484b072e",
+          "a32de3da78d3cf753238cba0a1747d57484b072e"
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "Anthropic 公布了一类密码学的新进展，可能影响用于抵御量子计算机攻击的加密算法设计。在 AI 与安全研究者连日猜测“重磅突破”后，这一消息反而让不少人松了口气。",
-        "title": "Anthropic 的“重磅”密码学突破其实影响有限",
-        "title_en": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+        "summary": "能科科技计划以1800万元至2200万元增持公司股份，向市场传递对公司发展的信心。",
+        "title": "能科科技：拟1800万元—2200万元增持公司股份",
+        "title_en": "Nengke Technology Plans RMB18-22 Million Share Purchase",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "4a55d17835c1d79d2ab602f0040f5710869e798f",
+        "id": "0dc367d2ca923b3c43adf2a685633f5a5b74b0d4",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1HMkF1RHNYN3BKaE1NT0gxcnVxcExkWGFQRWh0N2oxdVl0ZWRaZTkyYXFZX0pLNi1UTUFWUy1aRnJKUnZ4MUlwSFVHUkdTRFBMLUlBWE5zVXI?oc=5",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T13:07:50+00:00",
+        "section": "market",
+        "sentiment": 0.0,
+        "source": "界面新闻",
+        "source_ids": [
+          "0dc367d2ca923b3c43adf2a685633f5a5b74b0d4",
+          "0dc367d2ca923b3c43adf2a685633f5a5b74b0d4"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "FDE（前线部署工程师）模式在中国受到关注，但行业仍处早期，人才、流程与商业模式尚不成熟，市场呈现热度高、秩序乱的特点。",
+        "title": "FDE在中国：很热、很早、很乱",
+        "title_en": "FDE in China: Hot, Early and Chaotic",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "ddb02e24c03b918bb81fff3322a4edc1e6b3eacd",
+        "id": "81b772761ea6f931f7372378fd08ff6690bdcd8f",
+        "importance": 8.0,
+        "link": "https://blog.cloudflare.com/project-quantum-leap",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T12:26:38+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "81b772761ea6f931f7372378fd08ff6690bdcd8f"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "Cloudflare 宣布将通过“量子跃迁”项目，在 2027 年全面转向后量子密码学。此举意在应对未来量子计算对现有加密体系的潜在威胁。",
+        "title": "Cloudflare 将于 2027 年全面实现后量子加密",
+        "title_en": "Cloudflare will be fully post-quantum in 2027",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "8eb5e31196fcc18c394260fb8b33cbfbd7864dd7",
+        "id": "81755761396b0fa3a466ad1b95464430a78fb6e8",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBSdGlOd0Y1ck1CSWhRc0xKUTc3V1YzQVdkeW9WN09sTC01TVJzd1Z6UFJYZFk0TWFIaHlUYjdCQVZZZTVNeGNEeTNYMWw3M1RCMzltQ20zR2VUTkZXRXBXelhWV0c?oc=5",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T12:11:00+00:00",
+        "section": "market",
+        "sentiment": 0.0,
+        "source": "财新",
+        "source_ids": [
+          "81755761396b0fa3a466ad1b95464430a78fb6e8",
+          "81755761396b0fa3a466ad1b95464430a78fb6e8"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "小鹏汇天与印尼鹰航达成合作，推动飞行汽车在印尼商业化，最快2028年落地。合作预计涉及适航、运营与市场拓展等环节。",
+        "title": "小鹏汇天与鹰航合作 飞行汽车最快2028年印尼商业化落地",
+        "title_en": "XPeng AeroHT and Garuda Indonesia Partner; Flying Cars Could Commercialize in Indonesia by 2028",
+        "topics": [
+          "applications"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "305297ec6b3d7e53371465848a54304f9e72e893",
+        "id": "ae324c95215765ef80cd88ac50d3fb14c864806b",
+        "importance": 5.0,
+        "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9wUGpGNmhfN0pBTlI5anMzV3RiVEd3aVM2OEhQci1JUjQzeHkzMGt5LVl6ZGRLVk95NzlERnZ4LTJhZVA2YmhaYVFLUHJEdVF5RUhMLWFHUWE?oc=5",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T10:57:24+00:00",
+        "section": "market",
+        "sentiment": 0.0,
+        "source": "界面新闻",
+        "source_ids": [
+          "ae324c95215765ef80cd88ac50d3fb14c864806b",
+          "ae324c95215765ef80cd88ac50d3fb14c864806b"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "算力需求快速增长推高数据中心用电，电网扩容和接入速度难以匹配，成为项目落地瓶颈。文章分析电力供应、并网与区域布局等制约。",
+        "title": "算力狂飙、电网难追：数据中心用电瓶颈何在？",
+        "title_en": "Computing Power Surges, Grids Lag: Where Are Data Centers' Power Bottlenecks?",
+        "topics": [
+          "chips_compute"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "ed5e809644a17e6a3e9c116f2c2795f553b20c18",
+        "id": "73df32e1d00440563af043b4db47b0839f4b6335",
+        "importance": 7.0,
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T10:28:30+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "The Verge AI",
+        "source_ids": [
+          "73df32e1d00440563af043b4db47b0839f4b6335"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "美国八家主要科技公司发表联合声明，呼吁各机构尽快在系统中采用先进加密标准，并支持政府关于加强防护的指引。声明称此举是为应对 AI 带来的不断演变的威胁。",
+        "title": "Anthropic、OpenAI等呼吁紧急升级加密标准",
+        "title_en": "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "683b775e5361822a9cc31bbdb971ce221f665d0e",
+        "id": "dd8a18a033fe1d55248606b38684f2a36c82375c",
+        "importance": 7.0,
+        "link": "https://ai-killchain.airwars.org",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T08:18:38+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "dd8a18a033fe1d55248606b38684f2a36c82375c"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "调查机构 Airwars 发布专题，剖析 AI 技术如何嵌入从目标识别到打击决策的完整军事杀伤链。该项目梳理了这一流程各环节的技术、人员与问责问题。",
+        "title": "解析一条AI杀伤链",
+        "title_en": "Anatomy of an AI Kill Chain",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "1fcca12a8262dbbcd05b18dce48bc279453ba468",
+        "id": "97eeb16efc6f3bb58aa1dd101b9045238002c017",
+        "importance": 8.0,
+        "link": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "novelty": 1.0,
+        "published_at": "2026-12-03T03:58:00+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "97eeb16efc6f3bb58aa1dd101b9045238002c017"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "OpenAI 发布关于向后量子密码学过渡的联合声明，呼吁业界协同推进相关迁移工作。该声明在技术社区引发广泛讨论。",
+        "title": "关于向后量子密码学过渡的联合声明",
+        "title_en": "Joint statement on transition to post-quantum cryptography",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "6bcf18af2eabc797a9ba66cfbabd914966ec16b7",
+        "id": "de23576704ff34f866dfdb301764b8423b0bf33c",
+        "importance": 6.0,
+        "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+        "novelty": 1.0,
+        "published_at": "2026-12-02T20:28:54+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "de23576704ff34f866dfdb301764b8423b0bf33c"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "一篇评论文章主张，Anthropic 和 OpenAI 应对外发布其内部使用的最强模型，而非只公开较弱版本。文章认为，这种内部与外部的模型差距不利于外界评估与竞争。",
+        "title": "Anthropic 与 OpenAI 应公开其秘密内部模型",
+        "title_en": "Anthropic and OpenAI should release their secret internal models",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "db75bfa1456c97fc3c6ccc7cdea4e252120f9e56",
+        "id": "82acb73ac3eea3109d4213b5aac72631dee325ae",
+        "importance": 8.0,
+        "link": "https://words.filippo.io/nsa-advisory",
+        "novelty": 1.0,
+        "published_at": "2026-12-02T19:24:41+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "82acb73ac3eea3109d4213b5aac72631dee325ae"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "安全工程师 Filippo Valsorda 撰文解读美国国家安全局（NSA）发布的技术安全公告，分析其中的加密建议与实际适用范围。该文在 Hacker News 获得逾千点赞及三百多条讨论。",
+        "title": "如何解读美国国家安全局的安全公告",
+        "title_en": "What to Make of the NSA Advisory",
         "topics": [
           "policy_safety"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "f28c8688798edba179a975d640ad2c32fe1536e7",
+        "id": "1386aadd75d8fa8ae9930fe4d004a9f7a889725d",
+        "importance": 9.0,
+        "link": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "novelty": 1.0,
+        "published_at": "2026-12-02T19:01:43+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "The Verge AI",
+        "source_ids": [
+          "1386aadd75d8fa8ae9930fe4d004a9f7a889725d"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "谷歌发布语音 AI 模型 Gemini 4 Live，称其响应速度比上一代快三倍。同时向开发者推出“主动视频”功能，可让聊天机器人分析实时摄像头画面或屏幕内容。",
+        "title": "谷歌称新一代 Gemini 4 语音模型速度更快，甚至能抢先开口",
+        "title_en": "Google says its new Gemini 4 voice model is faster — and can speak before you do",
+        "topics": [
+          "foundation_models"
+        ]
+      },
+      {
+        "as_of": "2026-12-03T21:20:02.871103+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "ffa016ab04ebe58570072ed430b16bb9d2dacb2c",
+        "id": "ba3b08d2791f290c1fd1dbca2609e1aa800d1819",
+        "importance": 7.0,
+        "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+        "novelty": 1.0,
+        "published_at": "2026-12-02T18:00:41+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "Hacker News Best",
+        "source_ids": [
+          "ba3b08d2791f290c1fd1dbca2609e1aa800d1819"
+        ],
+        "source_quality": 0.55,
+        "source_type": "community",
+        "summary": "一位开发者撰文回顾 AI 编程工具如何改变自由职业网站开发，认为这类外包工作正被快速取代。文章在 Hacker News 获得 600 余点赞和近 500 条评论，引发从业者讨论。",
+        "title": "自由职业网站开发的终结",
+        "title_en": "The end of freelance web development",
+        "topics": [
+          "unclassified"
         ]
       }
     ],
@@ -3994,7 +3863,7 @@
     "schema_version": 1,
     "topic_metrics": {
       "applications": {
-        "activity": 0.34,
+        "activity": 0.425,
         "event_count": 1,
         "metric_version": "metric-v1",
         "name": "AI 应用与商业化",
@@ -4002,20 +3871,20 @@
         "source_count": 1
       },
       "chips_compute": {
-        "activity": 1.35,
-        "event_count": 3,
+        "activity": 1.105,
+        "event_count": 2,
         "metric_version": "metric-v1",
         "name": "芯片与算力",
         "sentiment": 0.0,
         "source_count": 2
       },
       "foundation_models": {
-        "activity": 0.68,
-        "event_count": 2,
+        "activity": 1.3975,
+        "event_count": 3,
         "metric_version": "metric-v1",
         "name": "基础模型",
         "sentiment": 0.0,
-        "source_count": 1
+        "source_count": 3
       },
       "funding_ma": {
         "activity": 0.0,
@@ -4026,20 +3895,20 @@
         "source_count": 0
       },
       "open_source": {
-        "activity": 0.495,
-        "event_count": 1,
+        "activity": 0.9625,
+        "event_count": 3,
         "metric_version": "metric-v1",
         "name": "开源生态",
         "sentiment": 0.0,
-        "source_count": 1
+        "source_count": 2
       },
       "policy_safety": {
-        "activity": 1.955,
+        "activity": 1.46,
         "event_count": 3,
         "metric_version": "metric-v1",
         "name": "政策、安全与监管",
         "sentiment": 0.0,
-        "source_count": 2
+        "source_count": 3
       }
     }
   }
