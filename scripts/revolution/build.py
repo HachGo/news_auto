@@ -6,6 +6,7 @@
 - static/data/revolution/v1/series.json     各指标原生频率序列（日度降采样为周末值）与资本投入对比数据
 - static/data/revolution/v1/forecasts.json  成分级预测、回测路径与实盘记录
 - static/data/revolution/v1/events.json     历史事件标记
+- static/data/revolution/v1/history.json    历史对照分页的图表序列（见 history.py）
 - data/radar/revolution.json                Hugo 服务端渲染用摘要（无序列）
 - history/revolution/forecast_log.jsonl     预测登记（只追加）
 - history/revolution/resolution_log.jsonl   到期结算（只追加，按首次看到的发布值结算）
@@ -19,7 +20,7 @@ import math
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import catalog, forecast, series, sources
+from . import catalog, forecast, history, series, sources
 from .catalog import EVENTS, EVENT_TYPES, FREQ_LABEL, INDEX_ORDER, INDICATORS, INDICES, KIND_LABEL, PENDING
 
 SCHEMA = 1
@@ -322,7 +323,9 @@ def build(root, today, fetcher=None):
         "forecasts": {"as_of": today, "gate": gate, "items": forecasts},
         "events": {"types": EVENT_TYPES, "items": EVENTS},
     }
-    return files, summary(indices_payload, forecasts, sources_table, gate, today)
+    page = summary(indices_payload, forecasts, sources_table, gate, today)
+    files["history"], page["history"] = history.build(raw, root, today)
+    return files, page
 
 
 def _latest(values, months):

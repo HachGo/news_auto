@@ -61,6 +61,8 @@ GitHub Actions (每日 UTC 22:00 / 北京 06:00，或 main 分支收到推送)
 | `history/` | 资产历史日 K 缓存（2010 年起，每日增量；不放 data/ 以免被 Hugo 解析） |
 | `scripts/outlook/` | 资产走势预测：历史抓取、模型与回测、页面数据（方法见 docs/superpowers/specs/2026-11-21-trends-forecasts-merge-design.md） |
 | `scripts/revolution/` | AI 工业革命观测台（`/revolution/`）：指标目录、数据抓取、D/B/S/C 指数、成分级预测与回测（方法见 docs/superpowers/specs/2026-11-22-revolution-observatory-design.md） |
+| `scripts/revolution/history.py` | 观测台「历史对照」分页（`/revolution/history/`）：转折点检查清单（阈值在此定义）、五张历史对照图、前五次革命时间轴 |
+| `scripts/ledger/` · `data/ledger/` | 预测台账：判断类预测与情景概率的登记（只追加）与到期自动结算 |
 | `static/data/revolution/v1/` | 观测台图表数据（版本化 JSON，manifest 带文件哈希） |
 | `history/revolution/` | 观测台原始数据缓存与预测登记 / 结算日志（只追加） |
 | `assets/js/vendor/` | 自托管 Apache ECharts 5.6.0（Apache-2.0，只在观测台页面加载） |

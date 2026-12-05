@@ -901,3 +901,153 @@
   translation: "Biweekly"
 - id: rev_discontinued
   translation: "Discontinued"
+
+# Observatory · historical comparison (/revolution/history/)
+- id: rev_tabs
+  translation: "Observatory views"
+- id: rev_tab_now
+  translation: "Today's indices"
+- id: rev_tab_history
+  translation: "Historical comparison"
+- id: revh_desc
+  translation: "Today's real series set against the same stage of the five earlier technological revolutions: how many turning-point signals are on, whether the bubble and the investment look alike, how far productivity and the labor share have moved. The charts show resemblance, not destiny."
+- id: revh_likely
+  translation: "Most likely stage"
+- id: revh_judgment
+  translation: "Judgment, not backtested · see scenarios →"
+- id: revh_judgment_chip
+  translation: "Judgment forecast"
+- id: revh_checklist
+  translation: "Turning-point checklist"
+- id: revh_checklist_desc
+  translation: "At the 1847 and 2000 turning points these signals appeared one after another. The thresholds live in code, match what is shown here, and are checked against the latest data every day."
+- id: revh_score
+  translation: "{{ .N }} of {{ .Total }} on"
+- id: revh_group_price
+  translation: "Prices and distribution"
+- id: revh_group_capital
+  translation: "Capital and finance"
+- id: revh_group_real
+  translation: "Real economy and institutions"
+- id: revh_none
+  translation: "None"
+- id: revh_on
+  translation: "On"
+- id: revh_off
+  translation: "Off"
+- id: revh_missing
+  translation: "No data"
+- id: revh_reading
+  translation: "{{ .N }} of {{ .Total }} on: "
+- id: revh_sep
+  translation: "; "
+- id: revh_reading_end
+  translation: ". Historically prices peaked first and investment 1–2 years later, so the capital-and-finance signals usually come on last."
+- id: revh_timeline
+  translation: "Five revolutions, aligned at their start"
+- id: revh_timeline_desc
+  translation: "The five earlier turning points came {{ .Min }}–{{ .Max }} years after the start; counting AI from 2022 or 2017, only {{ .A }}–{{ .B }} years have passed."
+- id: revh_install
+  translation: "Installation"
+- id: revh_turn
+  translation: "Turning point (bubble bursts)"
+- id: revh_deploy
+  translation: "Deployment"
+- id: revh_here
+  translation: "You are here · year {{ .A }}–{{ .B }}"
+- id: revh_timeline_note
+  translation: "Dates follow Carlota Perez (2002); the phase boundaries are themselves drawn after the fact. The fifth revolution's deployment is still under way (hatched). The axis is years since the start; the vertical marks are AI's two possible starting points."
+- id: revh_charts
+  translation: "Five comparison charts"
+- id: revh_charts_desc
+  translation: "Each chart states its evidence class, its sources and the registered judgment questions it relates to."
+- id: revh_chart_bubble
+  translation: "Bubble: SOX vs the Nasdaq in 2000"
+- id: revh_chart_bubble_desc
+  translation: "Both lines are set to 100 at their own peak; the axis counts trading days from the peak. Compare the run-up before the peak and the speed of the fall after it."
+- id: revh_chart_bubble_note
+  translation: "After peaking on 2000-03-10 the Nasdaq took about 31 months to bottom (October 2002). The peaks are chosen after the fact: a similar shape does not mean a similar outcome."
+- id: revh_chart_intensity
+  translation: "Investment: heavier than in 2000?"
+- id: revh_chart_intensity_desc
+  translation: "Information-processing equipment investment as a share of GDP (from 1990) and big-four hyperscaler capex, annualised, as a share of GDP (from 2010). The grey band is 1998–2001."
+- id: revh_chart_intensity_note
+  translation: "Hyperscaler capex comes from cash-flow statements filed with the SEC, multiplied by 4 to annualise; it is not on the BEA investment basis, so the two lines do not add up."
+- id: revh_chart_productivity
+  translation: "Productivity: is the J-curve turning up?"
+- id: revh_chart_productivity_desc
+  translation: "US nonfarm labor productivity, 5-year annualised growth. The blue band is the 1995–2004 IT acceleration; the dashed line is its 2.5% level."
+- id: revh_chart_productivity_note
+  translation: "With electricity and IT, aggregate productivity picked up only years after the investment peak. The 2020 jump came from hours collapsing in the pandemic, a cyclical effect."
+- id: revh_chart_labor
+  translation: "Labor share: a sign of Engels' pause"
+- id: revh_chart_labor_desc
+  translation: "Labor's share of US nonfarm business output (2017 = 100), since 1947. A fall means more of the output growth goes to capital."
+- id: revh_chart_labor_note
+  translation: "The labor share moves for many reasons (globalisation, market concentration, measurement), so it cannot be attributed to AI alone."
+- id: revh_chart_diffusion
+  translation: "Diffusion: businesses using AI"
+- id: revh_chart_diffusion_desc
+  translation: "Census Bureau BTOS biweekly survey. The question was reworded in November 2025, so the two segments are drawn separately and never joined."
+- id: revh_chart_diffusion_note
+  translation: "The dashed line is the threshold of registered question 7 (last 2027 reading ≥ 30%)."
+- id: revh_linked
+  translation: "Related questions"
+- id: revh_scenarios
+  translation: "Scenarios and judgment questions"
+- id: revh_th_statement
+  translation: "Statement"
+- id: revh_th_p
+  translation: "Probability"
+- id: revh_th_due
+  translation: "Due"
+- id: revh_th_status
+  translation: "Status"
+- id: revh_manual
+  translation: "Resolved by hand"
+- id: revh_happened
+  translation: "Happened"
+- id: revh_not_happened
+  translation: "Did not happen"
+- id: revh_open
+  translation: "Open"
+- id: revh_method_align
+  translation: "Alignment: the bubble chart is aligned at the peak, with trading days on the axis; the others use calendar time and shade the matching historical period. Alignment points are chosen after the fact, so the charts show resemblance, not destiny."
+- id: revh_method_checks
+  translation: "Checklist: each item compares one reading with a fixed threshold. Thresholds and historical notes live in scripts/revolution/history.py and match this page; items without data are marked “No data” and never count as on."
+- id: revh_method_kinds
+  translation: "Evidence classes follow the observatory: all five charts are observed data; the revolution timeline is research/illustrative, and history without daily data, such as the 1840s, is never drawn as a continuous line."
+- id: revh_method_judgment
+  translation: "Scenario probabilities and judgment questions are judgment forecasts, not backtested (rule C6). The questions are registered in data/ledger/ and resolved from data when due (question 10 by hand); results and scores are shown as they are, and wrong calls are never deleted."
+- id: revh_tt_peak
+  translation: "Peak"
+- id: revh_tt_days
+  translation: "Trading days from peak"
+- id: revh_current
+  translation: "SOX"
+- id: revh_analog
+  translation: "Nasdaq 2000"
+- id: revh_info_equip
+  translation: "Info-processing equipment investment / GDP"
+- id: revh_capex
+  translation: "Big-four hyperscaler capex (annualised) / GDP"
+- id: revh_dotcom
+  translation: "1998–2001"
+- id: revh_prod
+  translation: "Labor productivity, 5-year rate"
+- id: revh_it_band
+  translation: "IT acceleration"
+- id: revh_it_level
+  translation: "2.5%"
+- id: revh_labor
+  translation: "Labor share"
+- id: revh_record_low
+  translation: "latest"
+- id: revh_btos_new
+  translation: "New wording: AI in any business function"
+- id: revh_btos_old
+  translation: "Old wording: AI in producing goods or services"
+- id: revh_wording
+  translation: "Wording change"
+- id: revh_q7
+  translation: "Question 7 threshold 30%"
