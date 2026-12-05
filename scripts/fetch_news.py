@@ -20,6 +20,7 @@ from radar import write_radar
 from trends import market_forecast, pipeline as trend_pipeline
 from outlook import build as outlook_build
 from revolution import build as revolution_build
+from ledger import resolve as ledger_resolve
 
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS_FILE = Path(__file__).resolve().parent / "feeds.yaml"
@@ -99,6 +100,13 @@ def main(force_refresh=None):
         print(f"[info] 观测台指标 {len(page['sources'])} 个，成分预测 {len(page['forecasts'])} 条")
     except Exception as exc:
         print(f"[error] 观测台数据生成失败: {exc}", file=sys.stderr)
+
+    # 预测台账（判断类 / 事件类）：用观测台刚刷新的缓存到期结算，只追加，失败不影响其他内容。
+    try:
+        settled = ledger_resolve.run(CONTENT_DIR.parent, date_str)
+        print(f"[info] 预测台账结算 {len(settled)} 题")
+    except Exception as exc:
+        print(f"[error] 预测台账结算失败: {exc}", file=sys.stderr)
 
     # 行情概率问题：生成与到期结算只追加记录，失败不影响其他内容。
     try:

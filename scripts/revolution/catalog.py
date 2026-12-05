@@ -56,6 +56,8 @@ RAW = {
     "CSD_EMP": {"fetch": "fred", "id": "CES6054150001"},
     "SOFTDEV_POSTINGS": {"fetch": "fred", "id": "IHLIDXUSTPSOFTDEVE"},
     "SEMIS_IP": {"fetch": "fred", "id": "IPG3344S"},
+    # 只供预测台账结算（scripts/ledger），不入指数：美国非农企业劳动生产率（季度指数）
+    "PRODUCTIVITY": {"fetch": "fred", "id": "OPHNFB"},
     "CAPEX_MSFT": {"fetch": "edgar", "cik": 789019, "tags": ["PaymentsToAcquirePropertyPlantAndEquipment"]},
     # Alphabet 2015 年重组前的历史在 Google Inc. 旧 CIK 下
     "CAPEX_GOOGL": {"fetch": "edgar", "cik": [1652044, 1288776], "tags": ["PaymentsToAcquirePropertyPlantAndEquipment"]},
