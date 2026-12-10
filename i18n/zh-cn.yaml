@@ -899,3 +899,153 @@
   translation: "双周"
 - id: rev_discontinued
   translation: "口径已停用"
+
+# 观测台 · 历史对照（/revolution/history/）
+- id: rev_tabs
+  translation: "观测台分页"
+- id: rev_tab_now
+  translation: "当下指数"
+- id: rev_tab_history
+  translation: "历史对照"
+- id: revh_desc
+  translation: "把当下的真实序列与前五次技术革命同一阶段放在同一坐标里：转折点信号亮了几项、泡沫与投资像不像、生产率与劳动份额走到哪一步。图只说明“像不像”，不说明“会不会”。"
+- id: revh_likely
+  translation: "最可能的阶段"
+- id: revh_judgment
+  translation: "判断，未经回测 · 查看情景 →"
+- id: revh_judgment_chip
+  translation: "判断预测"
+- id: revh_checklist
+  translation: "转折点检查清单"
+- id: revh_checklist_desc
+  translation: "1847、2000 年的转折点上，这些信号先后出现。阈值写在代码里，与此处显示的一致，每天按最新数据自动判定。"
+- id: revh_score
+  translation: "已触发 {{ .N }} / {{ .Total }}"
+- id: revh_group_price
+  translation: "价格与分配"
+- id: revh_group_capital
+  translation: "资本与金融"
+- id: revh_group_real
+  translation: "实体与制度"
+- id: revh_none
+  translation: "无"
+- id: revh_on
+  translation: "已触发"
+- id: revh_off
+  translation: "未触发"
+- id: revh_missing
+  translation: "缺数据"
+- id: revh_reading
+  translation: "已触发 {{ .N }} / {{ .Total }} 项："
+- id: revh_sep
+  translation: "、"
+- id: revh_reading_end
+  translation: "。历史上价格先见顶、投资晚 1–2 年见顶，所以资本与金融一侧的信号通常最后亮起。"
+- id: revh_timeline
+  translation: "五次革命，按起点对齐"
+- id: revh_timeline_desc
+  translation: "前五次的转折点都在起点后 {{ .Min }}–{{ .Max }} 年；AI 若从 2022 或 2017 算起，只过了 {{ .A }}–{{ .B }} 年。"
+- id: revh_install
+  translation: "安装期"
+- id: revh_turn
+  translation: "转折点（泡沫破裂）"
+- id: revh_deploy
+  translation: "展开期"
+- id: revh_here
+  translation: "你在这里 · 第 {{ .A }}–{{ .B }} 年"
+- id: revh_timeline_note
+  translation: "年份采用 Carlota Perez（2002）的划分，阶段边界本身是事后归纳；第五次的展开期仍在进行（斜纹）。横轴为距起点年数，竖线为 AI 的两种起点算法。"
+- id: revh_charts
+  translation: "五张对照图"
+- id: revh_charts_desc
+  translation: "每张图注明证据类别、数据来源，以及它关联的已登记判断题。"
+- id: revh_chart_bubble
+  translation: "泡沫对照：SOX vs 纳斯达克 2000"
+- id: revh_chart_bubble_desc
+  translation: "两条线都以各自峰值为 100，横轴为距峰值的交易日。看峰值前的涨幅是否相似、峰值后跌得快还是慢。"
+- id: revh_chart_bubble_note
+  translation: "纳斯达克 2000-03-10 见顶后约 31 个月才见底（2002 年 10 月）。峰值是事后选定的：形状相似不代表结果相同。"
+- id: revh_chart_intensity
+  translation: "投资强度：这次比 2000 年更重吗"
+- id: revh_chart_intensity_desc
+  translation: "信息处理设备投资占 GDP（1990 年起）与四大云厂商资本开支年化占 GDP（2010 年起）。灰色带为 1998–2001。"
+- id: revh_chart_intensity_note
+  translation: "云厂商资本开支来自 SEC 申报的现金流量表，按季度乘 4 年化；与 BEA 投资口径不同，两条线不相加。"
+- id: revh_chart_productivity
+  translation: "生产率：J 曲线的上升段来了吗"
+- id: revh_chart_productivity_desc
+  translation: "美国非农劳动生产率的 5 年年化增速。蓝色带为 1995–2004 年 IT 加速期，虚线为该时期的 2.5% 水平。"
+- id: revh_chart_productivity_note
+  translation: "电力与 IT 的经验是：总量生产率在投资高峰之后数年才抬头。2020 年的跳升来自疫情期间工时骤降，属于周期因素。"
+- id: revh_chart_labor
+  translation: "劳动份额：恩格斯停顿的信号"
+- id: revh_chart_labor_desc
+  translation: "美国非农企业劳动收入占产出的份额（2017 = 100），1947 年起。下降表示产出增长更多流向资本。"
+- id: revh_chart_labor_note
+  translation: "劳动份额受多种因素影响（全球化、市场集中度、统计口径），不能单独归因于 AI。"
+- id: revh_chart_diffusion
+  translation: "扩散：企业 AI 使用率"
+- id: revh_chart_diffusion_desc
+  translation: "美国人口普查局 BTOS 双周调查。2025 年 11 月问卷措辞改版，新旧两段分开画，不拼接。"
+- id: revh_chart_diffusion_note
+  translation: "虚线为已登记第 7 题的阈值（2027 年最后一期 ≥ 30%）。"
+- id: revh_linked
+  translation: "关联判断题"
+- id: revh_scenarios
+  translation: "情景概率与判断题"
+- id: revh_th_statement
+  translation: "陈述"
+- id: revh_th_p
+  translation: "概率"
+- id: revh_th_due
+  translation: "截止"
+- id: revh_th_status
+  translation: "状态"
+- id: revh_manual
+  translation: "人工结算"
+- id: revh_happened
+  translation: "发生"
+- id: revh_not_happened
+  translation: "未发生"
+- id: revh_open
+  translation: "待结算"
+- id: revh_method_align
+  translation: "对齐方式：泡沫图按峰值对齐，横轴为交易日；其他图用日历时间，并用浅色带标出历史上的对应阶段。对齐点是事后选的，图只说明“像不像”，不说明“会不会”。"
+- id: revh_method_checks
+  translation: "检查清单：每项是一个读数与固定阈值的比较，阈值与历史类比写在 scripts/revolution/history.py 中，与本页显示一致；缺数据的项标为“缺数据”，不计入已触发。"
+- id: revh_method_kinds
+  translation: "证据类别沿用观测台：五张图均为真实观测；革命时间轴为历史研究示意，1840 年代等没有日度数据的历史不画成连续曲线。"
+- id: revh_method_judgment
+  translation: "情景概率与判断题是判断预测，未经回测（规则 C6）。判断题已登记在 data/ledger/，到期由数据自动结算（第 10 题人工结算），结果与得分照实展示，错了也不删除。"
+- id: revh_tt_peak
+  translation: "峰值"
+- id: revh_tt_days
+  translation: "距峰值交易日"
+- id: revh_current
+  translation: "SOX"
+- id: revh_analog
+  translation: "纳斯达克 2000"
+- id: revh_info_equip
+  translation: "信息处理设备投资 / GDP"
+- id: revh_capex
+  translation: "四大云厂商资本开支（年化）/ GDP"
+- id: revh_dotcom
+  translation: "1998–2001"
+- id: revh_prod
+  translation: "劳动生产率 5 年年化"
+- id: revh_it_band
+  translation: "IT 加速期"
+- id: revh_it_level
+  translation: "2.5%"
+- id: revh_labor
+  translation: "劳动份额"
+- id: revh_record_low
+  translation: "最新"
+- id: revh_btos_new
+  translation: "新口径：任何业务职能使用 AI"
+- id: revh_btos_old
+  translation: "旧口径：生产中使用 AI"
+- id: revh_wording
+  translation: "口径变更"
+- id: revh_q7
+  translation: "第 7 题阈值 30%"

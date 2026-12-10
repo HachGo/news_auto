@@ -208,7 +208,7 @@ def test_run_writes_versioned_files_and_summary(tmp_path):
     page = build.run(tmp_path, "2026-11-22", fetcher=synthetic_fetcher)
     out = tmp_path / "static" / "data" / "revolution" / "v1"
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema"] == 1 and set(manifest["files"]) == {"indices", "series", "forecasts", "events"}
+    assert manifest["schema"] == 1 and set(manifest["files"]) == {"indices", "series", "forecasts", "events", "history"}
     for name, info in manifest["files"].items():
         assert (out / info["path"]).stat().st_size == info["bytes"]
     assert [c["key"] for c in page["cards"]] == ["D", "B", "S", "C"]

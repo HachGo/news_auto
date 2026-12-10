@@ -58,6 +58,9 @@ RAW = {
     "SEMIS_IP": {"fetch": "fred", "id": "IPG3344S"},
     # 只供预测台账结算（scripts/ledger），不入指数：美国非农企业劳动生产率（季度指数）
     "PRODUCTIVITY": {"fetch": "fred", "id": "OPHNFB"},
+    # 只供历史对照分页（/revolution/history/），不入指数
+    "NASDAQ": {"fetch": "fred", "id": "NASDAQCOM"},
+    "LABOR_SHARE": {"fetch": "fred", "id": "PRS85006173"},
     "CAPEX_MSFT": {"fetch": "edgar", "cik": 789019, "tags": ["PaymentsToAcquirePropertyPlantAndEquipment"]},
     # Alphabet 2015 年重组前的历史在 Google Inc. 旧 CIK 下
     "CAPEX_GOOGL": {"fetch": "edgar", "cik": [1652044, 1288776], "tags": ["PaymentsToAcquirePropertyPlantAndEquipment"]},

@@ -1,0 +1,168 @@
+{{- define "main" -}}
+{{- $lang := cond (eq site.Language.Lang "en") "en" "zh" -}}
+{{- $d := site.Data.radar.revolution | default dict -}}
+{{- $h := $d.history | default dict -}}
+{{- $checks := $h.checks | default dict -}}
+{{- $sc := $h.scenarios -}}
+{{- $qs := $h.questions | default slice -}}
+{{- $tl := $h.timeline | default dict -}}
+{{- $qByN := dict }}{{ range $qs }}{{ $qByN = merge $qByN (dict (string .n) .) }}{{ end -}}
+<div class="radar-page revolution-page rev-history">
+  <header class="radar-header">
+    <div>
+      {{- with $h.as_of }}<p class="radar-updated mono"><span class="dot dot-ai_tech" aria-hidden="true"></span>{{ i18n "updated_at" (dict "Time" .) }} · {{ $d.method_version }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="radar-description">{{ i18n "revh_desc" }}</p>
+    </div>
+    {{- with $sc }}{{ $top := index (sort .items "p" "desc") 0 }}
+    <a class="panel revh-phase" href="#scenarios">
+      <span class="revh-phase-label">{{ i18n "revh_likely" }}</span>
+      <strong>{{ index $top.name $lang }} <span class="mono">{{ $top.p }}%</span></strong>
+      <span class="revh-bar" aria-hidden="true">{{ range .items }}<i class="revh-sc-{{ .key }}" style="width: {{ .p }}%"></i>{{ end }}</span>
+      <small>{{ i18n "revh_judgment" }}</small>
+    </a>
+    {{- end }}
+  </header>
+
+  {{ partial "revolution_tabs.html" "history" }}
+
+  {{- if not $checks.items }}
+  <p class="panel radar-empty">{{ i18n "rev_empty" }}</p>
+  {{- else }}
+
+  {{- /* 一、转折点检查清单 */}}
+  <section id="checklist" class="outlook-section" aria-labelledby="checklist-title">
+    <div class="outlook-head"><div><h2 id="checklist-title">{{ i18n "revh_checklist" }}</h2><p class="outlook-sub">{{ i18n "revh_checklist_desc" }}</p></div>
+      <p class="revh-score mono" aria-label="{{ i18n "revh_score" (dict "N" $checks.triggered "Total" $checks.total) }}"><strong>{{ $checks.triggered }}</strong> / {{ $checks.total }}</p></div>
+    <div class="revh-groups">
+      {{- range $g := slice "price" "capital" "real" }}
+      <div class="panel revh-group">
+        <h3>{{ i18n (printf "revh_group_%s" $g) }}</h3>
+        <ul class="revh-checks">
+          {{- range where $checks.items "group" $g }}
+          <li class="{{ if .triggered }}is-on{{ else if eq .triggered nil }}is-missing{{ end }}">
+            <span class="revh-dot" aria-hidden="true"></span>
+            <div>
+              <p class="revh-check-name">{{ index .name $lang }}</p>
+              <p class="revh-check-val mono">{{ with .display }}{{ . }}{{ else }}{{ i18n "revh_none" }}{{ end }}{{ with .as_of }} · {{ . }}{{ end }}</p>
+              <p class="revh-check-hist">{{ index .history $lang }}</p>
+            </div>
+            <span class="revh-state">{{ if .triggered }}{{ i18n "revh_on" }}{{ else if eq .triggered nil }}{{ i18n "revh_missing" }}{{ else }}{{ i18n "revh_off" }}{{ end }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- $on := where $checks.items "triggered" true }}
+    <p class="outlook-note">{{ i18n "revh_reading" (dict "N" (len $on) "Total" $checks.total) }}{{ range $i, $c := $on }}{{ if $i }}{{ i18n "revh_sep" }}{{ end }}{{ index $c.name $lang }}{{ end }}{{ i18n "revh_reading_end" }}</p>
+  </section>
+
+  {{- /* 二、五次革命时间轴 */}}
+  {{- with $tl.rows }}
+  <section id="timeline" class="outlook-section" aria-labelledby="timeline-title">
+    <div class="outlook-head"><div><h2 id="timeline-title">{{ i18n "revh_timeline" }}</h2><p class="outlook-sub">{{ i18n "revh_timeline_desc" (dict "Min" $tl.turn_min "Max" $tl.turn_max "A" (index $tl.ai_age 0) "B" (index $tl.ai_age 1)) }}</p></div>
+      <span class="kind-chip kind-research">{{ i18n "rev_kind_research" }}</span></div>
+    <div class="panel revh-timeline">
+      <ul class="revh-legend" aria-hidden="true"><li><i class="seg-install"></i>{{ i18n "revh_install" }}</li><li><i class="seg-turn"></i>{{ i18n "revh_turn" }}</li><li><i class="seg-deploy"></i>{{ i18n "revh_deploy" }}</li></ul>
+      <ol class="revh-eras">
+        {{- range . }}
+        <li>
+          <div class="revh-era-label"><strong>{{ index .name $lang }}</strong><small>{{ index .detail $lang }}</small></div>
+          <div class="revh-track" role="img" aria-label="{{ index .name $lang }}{{ with .turn }}: {{ index . 0 }}–{{ index . 1 }}{{ end }}">
+            <i class="seg-install" style="width: {{ .install_w }}%"></i>
+            {{- if .here }}
+            <i class="revh-alt" style="left: {{ .alt_l }}%"></i>
+            <i class="revh-here" style="left: {{ .here_l }}%"></i>
+            <span class="revh-here-label mono" style="left: {{ .here_l }}%">{{ i18n "revh_here" (dict "A" .alt_age "B" .age) }}</span>
+            {{- else }}
+            <i class="seg-turn" style="left: {{ .turn_l }}%; width: {{ .turn_w }}%"></i>
+            <i class="seg-deploy{{ if .ongoing }} is-ongoing{{ end }}" style="left: {{ .deploy_l }}%; width: {{ .deploy_w }}%"></i>
+            {{- end }}
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+      <div class="revh-axis mono" aria-hidden="true"><span></span><div class="revh-axis-track">{{ range seq 0 10 $tl.years }}<span style="left: {{ div (mul . 100.0) $tl.years }}%">{{ . }}</span>{{ end }}</div></div>
+    </div>
+    <p class="outlook-note">{{ i18n "revh_timeline_note" }}</p>
+  </section>
+  {{- end }}
+
+  {{- /* 三、五张对照图 */}}
+  <section id="charts" class="outlook-section" aria-labelledby="charts-title">
+    <div class="outlook-head"><div><h2 id="charts-title">{{ i18n "revh_charts" }}</h2><p class="outlook-sub">{{ i18n "revh_charts_desc" }}</p></div></div>
+    <noscript><p class="panel radar-empty">{{ i18n "rev_js_required" }}</p></noscript>
+    <div class="revh-chart-grid">
+      {{- range $n, $c := $h.charts }}
+      <article class="panel rev-chart" id="chart-{{ .id }}" aria-labelledby="chart-{{ .id }}-title">
+        <header class="rev-chart-head">
+          <h3 id="chart-{{ .id }}-title"><span class="mono rev-num">{{ index (slice "A" "B" "C" "D" "E") $n }}</span>{{ i18n (printf "revh_chart_%s" .id) }}</h3>
+          <span class="kind-chip kind-{{ .kind }}">{{ i18n (printf "rev_kind_%s" .kind) }}</span>
+        </header>
+        <p class="outlook-sub">{{ i18n (printf "revh_chart_%s_desc" .id) }}</p>
+        <div class="rev-canvas" data-chart="{{ .id }}" role="img" aria-label="{{ i18n (printf "revh_chart_%s" .id) }}"></div>
+        <p class="rev-chart-note" data-note="{{ .id }}">{{ i18n (printf "revh_chart_%s_note" .id) }}</p>
+        <footer class="revh-chart-foot">
+          <span>{{ range $i, $s := index $h.sources .id }}{{ if $i }} · {{ end }}<a href="{{ $s.url }}" target="_blank" rel="noopener noreferrer">{{ $s.name }}</a>{{ end }}</span>
+          {{- with .questions }}<span class="mono">{{ i18n "revh_linked" }} {{ range $i, $q := . }}{{ if $i }}, {{ end }}<a href="#q-{{ $q }}">#{{ $q }}</a>{{ end }}</span>{{ end }}
+        </footer>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- /* 四、情景与判断题 */}}
+  <section id="scenarios" class="outlook-section" aria-labelledby="scenarios-title">
+    <div class="outlook-head"><div><h2 id="scenarios-title">{{ i18n "revh_scenarios" }}</h2><p class="outlook-sub">{{ with $sc }}{{ index .note $lang }} · {{ .date }}{{ end }}</p></div>
+      <span class="kind-chip kind-model">{{ i18n "revh_judgment_chip" }}</span></div>
+    {{- with $sc }}
+    <div class="revh-scenarios">
+      {{- range .items }}
+      <div class="panel revh-sc">
+        <p class="revh-sc-head"><i class="revh-sc-{{ .key }}" aria-hidden="true"></i><strong>{{ index .name $lang }}</strong><span class="mono">{{ .p }}%</span></p>
+        <p>{{ index .desc $lang }}</p>
+        <small>{{ index .signal $lang }}</small>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- if $qs }}
+    <div class="radar-table-wrap"><table class="radar-table rev-table">
+      <thead><tr><th>#</th><th>{{ i18n "revh_th_statement" }}</th><th>{{ i18n "revh_th_p" }}</th><th>{{ i18n "revh_th_due" }}</th><th>{{ i18n "revh_th_status" }}</th></tr></thead>
+      <tbody>
+      {{- range sort $qs "n" }}
+      <tr id="q-{{ .n }}">
+        <td class="mono">{{ .n }}</td>
+        <td>{{ index .statement $lang }}{{ with .charts }}<small>{{ range $i, $c := . }}{{ if $i }} · {{ end }}<a href="#chart-{{ $c }}">{{ i18n (printf "revh_chart_%s" $c) }}</a>{{ end }}</small>{{ end }}</td>
+        <td class="mono rev-nowrap">{{ .p }}%<small>{{ index .words $lang }}</small></td>
+        <td class="mono rev-nowrap">{{ .due | default (i18n "revh_manual") }}</td>
+        <td>{{ if eq .status "resolved" }}<span class="kind-chip kind-observed">{{ if eq .outcome 1 }}{{ i18n "revh_happened" }}{{ else }}{{ i18n "revh_not_happened" }}{{ end }}</span><small class="mono">Brier {{ .brier }}</small>{{ else }}<span class="kind-chip">{{ i18n "revh_open" }}</span>{{ if .manual }}<small>{{ i18n "revh_manual" }}</small>{{ end }}{{ end }}</td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+    {{- end }}
+  </section>
+
+  {{- /* 五、方法 */}}
+  <section id="method" class="outlook-section" aria-labelledby="method-title">
+    <details class="panel outlook-method">
+      <summary id="method-title">{{ i18n "rev_nav_method" }}</summary>
+      <ol>
+        <li>{{ i18n "revh_method_align" }}</li>
+        <li>{{ i18n "revh_method_checks" }}</li>
+        <li>{{ i18n "revh_method_kinds" }}</li>
+        <li>{{ i18n "revh_method_judgment" }}</li>
+      </ol>
+      <p class="outlook-note">{{ i18n "disclaimer" }}</p>
+    </details>
+  </section>
+  {{- end }}
+</div>
+{{- $labels := dict -}}
+{{- range slice "revh_tt_peak" "revh_tt_days" "revh_current" "revh_analog" "revh_info_equip" "revh_capex" "revh_dotcom" "revh_prod" "revh_it_band" "revh_it_level" "revh_labor" "revh_record_low" "revh_btos_new" "revh_btos_old" "revh_wording" "revh_q7" "rev_load_failed" -}}
+{{- $labels = merge $labels (dict . (i18n .)) -}}
+{{- end -}}
+<script type="application/json" id="revolution-history-config">{{ dict "base" ("data/revolution/v1/" | relURL) "lang" $lang "labels" $labels | jsonify | safeJS }}</script>
+{{- end -}}

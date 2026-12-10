@@ -1,0 +1,7 @@
+{{- /* 观测台分页：当下指数 / 历史对照。参数：当前页 key */ -}}
+{{- $current := . -}}
+<nav class="rev-tabs" aria-label="{{ i18n "rev_tabs" }}">
+  {{- range slice (dict "key" "now" "path" "revolution/") (dict "key" "history" "path" "revolution/history/") }}
+  <a href="{{ .path | relLangURL }}"{{ if eq .key $current }} aria-current="page"{{ end }}>{{ i18n (printf "rev_tab_%s" .key) }}</a>
+  {{- end }}
+</nav>

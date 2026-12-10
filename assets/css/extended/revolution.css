@@ -100,3 +100,81 @@ body.section-revolution .main { max-width: var(--wide-width); padding: 44px 28px
 @media (prefers-reduced-motion: reduce) {
   .rev-canvas.is-loading { transition: none; }
 }
+
+/* ---------- 观测台分页 + 历史对照（/revolution/history/） ---------- */
+.rev-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 22px; padding: 4px; border-radius: 10px; background: var(--soft); font-size: 14px; }
+.rev-tabs a { padding: 8px 14px; border-radius: 7px; color: var(--muted); text-decoration: none; }
+.rev-tabs a[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); }
+.rev-history { --revh-install: color-mix(in srgb, var(--rev-1) 35%, var(--surface)); --revh-turn: var(--rev-2); --revh-deploy: color-mix(in srgb, var(--rev-3) 55%, var(--surface));
+  --revh-crisis: var(--field-world); --revh-other: var(--tertiary); }
+
+.revh-phase { display: flex; flex-direction: column; gap: 8px; min-width: 260px; padding: 16px 18px; color: var(--ink); text-decoration: none; }
+.revh-phase:hover { color: var(--ink); border-color: var(--muted); }
+.revh-phase-label, .revh-phase small { font-size: 12px; color: var(--muted); }
+.revh-phase strong { font-size: 19px; font-weight: 600; }
+.revh-phase strong .mono { color: var(--revh-turn); }
+.revh-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+.revh-bar i, .revh-sc-head i { display: block; height: 100%; }
+.revh-sc-frenzy { background: var(--revh-install); }
+.revh-sc-turn { background: var(--revh-turn); }
+.revh-sc-crisis { background: var(--revh-crisis); }
+.revh-sc-other { background: var(--revh-other); }
+
+.revh-score { font-size: 15px; color: var(--muted); white-space: nowrap; }
+.revh-score strong { font-size: 30px; font-weight: 500; color: var(--revh-turn); }
+.revh-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.revh-group { padding: 16px 18px 8px; min-width: 0; }
+.revh-group h3 { font-size: 14px; font-weight: 600; color: var(--muted); }
+.revh-checks { margin: 6px 0 0; padding: 0; list-style: none; }
+.revh-checks li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.revh-checks li:first-child { border-top: 0; }
+.revh-dot { width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; border: 2px solid var(--tertiary); }
+.revh-checks li.is-on .revh-dot { border-color: var(--revh-turn); background: var(--revh-turn); }
+.revh-checks li.is-missing .revh-dot { border-style: dashed; }
+.revh-check-name { font-size: 14px; font-weight: 500; }
+.revh-check-val { margin-top: 2px; font-size: 12px; color: var(--ink); }
+.revh-check-hist { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.revh-state { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.revh-checks li.is-on .revh-state { color: var(--revh-turn); font-weight: 600; }
+
+.revh-timeline { padding: 18px; overflow-x: auto; }
+.revh-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.revh-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.revh-legend i { width: 14px; height: 10px; border-radius: 2px; }
+.revh-eras { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; min-width: 760px; }
+.revh-eras li, .revh-axis { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: center; }
+.revh-era-label strong { display: block; font-size: 14px; font-weight: 600; }
+.revh-era-label small { font-size: 12px; color: var(--muted); }
+.revh-track { position: relative; height: 24px; border-radius: 4px; background: var(--soft); }
+.revh-track > i { position: absolute; top: 0; bottom: 0; left: 0; }
+.seg-install { background: var(--revh-install); border-radius: 4px 0 0 4px; }
+.seg-turn { background: var(--revh-turn); }
+.seg-deploy { background: var(--revh-deploy); border-radius: 0 4px 4px 0; }
+.seg-deploy.is-ongoing { background: repeating-linear-gradient(135deg, var(--revh-deploy) 0 6px, transparent 6px 10px); }
+.revh-track .revh-here { top: -5px; bottom: -5px; width: 3px; background: var(--ink); }
+.revh-track .revh-alt { top: -2px; bottom: -2px; width: 2px; background: var(--muted); opacity: 0.7; }
+.revh-here-label { position: absolute; top: 3px; margin-left: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.revh-axis { min-width: 760px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.revh-axis-track { position: relative; height: 14px; }
+.revh-axis-track span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.revh-axis-track span:first-child { transform: none; }
+.revh-axis-track span:last-child { transform: translateX(-100%); }
+
+.revh-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px; }
+.revh-chart-grid .rev-chart + .rev-chart { margin-top: 0; }
+.revh-chart-grid .rev-chart-head h3 { font-size: 16px; }
+.revh-chart-grid .rev-canvas { height: 320px; }
+.revh-chart-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.revh-chart-foot a { color: var(--muted); }
+
+.revh-scenarios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.revh-sc { padding: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.55; }
+.revh-sc small { color: var(--muted); }
+.revh-sc-head { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.revh-sc-head i { width: 10px; height: 10px; border-radius: 2px; }
+.revh-sc-head .mono { margin-left: auto; font-size: 18px; }
+
+@media (max-width: 720px) {
+  .revh-phase { min-width: 0; width: 100%; }
+  .revh-eras li, .revh-axis { grid-template-columns: 160px minmax(0, 1fr); }
+}

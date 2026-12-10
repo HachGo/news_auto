@@ -18,6 +18,12 @@
   {{- $rev := resources.Get "js/revolution.js" | minify | fingerprint -}}
   <script defer src="{{ $rev.RelPermalink }}" integrity="{{ $rev.Data.Integrity }}" crossorigin="anonymous"></script>
 {{- end -}}
+{{- if eq .Layout "revolution-history" -}}
+  {{- $echarts := resources.Get "js/vendor/echarts-5.6.0.min.js" | fingerprint -}}
+  <script defer src="{{ $echarts.RelPermalink }}" integrity="{{ $echarts.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- $hist := resources.Get "js/revolution-history.js" | minify | fingerprint -}}
+  <script defer src="{{ $hist.RelPermalink }}" integrity="{{ $hist.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
 
 {{- if eq .Layout "ideas" -}}
   {{- $ideas := resources.Get "js/ideas.js" | minify | fingerprint -}}
