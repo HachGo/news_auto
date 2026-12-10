@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-10",
+ "questions": [
+  {
+   "id": "mq-week-2026-12-10-上证指数",
+   "quote": "上证指数",
+   "horizon": "week",
+   "created": "2026-12-10",
+   "deadline": "2026-12-17",
+   "p": 54,
+   "baseline": 45,
+   "model_version": "outlook-v1",
+   "question": {
+    "zh": "上证指数在 2026-12-17 或之后首个交易日收盘，会高于 2026-12-10 吗？",
+    "en": "Will SSE Composite close higher on the first trading day on or after 2026-12-17 than on 2026-12-10?"
+   },
+   "rationale": {
+    "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.800），未达到上线门槛。",
+    "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.800), below the publishing bar."
+   }
+  },
+  {
+   "id": "mq-week-2026-12-10-深证成指",
+   "quote": "深证成指",
+   "horizon": "week",
+   "created": "2026-12-10",
+   "deadline": "2026-12-17",
+   "p": 53,
+   "baseline": 45,
+   "model_version": "outlook-v1",
+   "question": {
+    "zh": "深证成指在 2026-12-17 或之后首个交易日收盘，会高于 2026-12-10 吗？",
+    "en": "Will SZSE Component close higher on the first trading day on or after 2026-12-17 than on 2026-12-10?"
+   },
+   "rationale": {
+    "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.3%（p=0.081），未达到上线门槛。",
+    "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.3% skill in backtests (p=0.081), below the publishing bar."
+   }
+  },
+  {
+   "id": "mq-week-2026-12-10-创业板指",
+   "quote": "创业板指",
+   "horizon": "week",
+   "created": "2026-12-10",
+   "deadline": "2026-12-17",
+   "p": 51,
+   "baseline": 45,
+   "model_version": "outlook-v1",
+   "question": {
+    "zh": "创业板指在 2026-12-17 或之后首个交易日收盘，会高于 2026-12-10 吗？",
+    "en": "Will ChiNext close higher on the first trading day on or after 2026-12-17 than on 2026-12-10?"
+   },
+   "rationale": {
+    "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.557），未达到上线门槛。",
+    "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.557), below the publishing bar."
+   }
+  }
+ ]
+}
