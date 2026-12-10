@@ -172,7 +172,8 @@ body.section-revolution .main { max-width: var(--wide-width); padding: 44px 28px
 .revh-sc small { color: var(--muted); }
 .revh-sc-head { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .revh-sc-head i { width: 10px; height: 10px; border-radius: 2px; }
-.revh-sc-head .mono { margin-left: auto; font-size: 18px; }
+.revh-sc-head .mono { margin-left: auto; font-size: 18px; white-space: nowrap; flex: none; }
+.revh-sc-head strong { min-width: 0; }
 
 @media (max-width: 720px) {
   .revh-phase { min-width: 0; width: 100%; }
