@@ -3,7 +3,7 @@
  "open": [
   {
    "horizon": "week",
-   "direction": "negative",
+   "direction": "positive",
    "confidence": "high",
    "created": "2026-12-11",
    "target_date": "2026-12-18",
@@ -39,10 +39,10 @@
       "zh": "基准",
       "en": "Base case"
      },
-     "direction": "negative",
+     "direction": "positive",
      "description": {
-      "zh": "风险信号延续，市场偏向防御。",
-      "en": "Risk signals persist and markets stay defensive."
+      "zh": "主题动量与市场信号维持当前方向。",
+      "en": "Topic momentum and market signals hold their current direction."
      }
     },
     {
@@ -52,8 +52,8 @@
      },
      "direction": "positive",
      "description": {
-      "zh": "流动性改善并出现新的产业催化。",
-      "en": "Liquidity improves and a new industry catalyst appears."
+      "zh": "多源事件持续确认，风险偏好继续改善。",
+      "en": "More sources confirm the events and risk appetite keeps improving."
      }
     },
     {
@@ -63,8 +63,8 @@
      },
      "direction": "negative",
      "description": {
-      "zh": "波动率和负面事件同时上升。",
-      "en": "Volatility and negative events rise together."
+      "zh": "热点退潮或宏观风险重新抬升。",
+      "en": "Hot topics fade or macro risk rises again."
      }
     }
    ],
@@ -97,7 +97,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.808155
+     "momentum": 0.705566
     },
     {
      "topic": "chips_compute",
@@ -105,7 +105,7 @@
       "zh": "芯片与算力",
       "en": "Chips & compute"
      },
-     "momentum": -0.304732
+     "momentum": -0.317321
     },
     {
      "topic": "applications",
@@ -180,7 +180,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.808155
+     "momentum": 0.705566
     },
     {
      "topic": "chips_compute",
@@ -188,7 +188,7 @@
       "zh": "芯片与算力",
       "en": "Chips & compute"
      },
-     "momentum": -0.304732
+     "momentum": -0.317321
     },
     {
      "topic": "applications",
@@ -301,36 +301,6 @@
   }
  ],
  "resolved": [
-  {
-   "id": "trend-quarter-2026-09-11",
-   "horizon": "quarter",
-   "created": "2026-09-11",
-   "target_date": "2026-12-11",
-   "direction": "insufficient_data",
-   "confidence": "low",
-   "observed": "negative",
-   "correct": false
-  },
-  {
-   "id": "trend-month-2026-11-11",
-   "horizon": "month",
-   "created": "2026-11-11",
-   "target_date": "2026-12-11",
-   "direction": "neutral",
-   "confidence": "high",
-   "observed": "negative",
-   "correct": false
-  },
-  {
-   "id": "trend-week-2026-12-04",
-   "horizon": "week",
-   "created": "2026-12-04",
-   "target_date": "2026-12-11",
-   "direction": "negative",
-   "confidence": "medium",
-   "observed": "negative",
-   "correct": true
-  },
   {
    "id": "trend-quarter-2026-09-10",
    "horizon": "quarter",
@@ -800,29 +770,59 @@
    "confidence": "high",
    "observed": "negative",
    "correct": true
+  },
+  {
+   "id": "trend-quarter-2026-08-25",
+   "horizon": "quarter",
+   "created": "2026-08-25",
+   "target_date": "2026-11-24",
+   "direction": "insufficient_data",
+   "confidence": "low",
+   "observed": "positive",
+   "correct": false
+  },
+  {
+   "id": "trend-month-2026-10-25",
+   "horizon": "month",
+   "created": "2026-10-25",
+   "target_date": "2026-11-24",
+   "direction": "positive",
+   "confidence": "high",
+   "observed": "positive",
+   "correct": true
+  },
+  {
+   "id": "trend-week-2026-11-17",
+   "horizon": "week",
+   "created": "2026-11-17",
+   "target_date": "2026-11-24",
+   "direction": "negative",
+   "confidence": "high",
+   "observed": "positive",
+   "correct": false
   }
  ],
  "record": {
-  "resolved": 243,
-  "correct": 82,
+  "resolved": 240,
+  "correct": 81,
   "rate": 34,
   "open": 4,
   "by_horizon": [
    {
     "horizon": "week",
-    "resolved": 116,
-    "correct": 46,
-    "rate": 40
+    "resolved": 115,
+    "correct": 45,
+    "rate": 39
    },
    {
     "horizon": "month",
-    "resolved": 94,
+    "resolved": 93,
     "correct": 36,
-    "rate": 38
+    "rate": 39
    },
    {
     "horizon": "quarter",
-    "resolved": 33,
+    "resolved": 32,
     "correct": 0,
     "rate": 0
    }
@@ -831,19 +831,19 @@
  "calibration": [
   {
    "confidence": "low",
-   "n": 54,
+   "n": 53,
    "correct": 0,
    "rate": 0
   },
   {
    "confidence": "medium",
-   "n": 13,
-   "correct": 8,
-   "rate": 62
+   "n": 12,
+   "correct": 7,
+   "rate": 58
   },
   {
    "confidence": "high",
-   "n": 176,
+   "n": 175,
    "correct": 74,
    "rate": 42
   }

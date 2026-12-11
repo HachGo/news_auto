@@ -1,0 +1,472 @@
+{
+ "as_of": "2026-12-11",
+ "summary": {
+  "registered": 10,
+  "open": 10,
+  "resolved": 0,
+  "brier": null,
+  "baseline_brier": null,
+  "skill": null,
+  "hits": 0,
+  "enough": false,
+  "min_sample": 30,
+  "coin": 50,
+  "next": {
+   "id": "judg-2026-12-05-06-nfci-positive-2027-02-26",
+   "n": 6,
+   "due": "2027-02-26"
+  }
+ },
+ "calibration": [],
+ "questions": [
+  {
+   "id": "judg-2026-12-05-06-nfci-positive-2027-02-26",
+   "n": 6,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "2027-02-26 当周芝加哥联储全国金融状况指数 NFCI 高于 0（比历史平均更紧）",
+    "en": "The Chicago Fed NFCI for the week of 2027-02-26 is above 0 (tighter than average)"
+   },
+   "p": 3,
+   "words": {
+    "zh": "极不可能",
+    "en": "very unlikely"
+   },
+   "rationale": {
+    "zh": "本站观测台基准模型概率 3%（历史发生率 7%）；当前 −0.41，金融体系未承压。",
+    "en": "The observatory's baseline model gives 3% (historical rate 7%); currently −0.41, no systemic strain."
+   },
+   "invalidation": {
+    "zh": "信用事件从 AI 板块外溢到银行或私募信贷。",
+    "en": "A credit event spills from the AI sector into banks or private credit."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-02-26",
+   "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-05-sox-half-peak-2027h1",
+   "n": 5,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "费城半导体指数在 2027-06-30 前收盘跌破 7,317.36（较峰值 −50%）",
+    "en": "The Philadelphia Semiconductor Index closes below 7,317.36 (−50% from peak) by 2027-06-30"
+   },
+   "p": 25,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "还需再跌约 22%；2000 年以来一年内出现 30% 以上回撤的频率约 52%，但已大幅下跌。",
+    "en": "Needs a further ~22% fall; since 2000 a 30%+ drawdown within a year happened ~52% of the time, but much of the fall has already happened."
+   },
+   "invalidation": {
+    "zh": "金融状况急剧收紧（NFCI 转正）。",
+    "en": "Financial conditions tighten sharply (NFCI turns positive)."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-06-30",
+   "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-01-capex-yoy-q3-2027",
+   "n": 1,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "四大云厂商 2027 年第三季度资本开支同比增速低于 2026 年第三季度的 +107.588%",
+    "en": "Big-four hyperscaler capex growth in Q3 2027 is below Q3 2026's +107.588% year on year"
+   },
+   "p": 92,
+   "words": {
+    "zh": "极可能",
+    "en": "very likely"
+   },
+   "rationale": {
+    "zh": "基数效应：要持平需单季超过 4,000 亿美元。",
+    "en": "Base effect: matching it would need over $400B in one quarter."
+   },
+   "invalidation": {
+    "zh": "AI 需求再次加速，且四家同时大幅上调资本开支指引。",
+    "en": "AI demand re-accelerates and all four sharply raise capex guidance."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-07-01",
+   "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-08-csd-emp-yoy-negative-2027-12",
+   "n": 8,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2027 年 12 月美国计算机系统设计业就业仍同比下降",
+    "en": "US computer systems design employment is still down year on year in December 2027"
+   },
+   "p": 60,
+   "words": {
+    "zh": "略偏向",
+    "en": "leaning yes"
+   },
+   "rationale": {
+    "zh": "2023 年 3 月峰值以来下降 5.3%，连续三年同比为负；对应恩格斯停顿。",
+    "en": "Down 5.3% since the March 2023 peak, negative year on year for three straight years; an Engels'-pause pattern."
+   },
+   "invalidation": {
+    "zh": "AI 部署带动集成与咨询需求反弹。",
+    "en": "AI deployment drives a rebound in integration and consulting demand."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-12-01",
+   "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv，首次公布值",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-02-capex-2027-above-2026",
+   "n": 2,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "四大云厂商 2027 年全年资本开支合计高于 2026 年",
+    "en": "Big-four hyperscaler capex for full-year 2027 exceeds 2026"
+   },
+   "p": 75,
+   "words": {
+    "zh": "很可能",
+    "en": "likely"
+   },
+   "rationale": {
+    "zh": "历次转折点投资见顶晚于价格 1–2 年（铁路 1845→1847；电信 2000→2001），已签合同推动继续增长。",
+    "en": "At past turning points investment peaked 1–2 years after prices (railways 1845→1847; telecom 2000→2001); signed contracts keep it rising."
+   },
+   "invalidation": {
+    "zh": "2027 年初财报季集体下调资本开支指引。",
+    "en": "Capex guidance is cut across the board in the early-2027 earnings season."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-12-31",
+   "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-04-sox-new-high-2027",
+   "n": 4,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "费城半导体指数在 2027-12-31 前收盘突破 14,634.72（2026-06-22 高点）",
+    "en": "The Philadelphia Semiconductor Index closes above 14,634.72 (2026-06-22 peak) by 2027-12-31"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "2000 年以来跌幅超过 35% 后的修复结果不一（2000–02 年未修复，2022–23 年修复）。",
+    "en": "Since 2000, recoveries after falls of more than 35% have been mixed (none in 2000–02, full in 2022–23)."
+   },
+   "invalidation": {
+    "zh": "资本开支指引上调叠加降息。",
+    "en": "Raised capex guidance combined with rate cuts."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-12-31",
+   "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-07-btos-ai-30pct-2027",
+   "n": 7,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "美国人口普查局 BTOS 2027 年最后一期调查中，使用 AI 的企业占比 ≥ 30%",
+    "en": "In the last 2027 Census BTOS survey, the share of businesses using AI is ≥ 30%"
+   },
+   "p": 50,
+   "words": {
+    "zh": "五五开",
+    "en": "toss-up"
+   },
+   "rationale": {
+    "zh": "过去一年 +7 个百分点（17.3→24.6），但最近两个月持平。",
+    "en": "+7 points over the past year (17.3→24.6), but flat for the past two months."
+   },
+   "invalidation": {
+    "zh": "问卷措辞再次改版（将使本题按人工规则处理）。",
+    "en": "The survey wording changes again (would move this question to manual resolution)."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-12-31",
+   "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-09-us-productivity-2027-3pct",
+   "n": 9,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "2027 年美国非农企业劳动生产率年均增速 ≥ 3%",
+    "en": "US nonfarm business labor productivity grows ≥ 3% in 2027 (annual average)"
+   },
+   "p": 25,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "基准率：2006–2025 年有 4 年 ≥ 3%（2009、2010、2020、2024），约 20%；近三年 2.1%、3.1%、2.4%。J 曲线意味着 AI 的总量贡献仍有滞后，只在基准率上小幅上调。",
+    "en": "Base rate: 4 of 20 years in 2006–2025 reached ≥3% (2009, 2010, 2020, 2024), about 20%; the last three years were 2.1%, 3.1%, 2.4%. The J-curve implies AI's aggregate contribution still lags, so only a small upward adjustment."
+   },
+   "invalidation": {
+    "zh": "衰退导致工时骤降（周期性抬高生产率）。",
+    "en": "A recession cuts hours sharply (a cyclical productivity boost)."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2027-12-31",
+   "source": "BLS 非农企业每小时产出（FRED OPHNFB，季度指数的年均值）→ history/revolution/PRODUCTIVITY.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-03-capex-yoy-negative-by-2028",
+   "n": 3,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "2028 年底前，四大云厂商资本开支至少有一个季度同比下降（2026Q4–2028Q4）",
+    "en": "Before end-2028, big-four hyperscaler capex falls year on year in at least one quarter (2026Q4–2028Q4)"
+   },
+   "p": 35,
+   "words": {
+    "zh": "略不利",
+    "en": "leaning no"
+   },
+   "rationale": {
+    "zh": "转折点后的投资收缩通常滞后 1–2 年出现。",
+    "en": "Investment contraction after a turning point usually lags by 1–2 years."
+   },
+   "invalidation": {
+    "zh": "SOX 重回新高、融资环境重新放松。",
+    "en": "SOX returns to new highs and funding conditions loosen again."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2028-10-01",
+   "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-05-10-ai-layoff-law-2027",
+   "n": 10,
+   "created": "2026-12-05",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2027-12-31 前，美、欧、中、日、英任一出台专门针对 AI 导致裁员的强制性措施（预告期、再培训费或自动化税之一），以法律或行政法规形式正式颁布",
+    "en": "By 2027-12-31, the US, EU, China, Japan or UK formally enacts a binding measure aimed specifically at AI-driven layoffs (notice period, retraining levy or automation tax), as a law or administrative regulation"
+   },
+   "p": 20,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "制度重建通常在泡沫破裂之后且滞后数年（1833 年《工厂法》、新政）。",
+    "en": "Institutional rebuilding usually follows the bust with a lag of years (1833 Factory Act, the New Deal)."
+   },
+   "invalidation": {
+    "zh": "大规模、集中的白领裁员事件引发立法快速通道。",
+    "en": "A large, concentrated white-collar layoff wave fast-tracks legislation."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": true,
+   "due": null,
+   "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算",
+   "status": "open"
+  }
+ ],
+ "bands": [
+  {
+   "range": "≤ 10%",
+   "zh": "极不可能",
+   "en": "very unlikely"
+  },
+  {
+   "range": "10–34%",
+   "zh": "不太可能",
+   "en": "unlikely"
+  },
+  {
+   "range": "34–45%",
+   "zh": "略不利",
+   "en": "leaning no"
+  },
+  {
+   "range": "45–55%",
+   "zh": "五五开",
+   "en": "toss-up"
+  },
+  {
+   "range": "55–66%",
+   "zh": "略偏向",
+   "en": "leaning yes"
+  },
+  {
+   "range": "66–90%",
+   "zh": "很可能",
+   "en": "likely"
+  },
+  {
+   "range": "≥ 90%",
+   "zh": "极可能",
+   "en": "very likely"
+  }
+ ],
+ "principles": [
+  {
+   "key": "C1",
+   "name": {
+    "zh": "未来只能用概率描述",
+    "en": "The future is stated in probabilities"
+   },
+   "rule": {
+    "zh": "每条预测都有概率 p，截断在 3%–97%，从不给 0% 或 100%；不说“必然”“肯定”。",
+    "en": "Every forecast carries a probability p, capped to 3%–97%, never 0% or 100%; no “certainly” or “bound to”."
+   }
+  },
+  {
+   "key": "C2",
+   "name": {
+    "zh": "先登记，后结算，不改不删",
+    "en": "Register first, resolve later, never edit"
+   },
+   "rule": {
+    "zh": "题目在结果可知之前写入台账，git 提交时间即登记时间；之后只追加结算记录，错了的预测与对的同样展示。",
+    "en": "Questions enter the ledger before the outcome is knowable; the git commit time is the registration time. Afterwards only resolutions are appended, and wrong calls are shown like right ones."
+   }
+  },
+  {
+   "key": "C3",
+   "name": {
+    "zh": "每个预测都有对照",
+    "en": "Every forecast has a baseline"
+   },
+   "rule": {
+    "zh": "同时记录抛硬币基准（50%）的得分；技能分 = 1 − Brier_预测 / Brier_基准，大于 0 才算比瞎猜好。",
+    "en": "The coin-flip baseline (50%) is scored alongside; skill = 1 − Brier_forecast / Brier_baseline, and only above 0 beats guessing."
+   }
+  },
+  {
+   "key": "C4",
+   "name": {
+    "zh": "校准优先于命中率",
+    "en": "Calibration over hit rate"
+   },
+   "rule": {
+    "zh": "主指标是 Brier 分与校准（说 70% 的事约 70% 发生）；命中率只作参考。",
+    "en": "The main measures are the Brier score and calibration (things called 70% happen about 70% of the time); hit rate is secondary."
+   }
+  },
+  {
+   "key": "C5",
+   "name": {
+    "zh": "回测与实盘分开",
+    "en": "Backtests and live results are kept apart"
+   },
+   "rule": {
+    "zh": "回测数字永远标注“回测”；实盘成绩单列，已结算少于 30 题时标注“样本不足”。",
+    "en": "Backtest numbers are always labelled as such; live results are shown separately and marked “too few” below 30 resolved questions."
+   }
+  },
+  {
+   "key": "C6",
+   "name": {
+    "zh": "模型要赢了才上场；判断要标明",
+    "en": "Models must earn their place; judgments are labelled"
+   },
+   "rule": {
+    "zh": "信号模型在回测中跑赢基准才替代基准；没有回测的判断预测一律标注“判断，未经回测”。",
+    "en": "A signal model replaces the baseline only after beating it in backtests; judgment forecasts without a backtest are always labelled “judgment, not backtested”."
+   }
+  },
+  {
+   "key": "C7",
+   "name": {
+    "zh": "写明会让它失效的条件",
+    "en": "State what would prove it wrong"
+   },
+   "rule": {
+    "zh": "每条预测附依据与“什么情况下这个判断会被推翻”。",
+    "en": "Every forecast carries its reasoning and what would overturn it."
+   }
+  },
+  {
+   "key": "C8",
+   "name": {
+    "zh": "关注社会级变革",
+    "en": "Focus on change that reshapes society"
+   },
+   "rule": {
+    "zh": "重点是科技、生产力与生产关系的变革；股市与指数用来练习和检验校准。",
+    "en": "The focus is change in technology, productivity and the relations of production; stocks and indices are practice for checking calibration."
+   }
+  },
+  {
+   "key": "C9",
+   "name": {
+    "zh": "不是投资建议",
+    "en": "Not investment advice"
+   },
+   "rule": {
+    "zh": "预测用于检验方法与校准，不构成任何买卖建议，本站不做自动交易。",
+    "en": "Forecasts test method and calibration; they are not advice to buy or sell, and the site does no trading."
+   }
+  },
+  {
+   "key": "C10",
+   "name": {
+    "zh": "概率用词固定",
+    "en": "Fixed probability words"
+   },
+   "rule": {
+    "zh": "文字表述与概率区间一一对应（见下表），“可能”在全站含义相同。",
+    "en": "Each phrase maps to one probability band (table below), so a word means the same everywhere on the site."
+   }
+  }
+ ]
+}
