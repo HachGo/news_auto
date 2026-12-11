@@ -1,8 +1,14 @@
 name: Daily News
 
 on:
+  # GitHub 定时触发经常延迟数小时甚至丢弃（整点最拥挤）。这里错开整点设多个时段：
+  # 第一个真正跑起来的负责当天抓取，之后的由 gate 发现当天日报已存在而跳过。
   schedule:
-    - cron: "0 22 * * *" # UTC 22:00 = 北京时间 06:00
+    - cron: "17 22 * * *" # 北京时间 06:17
+    - cron: "47 23 * * *" # 07:47
+    - cron: "17 1 * * *"  # 09:17
+    - cron: "17 3 * * *"  # 11:17
+    - cron: "17 6 * * *"  # 14:17（兜底）
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,7 +23,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Skip if today's news already exists (schedule only)
+        id: check
+        run: |
+          today=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "content/ai/${today}.md" ]; then
+            echo "今天（${today}）的日报已生成，本次定时触发跳过。"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -96,7 +123,12 @@ jobs:
             echo "No new content to commit."
           else
             git commit -m "chore: daily news $(TZ=Asia/Shanghai date +%Y-%m-%d)"
-            git push
+            # 运行期间 main 可能已有新提交（例如合并了 PR）：先变基再推，最多重试 3 次
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              echo "推送失败，第 ${i} 次重试"; sleep 5
+            done
+            exit 1
           fi
 
       - name: Setup Hugo
