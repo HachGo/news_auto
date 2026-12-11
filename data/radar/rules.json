@@ -934,8 +934,391 @@
             },
             {
               "label": {
-                "zh": "方向判断不给概率",
-                "en": "Direction calls carry no probabilities"
+                "zh": "rules-v1 方向判断不给概率，因此按 C1 不算预测、不进入台账",
+                "en": "rules-v1 direction calls carry no probability, so under C1 they are not forecasts and stay out of the ledger"
+              },
+              "desc": {
+                "zh": "",
+                "en": ""
+              },
+              "kind": "locked",
+              "value": {
+                "zh": "",
+                "en": ""
+              },
+              "chips": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forecast",
+      "steps": [
+        5
+      ],
+      "name": {
+        "zh": "预测原则",
+        "en": "Forecast charter"
+      },
+      "desc": {
+        "zh": "概率、登记与计分",
+        "en": "Probability, registration and scoring"
+      },
+      "groups": [
+        {
+          "title": {
+            "zh": "十条原则",
+            "en": "Ten principles"
+          },
+          "rows": [
+            {
+              "label": {
+                "zh": "未来只能用概率描述",
+                "en": "The future is stated in probabilities"
+              },
+              "desc": {
+                "zh": "每条预测都有概率 p，截断在 3%–97%，从不给 0% 或 100%；不说“必然”“肯定”。",
+                "en": "Every forecast carries a probability p, capped to 3%–97%, never 0% or 100%; no “certainly” or “bound to”."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C1",
+                "en": "C1"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "先登记，后结算，不改不删",
+                "en": "Register first, resolve later, never edit"
+              },
+              "desc": {
+                "zh": "题目在结果可知之前写入台账，git 提交时间即登记时间；之后只追加结算记录，错了的预测与对的同样展示。",
+                "en": "Questions enter the ledger before the outcome is knowable; the git commit time is the registration time. Afterwards only resolutions are appended, and wrong calls are shown like right ones."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C2",
+                "en": "C2"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "每个预测都有对照",
+                "en": "Every forecast has a baseline"
+              },
+              "desc": {
+                "zh": "同时记录抛硬币基准（50%）的得分；技能分 = 1 − Brier_预测 / Brier_基准，大于 0 才算比瞎猜好。",
+                "en": "The coin-flip baseline (50%) is scored alongside; skill = 1 − Brier_forecast / Brier_baseline, and only above 0 beats guessing."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C3",
+                "en": "C3"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "校准优先于命中率",
+                "en": "Calibration over hit rate"
+              },
+              "desc": {
+                "zh": "主指标是 Brier 分与校准（说 70% 的事约 70% 发生）；命中率只作参考。",
+                "en": "The main measures are the Brier score and calibration (things called 70% happen about 70% of the time); hit rate is secondary."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C4",
+                "en": "C4"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "回测与实盘分开",
+                "en": "Backtests and live results are kept apart"
+              },
+              "desc": {
+                "zh": "回测数字永远标注“回测”；实盘成绩单列，已结算少于 30 题时标注“样本不足”。",
+                "en": "Backtest numbers are always labelled as such; live results are shown separately and marked “too few” below 30 resolved questions."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C5",
+                "en": "C5"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "模型要赢了才上场；判断要标明",
+                "en": "Models must earn their place; judgments are labelled"
+              },
+              "desc": {
+                "zh": "信号模型在回测中跑赢基准才替代基准；没有回测的判断预测一律标注“判断，未经回测”。",
+                "en": "A signal model replaces the baseline only after beating it in backtests; judgment forecasts without a backtest are always labelled “judgment, not backtested”."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C6",
+                "en": "C6"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "写明会让它失效的条件",
+                "en": "State what would prove it wrong"
+              },
+              "desc": {
+                "zh": "每条预测附依据与“什么情况下这个判断会被推翻”。",
+                "en": "Every forecast carries its reasoning and what would overturn it."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C7",
+                "en": "C7"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "关注社会级变革",
+                "en": "Focus on change that reshapes society"
+              },
+              "desc": {
+                "zh": "重点是科技、生产力与生产关系的变革；股市与指数用来练习和检验校准。",
+                "en": "The focus is change in technology, productivity and the relations of production; stocks and indices are practice for checking calibration."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C8",
+                "en": "C8"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "不是投资建议",
+                "en": "Not investment advice"
+              },
+              "desc": {
+                "zh": "预测用于检验方法与校准，不构成任何买卖建议，本站不做自动交易。",
+                "en": "Forecasts test method and calibration; they are not advice to buy or sell, and the site does no trading."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C9",
+                "en": "C9"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "概率用词固定",
+                "en": "Fixed probability words"
+              },
+              "desc": {
+                "zh": "文字表述与概率区间一一对应（见下表），“可能”在全站含义相同。",
+                "en": "Each phrase maps to one probability band (table below), so a word means the same everywhere on the site."
+              },
+              "kind": "value",
+              "value": {
+                "zh": "C10",
+                "en": "C10"
+              },
+              "chips": []
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "概率用语",
+            "en": "Probability words"
+          },
+          "rows": [
+            {
+              "label": {
+                "zh": "用语对照",
+                "en": "Word bands"
+              },
+              "desc": {
+                "zh": "每个用语只对应一个概率区间，全站一致",
+                "en": "Each phrase maps to one band, everywhere on the site"
+              },
+              "kind": "list",
+              "value": {
+                "zh": "",
+                "en": ""
+              },
+              "chips": [
+                {
+                  "label": {
+                    "zh": "≤ 10%",
+                    "en": "≤ 10%"
+                  },
+                  "desc": {
+                    "zh": "极不可能",
+                    "en": "very unlikely"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "10–34%",
+                    "en": "10–34%"
+                  },
+                  "desc": {
+                    "zh": "不太可能",
+                    "en": "unlikely"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "34–45%",
+                    "en": "34–45%"
+                  },
+                  "desc": {
+                    "zh": "略不利",
+                    "en": "leaning no"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "45–55%",
+                    "en": "45–55%"
+                  },
+                  "desc": {
+                    "zh": "五五开",
+                    "en": "toss-up"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "55–66%",
+                    "en": "55–66%"
+                  },
+                  "desc": {
+                    "zh": "略偏向",
+                    "en": "leaning yes"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "66–90%",
+                    "en": "66–90%"
+                  },
+                  "desc": {
+                    "zh": "很可能",
+                    "en": "likely"
+                  }
+                },
+                {
+                  "label": {
+                    "zh": "≥ 90%",
+                    "en": "≥ 90%"
+                  },
+                  "desc": {
+                    "zh": "极可能",
+                    "en": "very likely"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "登记与计分",
+            "en": "Registration and scoring"
+          },
+          "rows": [
+            {
+              "label": {
+                "zh": "概率范围",
+                "en": "Probability range"
+              },
+              "desc": {
+                "zh": "",
+                "en": ""
+              },
+              "kind": "value",
+              "value": {
+                "zh": "3%–97%",
+                "en": "3%–97%"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "计分",
+                "en": "Score"
+              },
+              "desc": {
+                "zh": "",
+                "en": ""
+              },
+              "kind": "value",
+              "value": {
+                "zh": "Brier 分 = (p − 结果)²，越低越好；0.25 等于永远说 50%",
+                "en": "Brier = (p − outcome)², lower is better; 0.25 equals always saying 50%"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "对照基准",
+                "en": "Baseline"
+              },
+              "desc": {
+                "zh": "技能分 = 1 − Brier_预测 / Brier_基准",
+                "en": "Skill = 1 − Brier_forecast / Brier_baseline"
+              },
+              "kind": "value",
+              "value": {
+                "zh": "抛硬币 50%",
+                "en": "Coin flip 50%"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "样本门槛",
+                "en": "Sample threshold"
+              },
+              "desc": {
+                "zh": "",
+                "en": ""
+              },
+              "kind": "value",
+              "value": {
+                "zh": "已结算 < 30 题时标注“样本不足”",
+                "en": "Marked “too few” below 30 resolved"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "结算",
+                "en": "Resolution"
+              },
+              "desc": {
+                "zh": "题目在 data/ledger/questions/，结算在 data/ledger/resolutions/，全部公开在 GitHub",
+                "en": "Questions live in data/ledger/questions/ and resolutions in data/ledger/resolutions/, all public on GitHub"
+              },
+              "kind": "value",
+              "value": {
+                "zh": "每日任务按公开数据自动结算到期题；无法用数据判定的题人工结算",
+                "en": "The daily job resolves due questions from public data; questions no series can settle are resolved by hand"
+              },
+              "chips": []
+            },
+            {
+              "label": {
+                "zh": "登记后不改不删，错的照样展示",
+                "en": "Never edited after registration; wrong calls stay visible"
               },
               "desc": {
                 "zh": "",

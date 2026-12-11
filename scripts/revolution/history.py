@@ -213,15 +213,8 @@ def checklist(raw, charts, resolutions):
 # ---------- 判断题与情景 ----------
 
 def due_date(rule):
-    """题目最早可能结算的日期（展示用）。"""
-    kind = rule["kind"]
-    if kind in ("value_at", "yoy"):
-        return rule["date"]
-    if kind in ("hit", "yoy_hit"):
-        return rule["end"]
-    if kind in ("annual_growth", "last_in_period"):
-        return f"{rule['year']}-12-31"
-    return None
+    from ledger import resolve
+    return resolve.due_date(rule)
 
 
 def judgments(root):

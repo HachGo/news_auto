@@ -1049,3 +1049,91 @@
   translation: "口径变更"
 - id: revh_q7
   translation: "第 7 题阈值 30%"
+
+# 预测台账（/track-record/）
+- id: tr_desc
+  translation: "每一条概率预测都在结果揭晓前登记在这里，到期按公开数据结算，对的错的都保留。"
+- id: tr_rules_link
+  translation: "规则见「规则 › 预测原则」→"
+- id: tr_registered
+  translation: "已登记"
+- id: tr_open
+  translation: "待结算"
+- id: tr_resolved
+  translation: "已结算"
+- id: tr_empty
+  translation: "台账里还没有题目。"
+- id: tr_score
+  translation: "成绩"
+- id: tr_score_desc
+  translation: "只算已结算的题。Brier 分越低越好；永远说 {{ .Coin }}% 的得分是 0.25。"
+- id: tr_too_few
+  translation: "样本不足（< {{ .N }} 题），暂不具参考性"
+- id: tr_brier
+  translation: "平均 Brier 分"
+- id: tr_brier_hint
+  translation: "(概率 − 结果)² 的平均"
+- id: tr_coin_brier
+  translation: "抛硬币（{{ .Coin }}%）"
+- id: tr_coin_hint
+  translation: "同一批题的对照得分"
+- id: tr_skill
+  translation: "技能分"
+- id: tr_skill_hint
+  translation: "1 − Brier / 基准；大于 0 才比瞎猜好"
+- id: tr_hits
+  translation: "方向命中"
+- id: tr_hits_hint
+  translation: "≥ 50% 的发生、< 50% 的未发生；仅作参考"
+- id: tr_none_yet
+  translation: "还没有题目到期。最早的是第 {{ .N }} 题，{{ .Due }} 到期，还有 {{ .Days }} 天。"
+- id: tr_see
+  translation: "查看该题 ↓"
+- id: tr_calibration
+  translation: "校准"
+- id: tr_calibration_desc
+  translation: "按说出的概率分组，比较实际发生的比例。完美校准时两者相等。"
+- id: tr_bin
+  translation: "概率区间"
+- id: tr_said
+  translation: "平均说的概率"
+- id: tr_happened
+  translation: "实际发生比例"
+- id: tr_questions
+  translation: "全部题目"
+- id: tr_questions_desc
+  translation: "按截止日排列；已结算的排在后面，错的标红但不隐藏。展开可看依据与失效条件。"
+- id: tr_bands
+  translation: "概率用语"
+- id: tr_registered_on
+  translation: "登记"
+- id: tr_judgment
+  translation: "判断 · 未经回测"
+- id: tr_model
+  translation: "模型"
+- id: tr_axis_productivity
+  translation: "生产力"
+- id: tr_axis_relations
+  translation: "生产关系"
+- id: tr_axis_market
+  translation: "市场"
+- id: tr_axis_tech
+  translation: "科技"
+- id: tr_why
+  translation: "依据与失效条件"
+- id: tr_rationale
+  translation: "依据："
+- id: tr_invalidation
+  translation: "会被推翻，如果："
+- id: tr_source
+  translation: "结算数据："
+- id: tr_days_left
+  translation: "还有 {{ .Days }} 天"
+- id: tr_awaiting_data
+  translation: "等待数据发布"
+- id: tr_questions_note
+  translation: "这批判断题依据工业革命的历史类比，详见"
+- id: tr_history_link
+  translation: "观测台 · 历史对照"
+- id: tr_github_link
+  translation: "GitHub 上的原始台账"

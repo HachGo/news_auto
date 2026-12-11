@@ -142,4 +142,4 @@ def test_history_page_builds_bilingual_with_tabs(tmp_path):
         assert f'/news_auto/{lang_dir}revolution/history/' in observatory      # 观测台有分页入口
         home = (out / lang_dir / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<ul id="?menu"?[^>]*>(.*?)</ul>', home, re.S)
-        assert nav and "revolution" not in nav.group(1)                       # 不进主导航
+        assert nav and f"/news_auto/{lang_dir}revolution/" in nav.group(1)     # 观测台在主导航
