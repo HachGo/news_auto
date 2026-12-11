@@ -272,7 +272,7 @@ def test_page_builds_bilingual_and_navigation_is_unchanged(tmp_path):
         assert "revolution/" in home                                # 首页有入口
         assert "echarts" not in home
         nav = re.search(r'<ul id="?menu"?[^>]*>(.*?)</ul>', home, re.S)
-        assert nav and "revolution" not in nav.group(1)             # 不进主导航
+        assert nav and "revolution/" in nav.group(1) and "track-record/" in nav.group(1)  # 观测台与预测台账在主导航
 
 
 # ---------- Census BTOS ----------

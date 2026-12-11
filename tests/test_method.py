@@ -33,7 +33,7 @@ def test_rules_include_every_feed_and_public_values():
     config = load_config()
     config["block_keywords"] = ["CUSTOM_BLOCK_SENTINEL", "自定义排除词"]
     result = build_rules(config)
-    assert [s["key"] for s in result["sections"]] == ["fetch", "filter", "analyze", "publish"]
+    assert [s["key"] for s in result["sections"]] == ["fetch", "filter", "analyze", "forecast", "publish"]
     assert len(result["sources"]) == len(config["feeds"]) + 3 + 5
     idea_sources = [source for source in result["sources"] if source["section"] == "ideas"]
     assert [source["name"]["en"] for source in idea_sources] == ["Show HN", "GitHub", "V2EX", "Hackaday", "SSPAI"]

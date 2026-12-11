@@ -45,6 +45,18 @@ def words(p):
     raise ValueError(p)
 
 
+def due_date(rule):
+    """题目最早可能结算的日期（展示用）；人工结算题返回 None。"""
+    kind = rule["kind"]
+    if kind in ("value_at", "yoy"):
+        return rule["date"]
+    if kind in ("hit", "yoy_hit"):
+        return rule["end"]
+    if kind in ("annual_growth", "last_in_period"):
+        return f"{rule['year']}-12-31"
+    return None
+
+
 def read_series(folder, name):
     """[(date, value)] 按日期升序；CAPEX_TOTAL 为四家合计。"""
     folder = Path(folder)

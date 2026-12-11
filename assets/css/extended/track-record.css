@@ -1,0 +1,30 @@
+/* 预测台账（/track-record/） */
+body.section-track-record .main { max-width: var(--wide-width); padding: 44px 28px 72px; }
+.track-record-page .radar-description a { white-space: nowrap; }
+.tr-table .tr-statement { min-width: 280px; }
+.tr-score { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tr-kpi { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; }
+.tr-kpi span { color: var(--muted); font-size: 12px; }
+.tr-kpi strong { font-size: 26px; font-weight: 500; color: var(--ink); }
+.tr-kpi strong.is-up { color: var(--field-finance-fg); }
+.tr-kpi strong.is-down { color: var(--field-world-fg); }
+.tr-kpi small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.tr-bands { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.tr-bands li { margin: 0; }
+.tr-bands .mono { margin-right: 6px; color: var(--ink); }
+.tr-table td small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.tr-statement { margin: 0; line-height: 1.55; }
+.tr-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.tr-details { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.tr-details summary { cursor: pointer; width: fit-content; }
+.tr-details p { margin: 6px 0 0; line-height: 1.55; }
+.tr-details strong { color: var(--ink); font-weight: 500; }
+.tr-source { word-break: break-word; }
+.tr-table tr.is-wrong td:first-child { box-shadow: inset 3px 0 0 var(--field-world-fg); }
+.kind-chip.tr-wrong { background: var(--field-world-bg, var(--soft)); color: var(--field-world-fg); }
+.tr-bar { position: relative; display: inline-block; width: 120px; height: 8px; margin-right: 8px; border-radius: 4px; background: var(--soft); vertical-align: middle; }
+.tr-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--ink); opacity: 0.7; }
+.tr-bar b { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--field-world-fg); }
+@media (max-width: 760px) {
+  .tr-score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

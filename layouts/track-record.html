@@ -1,0 +1,91 @@
+{{- define "main" -}}
+{{- $lang := cond (eq site.Language.Lang "en") "en" "zh" -}}
+{{- $d := site.Data.radar.track_record | default dict -}}
+{{- $s := $d.summary | default dict -}}
+{{- $qs := $d.questions | default slice -}}
+<div class="radar-page track-record-page">
+  <header class="radar-header">
+    <div>
+      {{- with $d.as_of }}<p class="radar-updated mono"><span class="dot dot-ai_tech" aria-hidden="true"></span>{{ i18n "updated_at" (dict "Time" .) }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="radar-description">{{ i18n "tr_desc" }} <a href="{{ "rules/#forecast" | relLangURL }}">{{ i18n "tr_rules_link" }}</a></p>
+    </div>
+    {{- if $qs }}
+    <div class="radar-stats mono">
+      <div><strong>{{ $s.registered }}</strong><span>{{ i18n "tr_registered" }}</span></div>
+      <div><strong>{{ $s.open }}</strong><span>{{ i18n "tr_open" }}</span></div>
+      <div><strong>{{ $s.resolved }}</strong><span>{{ i18n "tr_resolved" }}</span></div>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if not $qs }}
+  <p class="panel radar-empty">{{ i18n "tr_empty" }}</p>
+  {{- else }}
+
+  {{- /* 一、成绩 */}}
+  <section id="score" class="outlook-section" aria-labelledby="score-title">
+    <div class="outlook-head"><div><h2 id="score-title">{{ i18n "tr_score" }}</h2><p class="outlook-sub">{{ i18n "tr_score_desc" (dict "Coin" $s.coin) }}</p></div>
+      {{- if and $s.resolved (not $s.enough) }}<span class="kind-chip kind-research">{{ i18n "tr_too_few" (dict "N" $s.min_sample) }}</span>{{ end }}</div>
+    <div class="tr-score">
+      <div class="panel tr-kpi"><span>{{ i18n "tr_brier" }}</span><strong class="mono">{{ with $s.brier }}{{ printf "%.3f" . }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_brier_hint" }}</small></div>
+      <div class="panel tr-kpi"><span>{{ i18n "tr_coin_brier" (dict "Coin" $s.coin) }}</span><strong class="mono">{{ with $s.baseline_brier }}{{ printf "%.3f" . }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_coin_hint" }}</small></div>
+      <div class="panel tr-kpi"><span>{{ i18n "tr_skill" }}</span><strong class="mono{{ with $s.skill }}{{ if gt . 0. }} is-up{{ else }} is-down{{ end }}{{ end }}">{{ with $s.skill }}{{ printf "%+.0f%%" (mul . 100) }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_skill_hint" }}</small></div>
+      <div class="panel tr-kpi"><span>{{ i18n "tr_hits" }}</span><strong class="mono">{{ if $s.resolved }}{{ $s.hits }} / {{ $s.resolved }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_hits_hint" }}</small></div>
+    </div>
+    {{- if not $s.resolved }}
+    {{- with $s.next }}
+    {{- $days := math.Ceil (div ((time .due).Sub now).Hours 24) }}
+    <p class="outlook-note">{{ i18n "tr_none_yet" (dict "N" .n "Due" .due "Days" (int $days)) }} <a href="#q-{{ .id }}">{{ i18n "tr_see" }}</a></p>
+    {{- end }}
+    {{- end }}
+  </section>
+
+  {{- /* 二、校准 */}}
+  {{- with $d.calibration }}
+  <section id="calibration" class="outlook-section" aria-labelledby="calibration-title">
+    <div class="outlook-head"><div><h2 id="calibration-title">{{ i18n "tr_calibration" }}</h2><p class="outlook-sub">{{ i18n "tr_calibration_desc" }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table">
+      <thead><tr><th>{{ i18n "tr_bin" }}</th><th>{{ i18n "tr_said" }}</th><th>{{ i18n "tr_happened" }}</th><th>n</th></tr></thead>
+      <tbody>{{ range . }}<tr><td class="mono">{{ .bin }}</td><td class="mono">{{ .said }}%</td>
+        <td><span class="tr-bar" aria-hidden="true"><i style="width: {{ .happened }}%"></i><b style="left: {{ .said }}%"></b></span><span class="mono">{{ .happened }}%</span></td><td class="mono">{{ .n }}</td></tr>{{ end }}</tbody>
+    </table></div>
+  </section>
+  {{- end }}
+
+  {{- /* 三、全部题目 */}}
+  <section id="questions" class="outlook-section" aria-labelledby="questions-title">
+    <div class="outlook-head"><div><h2 id="questions-title">{{ i18n "tr_questions" }}</h2><p class="outlook-sub">{{ i18n "tr_questions_desc" }}</p></div></div>
+    <ul class="tr-bands" aria-label="{{ i18n "tr_bands" }}">{{ range $d.bands }}<li><span class="mono">{{ .range }}</span>{{ index . $lang }}</li>{{ end }}</ul>
+    <div class="radar-table-wrap"><table class="radar-table tr-table">
+      <thead><tr><th>#</th><th>{{ i18n "revh_th_statement" }}</th><th>{{ i18n "revh_th_p" }}</th><th>{{ i18n "tr_registered_on" }}</th><th>{{ i18n "revh_th_due" }}</th><th>{{ i18n "revh_th_status" }}</th></tr></thead>
+      <tbody>
+      {{- range $qs }}
+      <tr id="q-{{ .id }}" class="{{ if eq .status "resolved" }}{{ if eq (ge .p 50) (eq .outcome 1) }}is-right{{ else }}is-wrong{{ end }}{{ end }}">
+        <td class="mono">{{ with .n }}{{ . }}{{ else }}—{{ end }}</td>
+        <td>
+          <p class="tr-statement">{{ index .statement $lang }}</p>
+          <p class="tr-tags">{{ if eq .issued_by "judgment" }}<span class="kind-chip kind-model">{{ i18n "tr_judgment" }}</span>{{ else }}<span class="kind-chip kind-observed">{{ i18n "tr_model" }}</span>{{ end }}{{ with .axis }}<span class="kind-chip">{{ i18n (printf "tr_axis_%s" .) }}</span>{{ end }}</p>
+          {{- if or .rationale .invalidation }}
+          <details class="tr-details"><summary>{{ i18n "tr_why" }}</summary>
+            {{ with .rationale }}<p><strong>{{ i18n "tr_rationale" }}</strong>{{ index . $lang }}</p>{{ end }}
+            {{ with .invalidation }}<p><strong>{{ i18n "tr_invalidation" }}</strong>{{ index . $lang }}</p>{{ end }}
+            {{ with .source }}<p class="tr-source"><strong>{{ i18n "tr_source" }}</strong>{{ . }}</p>{{ end }}
+          </details>
+          {{- end }}
+        </td>
+        <td class="mono rev-nowrap"><strong>{{ .p }}%</strong><small>{{ index .words $lang }}</small></td>
+        <td class="mono rev-nowrap">{{ .created }}</td>
+        <td class="mono rev-nowrap">{{ with .due }}{{ . }}{{ else }}{{ i18n "revh_manual" }}{{ end }}
+          {{- if and .due (eq .status "open") }}{{ $days := int (math.Ceil (div ((time .due).Sub now).Hours 24)) }}<small>{{ if gt $days 0 }}{{ i18n "tr_days_left" (dict "Days" $days) }}{{ else }}{{ i18n "tr_awaiting_data" }}{{ end }}</small>{{ end }}</td>
+        <td>{{ if eq .status "resolved" }}<span class="kind-chip {{ if eq (ge .p 50) (eq .outcome 1) }}kind-observed{{ else }}tr-wrong{{ end }}">{{ if eq .outcome 1 }}{{ i18n "revh_happened" }}{{ else }}{{ i18n "revh_not_happened" }}{{ end }}</span><small class="mono">Brier {{ printf "%.3f" .brier }} · {{ .resolved_on }}</small>{{ else }}<span class="kind-chip">{{ i18n "revh_open" }}</span>{{ end }}</td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+    <p class="outlook-note">{{ i18n "tr_questions_note" }} <a href="{{ "revolution/history/" | relLangURL }}#scenarios">{{ i18n "tr_history_link" }}</a> · <a href="{{ site.Params.githubURL }}/tree/main/data/ledger" target="_blank" rel="noopener">{{ i18n "tr_github_link" }}</a></p>
+  </section>
+  {{- end }}
+  <p class="outlook-note">{{ i18n "disclaimer" }}</p>
+</div>
+{{- end -}}

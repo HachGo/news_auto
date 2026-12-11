@@ -10,6 +10,7 @@ from urllib.parse import urlparse, unquote
 
 from cluster import SIMILARITY
 from lab import load_trackers
+from ledger import charter, resolve as ledger_resolve
 from ideas import FETCH_LIMIT as IDEA_FETCH_LIMIT, HALF_LIFE_DAYS as IDEA_HALF_LIFE, SITE_BOOST as IDEA_BOOST
 from ideas import SOURCE_MODULES as IDEA_SOURCES, WEIGHTS as IDEA_WEIGHTS
 from common import (
@@ -227,7 +228,26 @@ def build_rules(config):
                 _row("问题结算", "Question resolution", _pair("提问次日起每日涨跌幅复利累计至截止日后首个交易日", "Daily % changes compounded to the first trading day on or after the deadline"),
                      desc=_pair("不比较点位：不同行情来源的点位口径可能不同；休市重复的数据不计入", "Price levels are not compared because sources quote them differently; repeated holiday values are skipped")),
                 _row("对照基准", "Baseline", _pair("同期上涨天数占比（不是预测市场价格）", "Share of up days over the same period (not a prediction market)")),
-                locked("方向判断不给概率", "Direction calls carry no probabilities"),
+                locked("rules-v1 方向判断不给概率，因此按 C1 不算预测、不进入台账", "rules-v1 direction calls carry no probability, so under C1 they are not forecasts and stay out of the ledger"),
+            ]),
+        ]),
+        section("forecast", [5], "预测原则", "Forecast charter", "概率、登记与计分", "Probability, registration and scoring", [
+            group("十条原则", "Ten principles", [
+                _row(p["name"]["zh"], p["name"]["en"], _pair(p["key"], p["key"]), desc=p["rule"]) for p in charter.principles()]),
+            group("概率用语", "Probability words", [
+                _row("用语对照", "Word bands", kind="list",
+                     chips=[{"label": _pair(b["range"], b["range"]), "desc": _pair(b["zh"], b["en"])} for b in charter.word_bands()],
+                     desc=_pair("每个用语只对应一个概率区间，全站一致", "Each phrase maps to one band, everywhere on the site")),
+            ]),
+            group("登记与计分", "Registration and scoring", [
+                _row("概率范围", "Probability range", _pair(f"{ledger_resolve.P_MIN}%–{ledger_resolve.P_MAX}%", f"{ledger_resolve.P_MIN}%–{ledger_resolve.P_MAX}%")),
+                _row("计分", "Score", _pair("Brier 分 = (p − 结果)²，越低越好；0.25 等于永远说 50%", "Brier = (p − outcome)², lower is better; 0.25 equals always saying 50%")),
+                _row("对照基准", "Baseline", _pair(f"抛硬币 {charter.COIN}%", f"Coin flip {charter.COIN}%"),
+                     desc=_pair("技能分 = 1 − Brier_预测 / Brier_基准", "Skill = 1 − Brier_forecast / Brier_baseline")),
+                _row("样本门槛", "Sample threshold", _pair(f"已结算 < {charter.MIN_SAMPLE} 题时标注“样本不足”", f"Marked “too few” below {charter.MIN_SAMPLE} resolved")),
+                _row("结算", "Resolution", _pair("每日任务按公开数据自动结算到期题；无法用数据判定的题人工结算", "The daily job resolves due questions from public data; questions no series can settle are resolved by hand"),
+                     desc=_pair("题目在 data/ledger/questions/，结算在 data/ledger/resolutions/，全部公开在 GitHub", "Questions live in data/ledger/questions/ and resolutions in data/ledger/resolutions/, all public on GitHub")),
+                locked("登记后不改不删，错的照样展示", "Never edited after registration; wrong calls stay visible"),
             ]),
         ]),
         section("publish", [4, 6], "发布", "Publish", "静态站点与边界", "Static site and boundaries", [
