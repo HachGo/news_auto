@@ -25,6 +25,8 @@
   {{- end }}
 </header>
 
+<p class="cal-legend">{{ i18n "archive_cal_hint" }}</p>
+<div class="archive-months-grid">
 {{- range $months }}
 {{- $first := index .Pages 0 }}
 {{- $days := .Pages.GroupByDate "2006-01-02" }}
@@ -33,8 +35,9 @@
     {{ $first.Date | time.Format (i18n "date_month") }}
     <span class="archive-count">{{ i18n "days_count" (len $days) }}</span>
   </h2>
-  {{- partial "day_list.html" (dict "days" $days) }}
+  {{- partial "archive_calendar.html" (dict "key" .Key "days" $days) }}
 </section>
 {{- end }}
+</div>
 
 {{- end }}{{/* end main */}}

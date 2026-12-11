@@ -1,0 +1,39 @@
+{{- /*
+  归档月历：一个月一张 7 列日历（周一开头），每天一格：日期（链到当天第一个有内容的版面）+ 四个版面色点。
+  用法：partial "archive_calendar.html" (dict "key" "2026-12" "days" (.Pages.GroupByDate "2006-01-02"))
+*/ -}}
+{{- $short := site.Params.sectionShort -}}
+{{- $zh := ne site.Language.Lang "en" -}}
+{{- $byDay := dict -}}
+{{- range .days }}{{ $byDay = merge $byDay (dict .Key .Pages) }}{{ end -}}
+{{- $first := time (printf "%s-01" .key) -}}
+{{- $offset := mod (add (int $first.Weekday) 6) 7 -}}
+{{- $last := ($first.AddDate 0 1 -1).Day -}}
+{{- $heads := cond $zh (slice "一" "二" "三" "四" "五" "六" "日") (slice "Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun") -}}
+<ol class="cal" role="list">
+  {{- range $i, $h := $heads }}<li class="cal-head{{ if ge $i 5 }} is-weekend{{ end }}" aria-hidden="true">{{ $h }}</li>{{ end }}
+  {{- if gt $offset 0 }}{{ range seq $offset }}<li class="cal-blank" aria-hidden="true"></li>{{ end }}{{ end }}
+  {{- range $d := seq $last }}
+  {{- $key := printf "%s-%02d" $.key $d }}
+  {{- $group := index $byDay $key }}
+  {{- if $group }}
+  {{- $lead := "" }}
+  {{- range site.Params.mainSections }}{{ if not $lead }}{{ with where $group "Section" . }}{{ $lead = index . 0 }}{{ end }}{{ end }}{{ end }}
+  <li class="cal-day has-news">
+    <a class="cal-num mono" href="{{ $lead.RelPermalink }}" aria-label="{{ (index $group 0).Date | time.Format (i18n "date_long") }}">{{ $d }}</a>
+    <span class="cal-dots">
+      {{- range $sec := site.Params.mainSections }}
+      {{- $label := index $short $sec | default $sec }}
+      {{- with where $group "Section" $sec }}
+      <a class="cal-dot chip-{{ $sec }}" href="{{ (index . 0).RelPermalink }}" title="{{ $label }} · {{ $key }}" aria-label="{{ $label }} · {{ $key }}"></a>
+      {{- else }}
+      <span class="cal-dot chip-{{ $sec }} is-missing" title="{{ i18n "missing_section" (dict "Label" $label) }}"></span>
+      {{- end }}
+      {{- end }}
+    </span>
+  </li>
+  {{- else }}
+  <li class="cal-day" aria-hidden="true"><span class="cal-num mono">{{ $d }}</span></li>
+  {{- end }}
+  {{- end }}
+</ol>
