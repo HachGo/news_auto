@@ -25,8 +25,24 @@ def test_every_main_push_requests_a_forced_refresh():
     assert "github.actor != 'github-actions[bot]'" in fetch["if"]
 
 
-def test_daily_schedule_is_six_am_beijing_time():
-    assert _workflow()["on"]["schedule"][0]["cron"] == "0 22 * * *"
+def test_daily_schedule_starts_after_six_am_beijing_with_fallbacks():
+    """GitHub 定时触发常延迟或丢弃：首个时段在北京时间 06:00 后，避开整点，并有多个兜底时段。"""
+    crons = [item["cron"] for item in _workflow()["on"]["schedule"]]
+    assert crons[0] == "17 22 * * *" and len(crons) >= 3
+    assert all(cron.split()[0] != "0" for cron in crons)
+
+
+def test_scheduled_reruns_skip_when_today_already_published():
+    workflow = _workflow()
+    assert workflow["jobs"]["test"]["needs"] == "gate"
+    assert workflow["jobs"]["test"]["if"] == "needs.gate.outputs.run == 'true'"
+    gate = workflow["jobs"]["gate"]["steps"][-1]["run"]
+    assert "TZ=Asia/Shanghai" in gate and "content/ai/" in gate and '"schedule"' in gate
+
+
+def test_commit_step_rebases_before_push():
+    steps = {step["name"]: step for step in _workflow()["jobs"]["build"]["steps"]}
+    assert "git pull --rebase origin main" in steps["Commit new content"]["run"]
 
 
 def test_bot_generated_push_does_not_create_a_refresh_loop():
@@ -45,6 +61,7 @@ def test_commit_includes_radar_and_drops_method():
     command = steps["Commit new content"]["run"]
     assert "data/radar" in command
     assert "data/ideas" in command
+    assert "data/ledger" in command          # 台账结算结果必须提交，否则下一次运行会丢失
     assert "content/method.md" not in command
 
 
