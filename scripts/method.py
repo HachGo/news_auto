@@ -162,7 +162,7 @@ def build_rules(config):
     sections = [
         section("fetch", [0, 1], "获取", "Fetch", "来源、时间窗与上限", "Sources, window and limits", [
             group("运行安排", "Schedule", [
-                _row("抓取时间", "Fetch schedule", _pair("每日北京时间 06:00，以及每次推送到 main", "Daily 06:00 Beijing time, and on every push to main")),
+                _row("抓取时间", "Fetch schedule", _pair("每日北京时间 06:17 起，07:47 / 09:17 / 11:17 / 14:17 兜底（当天已发布则跳过），以及每次推送到 main", "Daily from 06:17 Beijing time, with fallbacks at 07:47 / 09:17 / 11:17 / 14:17 (skipped once published), and on every push to main")),
                 _row("同日重跑", "Same-day reruns", _pair("复用已完成的版面", "Reuse finished sections")),
             ]),
             group("抓取上限", "Limits", [_row(k, k, _pair(str(settings.get(k, default)) + (" h" if k == "hours_window" else ""), str(settings.get(k, default)) + (" h" if k == "hours_window" else ""))) for k, default in limits]),
