@@ -1,0 +1,105 @@
+{{- define "main" -}}
+{{- $lang := cond (eq site.Language.Lang "en") "en" "zh" -}}
+{{- $d := site.Data.radar.usmacro | default dict -}}
+{{- $checks := $d.checks | default dict -}}
+{{- $vars := $d.variables | default slice -}}
+{{- $sp := $d.spark | default (dict "w" 120 "h" 28 "years" 3) -}}
+<div class="radar-page revolution-page rev-history rev-usmacro">
+  <header class="radar-header">
+    <div>
+      {{- with $d.as_of }}<p class="radar-updated mono"><span class="dot dot-finance" aria-hidden="true"></span>{{ i18n "updated_at" (dict "Time" .) }} · {{ $d.method_version }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="radar-description">{{ i18n "usm_desc" }}</p>
+    </div>
+    {{- with $checks.reading }}
+    <a class="panel revh-phase" href="#checklist">
+      <span class="revh-phase-label">{{ i18n "usm_lights" }}</span>
+      <strong class="mono">{{ $checks.triggered }} / {{ $checks.total }}</strong>
+      <small>{{ index .text $lang }}</small>
+    </a>
+    {{- end }}
+  </header>
+
+  {{ partial "revolution_tabs.html" "usmacro" }}
+
+  {{- if not $checks.items }}
+  <p class="panel radar-empty">{{ i18n "rev_empty" }}</p>
+  {{- else }}
+
+  {{- /* 一、危机预警清单 */}}
+  <section id="checklist" class="outlook-section" aria-labelledby="checklist-title">
+    <div class="outlook-head"><div><h2 id="checklist-title">{{ i18n "usm_checklist" }}</h2><p class="outlook-sub">{{ i18n "usm_checklist_desc" }}</p></div>
+      <p class="revh-score mono" aria-label="{{ i18n "revh_score" (dict "N" $checks.triggered "Total" $checks.total) }}"><strong>{{ $checks.triggered }}</strong> / {{ $checks.total }}</p></div>
+    <div class="revh-groups">
+      {{- range $g := $d.group_order }}
+      {{- $gi := index $checks.groups $g }}
+      <div class="panel revh-group">
+        <h3>{{ index $gi.name $lang }} <span class="mono">{{ $gi.triggered }} / {{ $gi.total }}</span></h3>
+        <ul class="revh-checks">
+          {{- range where $checks.items "group" $g }}
+          <li class="{{ if .triggered }}is-on{{ else if eq .triggered nil }}is-missing{{ end }}">
+            <span class="revh-dot" aria-hidden="true"></span>
+            <div>
+              <p class="revh-check-name">{{ index .name $lang }}</p>
+              <p class="revh-check-val mono">{{ with .display }}{{ . }}{{ else }}{{ if eq .triggered nil }}{{ i18n "revh_none" }}{{ else if .triggered }}{{ i18n "usm_yes" }}{{ else }}{{ i18n "usm_no" }}{{ end }}{{ end }}{{ with .as_of }} · {{ . }}{{ end }}</p>
+              <p class="revh-check-hist">{{ index .history $lang }}</p>
+            </div>
+            <span class="revh-state">{{ if .triggered }}{{ i18n "revh_on" }}{{ else if eq .triggered nil }}{{ i18n "revh_missing" }}{{ else }}{{ i18n "revh_off" }}{{ end }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- with $checks.reading }}
+    <p class="outlook-note">{{ index .text $lang }} {{ if .real_confirmed }}{{ i18n "usm_real_on" }}{{ else }}{{ i18n "usm_real_off" }}{{ end }}</p>
+    {{- end }}
+  </section>
+
+  {{- /* 二、变量表 */}}
+  <section id="variables" class="outlook-section" aria-labelledby="variables-title">
+    <div class="outlook-head"><div><h2 id="variables-title">{{ i18n "usm_variables" }}</h2><p class="outlook-sub">{{ i18n "usm_variables_desc" (dict "Years" $sp.years) }}</p></div></div>
+    {{- range $g := $d.group_order }}
+    <div class="block-head"><h3>{{ index (index $d.groups $g) $lang }}</h3></div>
+    <div class="radar-table-wrap"><table class="radar-table rev-table">
+      <thead><tr><th>{{ i18n "rev_th_indicator" }}</th><th>{{ i18n "usm_th_latest" }}</th><th>{{ i18n "usm_th_year" }}</th><th>{{ i18n "usm_th_pct" }}</th><th>{{ i18n "usm_th_trend" (dict "Years" $sp.years) }}</th></tr></thead>
+      <tbody>
+      {{- range where $vars "group" $g }}
+      <tr id="var-{{ .id }}">
+        <td>{{ index .name $lang }} <span class="kind-chip kind-{{ .kind }}">{{ i18n (printf "rev_kind_%s" .kind) }}</span><small>{{ index .note $lang }}</small><small><a href="{{ .source.url }}" target="_blank" rel="noopener noreferrer">{{ .source.name }}</a></small></td>
+        {{- if .missing }}
+        <td class="mono" colspan="4"><span class="rev-warn">{{ i18n "rev_no_data" }}</span></td>
+        {{- else }}
+        <td class="mono rev-nowrap"><strong>{{ .display }}</strong> {{ .unit }}<small>{{ .date }}</small>{{ if .stale }}<small class="rev-warn">{{ i18n "rev_stale" }}</small>{{ end }}</td>
+        <td class="mono rev-nowrap">{{ if ne .year_ago nil }}{{ .year_ago }}{{ else }}—{{ end }}{{ if ne .change nil }}<small>{{ if gt .change 0.0 }}+{{ end }}{{ .change }}</small>{{ end }}</td>
+        <td class="mono rev-nowrap">{{ if ne .percentile nil }}{{ .percentile }}%{{ else }}—{{ end }}<small>{{ i18n "usm_since" (dict "Date" .since) }}</small></td>
+        <td>{{ with .spark }}<svg class="usm-spark" viewBox="0 0 {{ $sp.w }} {{ $sp.h }}" width="{{ $sp.w }}" height="{{ $sp.h }}" role="img" aria-label="{{ .min }} – {{ .max }}">{{ with .zero }}<line x1="0" x2="{{ $sp.w }}" y1="{{ . }}" y2="{{ . }}" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="2 2"/>{{ end }}<polyline fill="none" stroke="currentColor" stroke-width="1.4" points="{{ .points }}"/></svg><small class="mono">{{ .min }} – {{ .max }}</small>{{ end }}</td>
+        {{- end }}
+      </tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+    {{- end }}
+    {{- with $d.fetch_failed }}<p class="outlook-note rev-warn">{{ i18n "usm_fetch_failed" (dict "Keys" (delimit . ", ")) }}</p>{{ end }}
+    {{- with $d.pending }}
+    <div class="block-head"><h3>{{ i18n "rev_pending" }}</h3></div>
+    <ul class="rev-pending">{{ range . }}<li>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ end }}{{ index .name $lang }}{{ if .url }}</a>{{ end }}<small>{{ index .reason $lang }}</small></li>{{ end }}</ul>
+    {{- end }}
+  </section>
+
+  {{- /* 三、方法 */}}
+  <section id="method" class="outlook-section" aria-labelledby="method-title">
+    <details class="panel outlook-method">
+      <summary id="method-title">{{ i18n "rev_nav_method" }}</summary>
+      <ol>
+        <li>{{ i18n "usm_method_checks" }}</li>
+        <li>{{ i18n "usm_method_pct" }}</li>
+        <li>{{ i18n "usm_method_model" }}</li>
+        <li>{{ i18n "usm_method_ai" }}</li>
+      </ol>
+      <p class="outlook-note">{{ i18n "disclaimer" }}</p>
+    </details>
+  </section>
+  {{- end }}
+</div>
+{{- end -}}

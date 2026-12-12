@@ -20,6 +20,7 @@ from radar import write_radar
 from trends import market_forecast, pipeline as trend_pipeline
 from outlook import build as outlook_build
 from revolution import build as revolution_build
+from usmacro import build as usmacro_build
 from ledger import charter as ledger_charter, resolve as ledger_resolve
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,6 +101,13 @@ def main(force_refresh=None):
         print(f"[info] 观测台指标 {len(page['sources'])} 个，成分预测 {len(page['forecasts'])} 条")
     except Exception as exc:
         print(f"[error] 观测台数据生成失败: {exc}", file=sys.stderr)
+
+    # 美债与美股风险面板（/revolution/us-macro/）：债市、股市与就业的危机预警读数。放在资产预测之后（复用其标普 500 与 VIX 缓存），失败不影响其他内容。
+    try:
+        macro = usmacro_build.run(CONTENT_DIR.parent, date_str)
+        print(f"[info] 美债美股预警 {macro['checks']['triggered']} / {macro['checks']['total']} 项亮灯，抓取失败 {len(macro['fetch_failed'])} 个")
+    except Exception as exc:
+        print(f"[error] 美债美股面板生成失败: {exc}", file=sys.stderr)
 
     # 预测台账（判断类 / 事件类）：用观测台刚刷新的缓存到期结算，只追加，失败不影响其他内容。
     try:

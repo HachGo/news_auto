@@ -16,6 +16,7 @@ GitHub Actions (每日 UTC 22:00 / 北京 06:00，或 main 分支收到推送)
   → 趋势模块保存每日结构化快照，生成周、月、季度、年度趋势数据 → static/data/trends/
   → scripts/outlook/ 增量更新历史日 K（history/），HAR 波动率 + 动量/反转/均值回复信号 + 滚动回测，生成周/月/季度上涨概率与区间 → data/radar/outlook.json、static/data/trends/outlook.json
   → scripts/revolution/ 抓取 FRED / SEC EDGAR / Epoch AI 等公开数据，计算 D/B/S/C 指数与成分级预测回测 → data/radar/revolution.json、static/data/revolution/v1/
+  → scripts/usmacro/ 抓取 FRED / 财政部拍卖 / 标普等权 ETF 等公开数据，生成美债美股危机预警清单与变量表 → data/radar/usmacro.json
   → scripts/brief.py 汇总当日事件、上升信号与预测 → data/brief/YYYY-MM-DD.json（首页数据）
   → 同步生成 data/radar/rules.json（双语规则页共用的源清单与评分权重）
   → 提交回仓库 → Hugo 构建 → 部署 GitHub Pages
@@ -62,6 +63,7 @@ GitHub Actions (每日 UTC 22:00 / 北京 06:00，或 main 分支收到推送)
 | `scripts/outlook/` | 资产走势预测：历史抓取、模型与回测、页面数据（方法见 docs/superpowers/specs/2026-11-21-trends-forecasts-merge-design.md） |
 | `scripts/revolution/` | AI 工业革命观测台（`/revolution/`）：指标目录、数据抓取、D/B/S/C 指数、成分级预测与回测（方法见 docs/superpowers/specs/2026-11-22-revolution-observatory-design.md） |
 | `scripts/revolution/history.py` | 观测台「历史对照」分页（`/revolution/history/`）：转折点检查清单（阈值在此定义）、五张历史对照图、前五次革命时间轴 |
+| `scripts/usmacro/` | 美债与美股风险面板（`/revolution/us-macro/`）：收益率曲线、实际利率、期限溢价、信用利差、10 年期拍卖认购倍数、估值（股权市值 / GDP）、市场广度、VIX、萨姆规则与初请失业金；16 项危机预警清单（阈值在 `catalog.py`）与收益率曲线衰退概率 → `data/radar/usmacro.json` |
 | `scripts/ledger/` · `data/ledger/` | 预测台账：判断类预测与情景概率的登记（只追加）与到期自动结算 |
 | `static/data/revolution/v1/` | 观测台图表数据（版本化 JSON，manifest 带文件哈希） |
 | `history/revolution/` | 观测台原始数据缓存与预测登记 / 结算日志（只追加） |
