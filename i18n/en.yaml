@@ -911,6 +911,48 @@
   translation: "Today's indices"
 - id: rev_tab_history
   translation: "Historical comparison"
+- id: rev_tab_usmacro
+  translation: "US bonds & stocks"
+- id: usm_desc
+  translation: "Warning signals from US bonds, stocks and jobs on one page: how many lights are on, how far each reading sits from its line, and where it stands in its own history. It shows whether today looks like the eve of a crisis, not whether one will happen."
+- id: usm_lights
+  translation: "Warnings on"
+- id: usm_checklist
+  translation: "Crisis warning checklist"
+- id: usm_checklist_desc
+  translation: "Each item compares a reading with a fixed threshold. The thresholds live in the code and match what is shown here, and they are checked every day against the latest data. Before past recessions, bonds usually lit up first, stocks next, and jobs confirmed last."
+- id: usm_yes
+  translation: "Yes"
+- id: usm_no
+  translation: "No"
+- id: usm_real_on
+  translation: "The real-economy group has a light on, so read this as possibly the early stage of a recession."
+- id: usm_real_off
+  translation: "The real-economy group has no light on; jobs have not confirmed a recession."
+- id: usm_variables
+  translation: "Variables"
+- id: usm_variables_desc
+  translation: "Latest reading, the reading a year ago and the change, the percentile within the variable's full history (share of observations at or below today's), and the weekly path over the last {{ .Years }} years."
+- id: usm_th_latest
+  translation: "Latest"
+- id: usm_th_year
+  translation: "Year ago · change"
+- id: usm_th_pct
+  translation: "Percentile"
+- id: usm_th_trend
+  translation: "Last {{ .Years }} years"
+- id: usm_since
+  translation: "since {{ .Date }}"
+- id: usm_fetch_failed
+  translation: "Series that failed to update today and use the cache: {{ .Keys }}."
+- id: usm_method_checks
+  translation: "Checklist: thresholds and historical notes live in scripts/usmacro/catalog.py and match this page. Items without data are marked as missing and do not count as on. The count of lights is a count, not a probability."
+- id: usm_method_pct
+  translation: "Percentile: the share of all observations since the series began that are at or below today's value. Series with under 10 years of history (such as the high-yield spread) get none."
+- id: usm_method_model
+  translation: "The only model reading is the yield-curve recession probability: P = Φ(−0.5333 − 0.6330 × monthly average 10-year minus 3-month spread), with coefficients from the New York Fed's published model. It looks only at the spread, and in 2022–24 it gave high readings without a recession."
+- id: usm_method_ai
+  translation: "How it relates to the Observatory: AI capex and the semiconductor-bubble signals are on the Now and History pages. This page answers the other half of the same question: whether the macro and financial system can absorb a bubble bursting."
 - id: revh_desc
   translation: "Today's real series set against the same stage of the five earlier technological revolutions: how many turning-point signals are on, whether the bubble and the investment look alike, how far productivity and the labor share have moved. The charts show resemblance, not destiny."
 - id: revh_likely

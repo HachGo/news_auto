@@ -909,6 +909,48 @@
   translation: "当下指数"
 - id: rev_tab_history
   translation: "历史对照"
+- id: rev_tab_usmacro
+  translation: "美债美股"
+- id: usm_desc
+  translation: "把美国债市、股市和就业的危机预警信号放在一页：亮了几盏灯、各自离阈值多远、处在自身历史的什么位置。它说明“现在像不像危机前夜”，不预测“会不会发生”。"
+- id: usm_lights
+  translation: "已亮预警"
+- id: usm_checklist
+  translation: "危机预警清单"
+- id: usm_checklist_desc
+  translation: "每项是一个读数与固定阈值的比较，阈值写在代码里，与此处显示一致，每天按最新数据自动判定。历史上衰退前通常是债市先亮、股市随后、就业最后确认。"
+- id: usm_yes
+  translation: "是"
+- id: usm_no
+  translation: "否"
+- id: usm_real_on
+  translation: "实体经济一组已经有灯亮起，要按“可能已在衰退初期”来看。"
+- id: usm_real_off
+  translation: "实体经济一组还没有亮灯，就业尚未确认衰退。"
+- id: usm_variables
+  translation: "变量"
+- id: usm_variables_desc
+  translation: "最新读数、一年前读数与变化、在自身全历史中的分位（≤ 当前值的占比），以及最近 {{ .Years }} 年的周度走势。"
+- id: usm_th_latest
+  translation: "最新"
+- id: usm_th_year
+  translation: "一年前 · 变化"
+- id: usm_th_pct
+  translation: "历史分位"
+- id: usm_th_trend
+  translation: "近 {{ .Years }} 年"
+- id: usm_since
+  translation: "自 {{ .Date }}"
+- id: usm_fetch_failed
+  translation: "今天抓取失败、沿用缓存的序列：{{ .Keys }}。"
+- id: usm_method_checks
+  translation: "预警清单：阈值与历史类比写在 scripts/usmacro/catalog.py 中，与本页显示一致；缺数据的项标为“缺数据”，不计入已亮。亮灯数只是计数，不是概率。"
+- id: usm_method_pct
+  translation: "历史分位：在该变量有数据以来的全部观测中，小于等于当前值的占比；历史不足 10 年的（如高收益债利差）不计算。"
+- id: usm_method_model
+  translation: "唯一的模型读数是收益率曲线衰退概率：P = Φ(−0.5333 − 0.6330 × 月均 10 年 − 3 个月利差)，系数来自纽约联储公开的模型。它只看利差，2022–24 年给出过高概率但没有衰退。"
+- id: usm_method_ai
+  translation: "与观测台的关系：AI 资本开支与半导体泡沫信号在“当下指数”和“历史对照”两页；本页回答的是同一个问题的另一半，即宏观与金融体系能不能承受一次泡沫破裂。"
 - id: revh_desc
   translation: "把当下的真实序列与前五次技术革命同一阶段放在同一坐标里：转折点信号亮了几项、泡沫与投资像不像、生产率与劳动份额走到哪一步。图只说明“像不像”，不说明“会不会”。"
 - id: revh_likely
