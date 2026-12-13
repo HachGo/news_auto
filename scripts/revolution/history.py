@@ -80,7 +80,7 @@ OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a >
        "==": lambda a, b: a == b}
 
 # 图与判断题的关联（题号 = 题目 id 中的序号）
-CHART_QUESTIONS = {"bubble": [4, 5], "intensity": [1, 2, 3], "productivity": [9], "labor": [8, 10], "diffusion": [7]}
+CHART_QUESTIONS = {"bubble": [4, 5, 15], "intensity": [1, 2, 3, 14], "productivity": [9, 18], "labor": [8, 10, 16, 17, 20], "diffusion": [7, 19]}
 CHARTS = [
     {"id": "bubble", "kind": "observed", "source": [("Yahoo ^SOX", "https://finance.yahoo.com/quote/%5ESOX/"),
                                                     ("FRED NASDAQCOM", "https://fred.stlouisfed.org/series/NASDAQCOM")]},

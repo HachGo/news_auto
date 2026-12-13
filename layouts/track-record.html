@@ -23,10 +23,81 @@
   <p class="panel radar-empty">{{ i18n "tr_empty" }}</p>
   {{- else }}
 
+  {{- /* 结论：自动生成，每句的数字都能在下文查到 */}}
+  {{- with $d.conclusion }}
+  <section id="conclusion" class="panel tr-conclusion" aria-labelledby="conclusion-title">
+    <h2 id="conclusion-title">{{ i18n "tr_conclusion" }}</h2>
+    <ol>{{ range . }}<li class="tr-c-{{ .key }}"><span class="tr-c-label">{{ i18n (printf "tr_c_%s" .key) }}</span><p>{{ index . $lang }}</p></li>{{ end }}</ol>
+    <p class="outlook-note">{{ i18n "tr_conclusion_note" }}</p>
+  </section>
+  {{- end }}
+
+  {{- /* 未来时间表：未结算的题按截止年份 */}}
+  {{- with $d.future }}
+  <section id="future" class="outlook-section" aria-labelledby="future-title">
+    <div class="outlook-head"><div><h2 id="future-title">{{ i18n "tr_future" }}</h2><p class="outlook-sub">{{ i18n "tr_future_desc" }}</p></div></div>
+    <div class="tr-years">
+    {{- range . }}
+      <div class="tr-year">
+        <h3 class="mono">{{ .year }}</h3>
+        <ul>
+        {{- range .items }}
+          <li>
+            <a class="tr-fq" href="#q-{{ .id }}">
+              <span class="tr-fp mono"><strong>{{ .p }}%</strong><small>{{ index .words $lang }}</small></span>
+              <span class="tr-pbar" aria-hidden="true"><i style="width: {{ .p }}%"></i></span>
+              <span class="tr-ftext">{{ index .statement $lang }}<small class="mono">#{{ .n }} · {{ .deadline }}{{ range .scenario }} · {{ i18n (printf "tr_sc_%s" .) }}{{ end }}</small></span>
+            </a>
+          </li>
+        {{- end }}
+        </ul>
+      </div>
+    {{- end }}
+    </div>
+    <p class="outlook-note">{{ i18n "tr_future_note" }} <a href="{{ "revolution/history/" | relLangURL }}#scenarios">{{ i18n "tr_history_link" }}</a></p>
+  </section>
+  {{- end }}
+
+  {{- /* 市场：一个月 / 一个季度 */}}
+  {{- with $d.markets }}
+  <section id="markets" class="outlook-section" aria-labelledby="markets-title">
+    <div class="outlook-head"><div><h2 id="markets-title">{{ i18n "tr_markets" }}</h2><p class="outlook-sub">{{ i18n "tr_markets_desc" }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table tr-mkt">
+      <thead><tr><th>{{ i18n "tr_asset" }}</th><th>{{ i18n "tr_close" }}</th>
+        {{- range slice "month" "quarter" }}<th>{{ i18n (printf "tr_h_%s" .) }}</th>{{ end }}</tr></thead>
+      {{- range .groups }}
+      <tbody>
+        <tr class="tr-mkt-group"><th colspan="4">{{ index .name $lang }}</th></tr>
+        {{- range .assets }}
+        {{- $a := . }}
+        <tr>
+          <td>{{ index .name $lang }}{{ with .change_1w }}<small class="mono {{ if ge . 0. }}is-up{{ else }}is-down{{ end }}">{{ i18n "tr_week" }} {{ printf "%+.1f%%" . }}</small>{{ end }}</td>
+          <td class="mono rev-nowrap">{{ lang.FormatNumber 2 .close }}<small>{{ .as_of }}</small></td>
+          {{- range slice "month" "quarter" }}
+          {{- with index $a . }}
+          <td class="tr-mcell">
+            <span class="tr-fp mono"><strong>{{ .p }}%</strong><small>{{ if eq $a.key "vix" }}{{ i18n "tr_vix_up" }}{{ else }}{{ i18n "tr_up" }}{{ end }} · {{ index .words $lang }}</small></span>
+            <span class="tr-pbar" aria-hidden="true"><i style="width: {{ .p }}%"></i></span>
+            <small class="mono">{{ i18n "tr_median" }} {{ lang.FormatNumber 2 .mid }} ({{ printf "%+.1f%%" .mid_pct }})</small>
+            <small class="mono">{{ i18n "tr_range80" }} {{ lang.FormatNumber 2 .lo }} – {{ lang.FormatNumber 2 .hi }}</small>
+            <small class="mono">{{ .target_date }}{{ if eq .source "model" }} · {{ i18n "tr_src_model" }}{{ end }}</small>
+          </td>
+          {{- else }}<td>—</td>{{ end }}
+          {{- end }}
+        </tr>
+        {{- end }}
+      </tbody>
+      {{- end }}
+    </table></div>
+    <p class="outlook-note">{{ i18n "tr_markets_note" }} <a href="{{ "trends/" | relLangURL }}">{{ i18n "tr_trends_link" }}</a></p>
+  </section>
+  {{- end }}
+
   {{- /* 一、成绩 */}}
   <section id="score" class="outlook-section" aria-labelledby="score-title">
     <div class="outlook-head"><div><h2 id="score-title">{{ i18n "tr_score" }}</h2><p class="outlook-sub">{{ i18n "tr_score_desc" (dict "Coin" $s.coin) }}</p></div>
       {{- if and $s.resolved (not $s.enough) }}<span class="kind-chip kind-research">{{ i18n "tr_too_few" (dict "N" $s.min_sample) }}</span>{{ end }}</div>
+    <h3 class="tr-sub tr-sub-first">{{ i18n "tr_past_judgment" (dict "N" $s.registered "R" $s.resolved) }}</h3>
     <div class="tr-score">
       <div class="panel tr-kpi"><span>{{ i18n "tr_brier" }}</span><strong class="mono">{{ with $s.brier }}{{ printf "%.3f" . }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_brier_hint" }}</small></div>
       <div class="panel tr-kpi"><span>{{ i18n "tr_coin_brier" (dict "Coin" $s.coin) }}</span><strong class="mono">{{ with $s.baseline_brier }}{{ printf "%.3f" . }}{{ else }}—{{ end }}</strong><small>{{ i18n "tr_coin_hint" }}</small></div>
@@ -37,6 +108,23 @@
     {{- with $s.next }}
     {{- $days := math.Ceil (div ((time .due).Sub now).Hours 24) }}
     <p class="outlook-note">{{ i18n "tr_none_yet" (dict "N" .n "Due" .due "Days" (int $days)) }} <a href="#q-{{ .id }}">{{ i18n "tr_see" }}</a></p>
+    {{- end }}
+    {{- end }}
+    {{- with $d.past }}
+    {{- with .market }}
+    <h3 class="tr-sub">{{ i18n "tr_past_market" (dict "N" .resolved) }}</h3>
+    <div class="tr-score">
+      <div class="panel tr-kpi"><span>{{ i18n "tr_brier" }}</span><strong class="mono">{{ printf "%.3f" .brier }}</strong><small>{{ i18n "tr_brier_hint" }}</small></div>
+      <div class="panel tr-kpi"><span>{{ i18n "tr_coin_brier" (dict "Coin" 50) }}</span><strong class="mono">{{ printf "%.3f" .coin_brier }}</strong><small>{{ i18n "tr_skill_vs" }} <b class="{{ if gt .skill_coin 0. }}is-up{{ else }}is-down{{ end }}">{{ printf "%+.0f%%" (mul .skill_coin 100) }}</b></small></div>
+      <div class="panel tr-kpi"><span>{{ i18n "tr_base_brier" }}</span><strong class="mono">{{ printf "%.3f" .baseline_brier }}</strong><small>{{ i18n "tr_skill_vs" }} <b class="{{ if gt .skill_base 0. }}is-up{{ else }}is-down{{ end }}">{{ printf "%+.1f%%" (mul .skill_base 100) }}</b></small></div>
+      <div class="panel tr-kpi tr-calib-mini"><span>{{ i18n "tr_calibration" }}</span>
+        {{- range .calibration }}<small class="mono">{{ i18n "tr_said_s" }} {{ .predicted }}% → {{ i18n "tr_happened_s" }} {{ .observed }}% <i>n={{ .n }}</i></small>{{ end }}</div>
+    </div>
+    <p class="outlook-note">{{ i18n "tr_past_market_note" }}</p>
+    {{- end }}
+    {{- with .legacy }}
+    <h3 class="tr-sub">{{ i18n "tr_past_legacy" (dict "N" .resolved) }}</h3>
+    <p class="outlook-note">{{ i18n "tr_past_legacy_note" (dict "Rate" .rate "Correct" .correct "N" .resolved) }}{{ range .by_horizon }} <span class="kind-chip mono">{{ i18n (printf "tr_h_%s" .horizon) }} {{ .correct }}/{{ .resolved }}</span>{{ end }}</p>
     {{- end }}
     {{- end }}
   </section>

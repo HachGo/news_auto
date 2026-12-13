@@ -12,7 +12,8 @@
 - annual_growth：某年合计 / 均值相对上一年的增速（%）与阈值比较，两年各需 4 个季度
 - last_in_period：某年最后一期观测与阈值比较；出现下一年观测后结算
 - manual：人工结算，往 resolutions 追加记录（见 docs）
-虚拟序列 CAPEX_TOTAL = 四家云厂商资本开支之和（四家都有数据的季度）。
+虚拟序列 CAPEX_TOTAL = 四家云厂商资本开支之和（四家都有数据的季度）；
+PRODUCTIVITY_5Y = 非农劳动生产率 5 年年化增速（%）。观测台目录里没有的序列，再到 history/usmacro/ 找（如 SAHM）。
 """
 
 from __future__ import annotations
@@ -64,15 +65,25 @@ def read_series(folder, name):
         parts = [dict(read_series(folder, part)) for part in CAPEX_PARTS]
         dates = sorted(set.intersection(*(set(p) for p in parts))) if all(parts) else []
         return [(d, sum(p[d] for p in parts)) for d in dates]
+    if name == "PRODUCTIVITY_5Y":
+        level = dict(read_series(folder, "PRODUCTIVITY"))
+        return [(d, ((v / level[_back(d, 5)]) ** 0.2 - 1) * 100) for d, v in sorted(level.items())
+                if level.get(_back(d, 5), 0) > 0]
     path = folder / f"{name}.csv"
+    if not path.exists():
+        path = folder.parent / "usmacro" / f"{name}.csv"
     if not path.exists():
         return []
     with path.open(encoding="utf-8", newline="") as stream:
         return sorted((row["date"], float(row["value"])) for row in csv.DictReader(stream) if row.get("value") not in (None, ""))
 
 
+def _back(day, years):
+    return f"{int(day[:4]) - years}{day[4:]}"
+
+
 def _year_back(day):
-    return f"{int(day[:4]) - 1}{day[4:]}"
+    return _back(day, 1)
 
 
 def _yoy(series, day):
