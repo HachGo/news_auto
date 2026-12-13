@@ -1094,9 +1094,9 @@
 - id: revh_q7
   translation: "第 7 题阈值 30%"
 
-# 预测台账（/track-record/）
+# 预测与验证（/track-record/）
 - id: tr_desc
-  translation: "每一条概率预测都在结果揭晓前登记在这里，到期按公开数据结算，对的错的都保留。"
+  translation: "未来会怎样，写成带概率和截止日的具体预测：先登记，到期按公开数据验证，对的错的都保留。"
 - id: tr_rules_link
   translation: "规则见「规则 › 预测原则」→"
 - id: tr_registered
@@ -1106,7 +1106,7 @@
 - id: tr_resolved
   translation: "已结算"
 - id: tr_empty
-  translation: "台账里还没有题目。"
+  translation: "还没有登记任何预测。"
 - id: tr_score
   translation: "成绩"
 - id: tr_score_desc
@@ -1181,3 +1181,79 @@
   translation: "观测台 · 历史对照"
 - id: tr_github_link
   translation: "GitHub 上的原始台账"
+- id: tr_conclusion
+  translation: "结论"
+- id: tr_conclusion_note
+  translation: "以上由数据每天自动生成；情景概率与题目概率是判断，未经回测（规则 C6）。不构成投资建议。"
+- id: tr_c_past
+  translation: "现在在哪"
+- id: tr_c_scenario
+  translation: "最可能的走向"
+- id: tr_c_firm
+  translation: "把握最大"
+- id: tr_c_market
+  translation: "下个月市场"
+- id: tr_c_record
+  translation: "过去成绩"
+- id: tr_future
+  translation: "未来时间表"
+- id: tr_future_desc
+  translation: "所有还没到期的预测，按截止年份排列。条形长度就是发生概率；点开跳到题目详情（依据、失效条件、结算数据）。"
+- id: tr_future_note
+  translation: "情景标签说明这道题主要检验哪种走向。情景与历史依据见"
+- id: tr_sc_frenzy
+  translation: "检验：狂热延续"
+- id: tr_sc_turn
+  translation: "检验：行业内转折"
+- id: tr_sc_crisis
+  translation: "检验：转折 + 金融危机"
+- id: tr_sc_other
+  translation: "检验：框架不适用"
+- id: tr_markets
+  translation: "指数：一个月和一个季度后"
+- id: tr_markets_desc
+  translation: "每个指数到期日收盘高于现价的概率，以及收盘价的中位数和 80% 区间（10 次里约 8 次落在区间内）。"
+- id: tr_markets_note
+  translation: "概率来自基准模型（历史平均漂移 + HAR 波动率）；信号模型只有在回测中赢过基准才会替代它，表中标“信号模型”的就是已通过的。每天的周、月、季度概率都登记为行情题并按 Brier 计分，见下方成绩。数据与回测详情见"
+- id: tr_trends_link
+  translation: "趋势与预测"
+- id: tr_asset
+  translation: "指数"
+- id: tr_close
+  translation: "最新收盘"
+- id: tr_h_week
+  translation: "一周"
+- id: tr_h_month
+  translation: "一个月后"
+- id: tr_h_quarter
+  translation: "一个季度后"
+- id: tr_week
+  translation: "近一周"
+- id: tr_up
+  translation: "上涨"
+- id: tr_vix_up
+  translation: "高于现值"
+- id: tr_median
+  translation: "中位数"
+- id: tr_range80
+  translation: "80% 区间"
+- id: tr_src_model
+  translation: "信号模型"
+- id: tr_past_market
+  translation: "行情概率题（{{ .N }} 道已结算）"
+- id: tr_base_brier
+  translation: "简单规则基准"
+- id: tr_skill_vs
+  translation: "本站相对它："
+- id: tr_said_s
+  translation: "说"
+- id: tr_happened_s
+  translation: "实际"
+- id: tr_past_market_note
+  translation: "简单规则 = 近 20 个交易日上涨天数的占比。右侧校准：说的概率与实际发生比例越接近越好；样本还少，一两个月的单边行情就会明显拉偏。"
+- id: tr_past_legacy
+  translation: "旧版方向判断（{{ .N }} 条，无概率）"
+- id: tr_past_legacy_note
+  translation: "早期的“看涨 / 看跌 + 高中低信心”判断没有概率，不符合规则 C1，只能算命中率：{{ .Correct }}/{{ .N }} = {{ .Rate }}%，低于抛硬币。它仍显示在趋势页，但不计入上面的成绩，这里如实列出。"
+- id: tr_past_judgment
+  translation: "判断题（{{ .N }} 道登记，{{ .R }} 道已结算）"

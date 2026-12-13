@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-13",
+ "note": {
+  "zh": "判断预测，未经回测（规则 C6）。2027–2030 年的长期题，把情景拆成可结算的里程碑。依据：工业革命历史类比。",
+  "en": "Judgment forecasts, not backtested (rule C6). Long-range questions for 2027–2030 that break the scenarios into resolvable milestones. Basis: industrial-revolution analogies."
+ },
+ "questions": [
+  {
+   "id": "judg-2026-12-13-11-nfci-positive-by-2028",
+   "type": "event",
+   "axis": "market",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2028-12-31 前，芝加哥联储金融状况指数 NFCI 至少有一周高于 0（金融状况比历史平均更紧）",
+    "en": "By 2028-12-31, the Chicago Fed NFCI is above 0 (tighter than average) in at least one week"
+   },
+   "p": 12,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "NFCI",
+    "start": "2026-12-13",
+    "end": "2028-12-31",
+    "op": ">",
+    "threshold": 0,
+    "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv"
+   },
+   "rationale": {
+    "zh": "现值 −0.42。过去 25 年 NFCI 转正主要在 2001–02 和 2008–09 年；1847、2000 年的转折点大多没有演变成全面金融危机。",
+    "en": "Now −0.42. In the past 25 years NFCI turned positive mainly in 2001–02 and 2008–09; most turning points (1847, 2000) did not become full financial crises."
+   },
+   "invalidation": {
+    "zh": "私募信贷或 AI 数据中心债务出现集中违约，并传导到银行。",
+    "en": "Concentrated defaults in private credit or AI data-centre debt spread to banks."
+   },
+   "scenario": [
+    "crisis"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-12-hy-spread-6pct-by-2028",
+   "type": "event",
+   "axis": "market",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2028-12-31 前，美国高收益债利差（ICE BofA HY OAS）至少有一天高于 6%",
+    "en": "By 2028-12-31, the US high-yield spread (ICE BofA HY OAS) is above 6% on at least one day"
+   },
+   "p": 25,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "HY",
+    "start": "2026-12-13",
+    "end": "2028-12-31",
+    "op": ">",
+    "threshold": 6,
+    "source": "ICE BofA US High Yield OAS（FRED BAMLH0A0HYM2）→ history/revolution/HY.csv"
+   },
+   "rationale": {
+    "zh": "现值 3.76%。2001–02 年互联网泡沫破裂后利差升到 10% 以上；2016、2020 年也越过 6%。",
+    "en": "Now 3.76%. After the dot-com bust spreads passed 10% in 2001–02; they also crossed 6% in 2016 and 2020."
+   },
+   "invalidation": {
+    "zh": "企业盈利继续上升，美联储降息，信用利差长期压在 4% 以下。",
+    "en": "Earnings keep rising, the Fed cuts, and spreads stay under 4%."
+   },
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-13-sahm-recession-by-2028",
+   "type": "event",
+   "axis": "relations",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2028-12-31 前，萨姆规则衰退指标（失业率 3 个月均值较前 12 个月低点上升）达到 0.5 个百分点",
+    "en": "By 2028-12-31, the Sahm-rule recession indicator reaches 0.5 percentage points"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "SAHM",
+    "start": "2026-12-13",
+    "end": "2028-12-31",
+    "op": ">=",
+    "threshold": 0.5,
+    "source": "FRED SAHMREALTIME → history/usmacro/SAHM.csv"
+   },
+   "rationale": {
+    "zh": "现值 −0.03。美国大约每 6–8 年衰退一次；电信泡沫破裂（2001）伴随轻度衰退，1847 年铁路恐慌也伴随英国经济收缩。",
+    "en": "Now −0.03. The US has a recession roughly every 6–8 years; the telecom bust (2001) came with a mild recession, and the 1847 railway panic with a British contraction."
+   },
+   "invalidation": {
+    "zh": "AI 投资继续高速增长，同时劳动力市场保持紧张。",
+    "en": "AI investment keeps growing fast and the labour market stays tight."
+   },
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-14-capex-2028-below-2027",
+   "type": "event",
+   "axis": "productivity",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "四大云厂商 2028 年全年资本开支合计低于 2027 年",
+    "en": "Big-four hyperscaler capex for full-year 2028 is below 2027"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "annual_growth",
+    "series": "CAPEX_TOTAL",
+    "year": 2028,
+    "agg": "sum",
+    "op": "<",
+    "threshold": 0,
+    "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv"
+   },
+   "rationale": {
+    "zh": "历次转折点投资见顶晚于价格 1–2 年：铁路投资 1847 年见顶，电信资本开支 2001 年下滑。SOX 在 2026 年 6 月见顶，按此节奏 2028 年是投资回落的窗口；但整年下降比单季下降（第 3 题，35%）门槛更高。",
+    "en": "Investment peaked 1–2 years after prices at past turning points: railway investment in 1847, telecom capex in 2001. SOX peaked in June 2026, so 2028 is the window for investment to fall, though a full-year decline is a higher bar than one quarter (question 3, 35%)."
+   },
+   "invalidation": {
+    "zh": "AI 收入增长赶上投资（推理需求、企业付费），资本开支增长能自我维持。",
+    "en": "AI revenue catches up with spending (inference demand, enterprise subscriptions) and capex growth sustains itself."
+   },
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-15-sox-new-high-by-2029",
+   "type": "event",
+   "axis": "market",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "费城半导体指数在 2029-12-31 前收盘突破 14,634.72（2026-06-22 高点）",
+    "en": "The Philadelphia Semiconductor Index closes above 14,634.72 (its 2026-06-22 high) by 2029-12-31"
+   },
+   "p": 55,
+   "words": {
+    "zh": "略偏向",
+    "en": "leaning yes"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "SOX",
+    "start": "2026-12-13",
+    "end": "2029-12-31",
+    "op": ">",
+    "threshold": 14634.72,
+    "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv"
+   },
+   "rationale": {
+    "zh": "现较高点 −37%，需上涨约 60%。纳指用了 15 年才回到 2000 年高点，但那次跌了 78%；跌幅在 30–40% 的板块回调（如 2022 年 SOX −46%）通常 1–3 年收复。第 4 题给 2027 年底前 30%。",
+    "en": "Now 37% below the high, so it needs to rise about 60%. The Nasdaq took 15 years to regain its 2000 peak after falling 78%, but sector drops of 30–40% (SOX −46% in 2022) were usually recovered in 1–3 years. Question 4 gives 30% for the end of 2027."
+   },
+   "invalidation": {
+    "zh": "跌幅扩大到 50% 以上（第 5 题触发），走上 2000 年式的长期下跌。",
+    "en": "The fall deepens past 50% (question 5 triggers) and turns into a 2000-style long decline."
+   },
+   "scenario": [
+    "frenzy",
+    "turn"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-16-csd-emp-new-high-by-2030",
+   "type": "event",
+   "axis": "relations",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2030-12-31 前，美国计算机系统设计业就业回到 2023 年 3 月的峰值 248.35 万人以上",
+    "en": "By 2030-12-31, US computer-systems-design employment is back above its March 2023 peak of 2.4835 million"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "CSD_EMP",
+    "start": "2026-12-13",
+    "end": "2030-12-31",
+    "op": ">",
+    "threshold": 2483.5,
+    "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv"
+   },
+   "rationale": {
+    "zh": "现值 235.1 万，较峰值 −5.3%。美国 IT 行业就业 2001 年见顶后到 2007 年左右才恢复；AI 直接替代编程工作，恢复可能更慢。",
+    "en": "Now 2.351 million, 5.3% below the peak. US IT employment peaked in 2001 and took until about 2007 to recover; AI substitutes directly for programming work, so recovery may be slower."
+   },
+   "invalidation": {
+    "zh": "AI 带来新的软件需求，就业每年增长 2% 以上。",
+    "en": "AI creates new software demand and employment grows more than 2% a year."
+   },
+   "scenario": [
+    "frenzy"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-17-labor-share-2019-by-2030",
+   "type": "event",
+   "axis": "relations",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2030-12-31 前，美国非农企业劳动份额指数回到 2019 年第四季度的 99.588 以上",
+    "en": "By 2030-12-31, the US nonfarm labour-share index is back above its 2019 Q4 level of 99.588"
+   },
+   "p": 10,
+   "words": {
+    "zh": "极不可能",
+    "en": "very unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "LABOR_SHARE",
+    "start": "2026-12-13",
+    "end": "2030-12-31",
+    "op": ">=",
+    "threshold": 99.588,
+    "source": "BLS via FRED PRS85006173 → history/revolution/LABOR_SHARE.csv"
+   },
+   "rationale": {
+    "zh": "现值 93.3，创有数据以来新低，需回升约 7%。恩格斯停顿：英国约 1790–1840 年产出上升、工资停滞了半个世纪；劳动份额回升通常要等到制度重建之后。",
+    "en": "Now 93.3, a record low; it needs to rise about 7%. Engels' pause: in Britain c. 1790–1840 output rose while wages stalled for half a century; labour share usually recovers only after institutions are rebuilt."
+   },
+   "invalidation": {
+    "zh": "出现大规模再分配政策（自动化税、工时缩短），或劳动力短缺推高工资。",
+    "en": "Large redistribution policies (automation tax, shorter hours), or labour shortages push wages up."
+   },
+   "scenario": [
+    "other"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-18-productivity-5y-2p5-by-2030",
+   "type": "event",
+   "axis": "productivity",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2030 年第四季度及之前，美国非农企业劳动生产率 5 年年化增速至少有一个季度 ≥ 2.5%",
+    "en": "By 2030 Q4, the 5-year annualised growth of US nonfarm business productivity is ≥ 2.5% in at least one quarter"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "PRODUCTIVITY_5Y",
+    "start": "2026-12-13",
+    "end": "2030-10-01",
+    "op": ">=",
+    "threshold": 2.5,
+    "source": "BLS 非农企业每小时产出（FRED OPHNFB）→ history/revolution/PRODUCTIVITY.csv，5 年年化"
+   },
+   "rationale": {
+    "zh": "现值 1.9%。生产率 J 曲线：IT 的生产率加速（1995–2004 年约 3%）出现在投资高峰之后、微处理器问世约 25 年后；电力在 1920 年代，约 40 年后。AI 起步只有 4–9 年，2030 年前出现说明这次比历史快得多。",
+    "en": "Now 1.9%. Productivity J-curve: IT's acceleration (about 3% in 1995–2004) came after the investment peak, about 25 years after the microprocessor; electricity's came in the 1920s, about 40 years in. AI is only 4–9 years old, so a jump before 2030 would mean this cycle is much faster."
+   },
+   "invalidation": {
+    "zh": "企业 AI 使用率快速过半，且统计上出现明显的单位劳动产出跃升。",
+    "en": "Firm AI use passes half quickly and output per hour visibly jumps in the statistics."
+   },
+   "scenario": [
+    "frenzy",
+    "other"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-19-btos-ai-50pct-by-2030",
+   "type": "event",
+   "axis": "productivity",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2030-12-31 前，美国人口普查局 BTOS 调查中使用 AI 的企业占比至少有一期 ≥ 50%",
+    "en": "By 2030-12-31, the share of firms using AI in the Census BTOS survey is ≥ 50% in at least one wave"
+   },
+   "p": 35,
+   "words": {
+    "zh": "略不利",
+    "en": "leaning no"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "hit",
+    "series": "BTOS_AI",
+    "start": "2026-12-13",
+    "end": "2030-12-31",
+    "op": ">=",
+    "threshold": 50,
+    "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv"
+   },
+   "rationale": {
+    "zh": "现值 24.6%。电力、计算机在企业中的普及都走 S 曲线，从 25% 到 50% 通常要 5–10 年；按近一年约 7 个百分点的速度线性外推，2030 年刚好接近 50%。",
+    "en": "Now 24.6%. Electricity and computers spread through firms on S-curves, usually taking 5–10 years to go from 25% to 50%; extrapolating the past year's pace of about 7 points lands near 50% in 2030."
+   },
+   "invalidation": {
+    "zh": "普及在 30% 左右停滞（小企业用不起或用不上），或调查问法改变。",
+    "en": "Adoption stalls around 30% (small firms cannot afford or use it), or the survey question changes."
+   },
+   "scenario": [
+    "frenzy",
+    "turn"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  },
+  {
+   "id": "judg-2026-12-13-20-ai-layoff-law-by-2030",
+   "type": "event",
+   "axis": "relations",
+   "created": "2026-12-13",
+   "statement": {
+    "zh": "2030-12-31 前，美、欧、中、日、英任一出台专门针对 AI 导致裁员的强制性措施（预告期、再培训费或自动化税之一），以法律或行政法规形式正式颁布",
+    "en": "By 2030-12-31, the US, EU, China, Japan or UK formally enacts a binding measure aimed specifically at AI-driven layoffs (notice period, retraining levy or automation tax), as a law or administrative regulation"
+   },
+   "p": 45,
+   "words": {
+    "zh": "五五开",
+    "en": "toss-up"
+   },
+   "baselines": {
+    "coin": 50
+   },
+   "resolution": {
+    "kind": "manual",
+    "deadline": "2030-12-31",
+    "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算"
+   },
+   "rationale": {
+    "zh": "第 10 题给 2027 年底前 20%。制度重建在破裂之后、滞后数年：1825–26 年危机后到 1833 年《工厂法》，1929 年后到 1935 年新政劳工立法。如果转折点在 2027–28 年，2030 年前正处在立法窗口。",
+    "en": "Question 10 gives 20% for the end of 2027. Institutions are rebuilt after the bust, with a lag of years: from the 1825–26 crisis to the 1833 Factory Act, from 1929 to the 1935 New Deal labour laws. If the turning point is in 2027–28, the years to 2030 are the window for legislation."
+   },
+   "invalidation": {
+    "zh": "AI 带来的失业没有集中爆发，政策停留在补贴与培训层面。",
+    "en": "AI-driven unemployment never concentrates, and policy stays at subsidies and training."
+   },
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "issued_by": "judgment",
+   "model_version": "judgment-industrial-revolution-v1",
+   "backtested": false,
+   "framework": "Perez 技术-经济范式（安装期 → 转折点 → 展开期）+ 生产率 J 曲线 + 恩格斯停顿"
+  }
+ ]
+}

@@ -110,7 +110,7 @@ def test_timeline_alignment():
 def test_judgments_read_registered_ledger():
     questions, _ = history.judgments(ROOT)
     by_n = {q["n"]: q for q in questions}
-    assert sorted(by_n) == list(range(1, 11))
+    assert sorted(by_n) == list(range(1, 21))                   # 2026-12-05 十题 + 2026-12-13 十题
     assert by_n[6]["due"] == "2027-02-26" and by_n[4]["due"] == "2027-12-31" and by_n[10]["due"] is None
     assert by_n[10]["manual"] and by_n[4]["charts"] == ["bubble"]
     linked = {n for ns in history.CHART_QUESTIONS.values() for n in ns}

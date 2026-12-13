@@ -28,3 +28,53 @@ body.section-track-record .main { max-width: var(--wide-width); padding: 44px 28
 @media (max-width: 760px) {
   .tr-score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 结论 */
+.tr-conclusion { margin: 0 0 28px; padding: 20px 24px; }
+.tr-conclusion h2 { margin: 0 0 12px; font-size: 18px; }
+.tr-conclusion ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.tr-conclusion li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; margin: 0; align-items: baseline; }
+.tr-c-label { color: var(--muted); font-size: 12px; }
+.tr-conclusion li p { margin: 0; line-height: 1.65; }
+.tr-conclusion .outlook-note { margin: 14px 0 0; }
+
+/* 未来时间表 */
+.tr-years { display: grid; gap: 18px; }
+.tr-year { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
+.tr-year h3 { margin: 4px 0 0; font-size: 20px; font-weight: 500; }
+.tr-year ul { margin: 0; padding: 0 0 0 16px; list-style: none; border-left: 2px solid var(--border); display: grid; gap: 4px; }
+.tr-year li { margin: 0; }
+.tr-fq { display: grid; grid-template-columns: 92px 110px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; box-shadow: none; }
+.tr-fq:hover { background: var(--soft); }
+.tr-fp { display: flex; flex-direction: column; line-height: 1.2; }
+.tr-fp strong { font-size: 18px; font-weight: 500; }
+.tr-fp small { color: var(--muted); font-size: 11px; }
+.tr-pbar { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+.tr-pbar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); opacity: 0.7; border-radius: 4px; }
+.tr-ftext { line-height: 1.5; font-size: 14px; }
+.tr-ftext small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+
+/* 指数 */
+.tr-mkt td small { display: block; color: var(--muted); font-size: 11px; }
+.tr-mkt small.is-up { color: var(--field-finance-fg); }
+.tr-mkt small.is-down { color: var(--field-world-fg); }
+.tr-mkt-group th { padding-top: 14px; font-size: 12px; color: var(--muted); font-weight: 500; text-align: left; }
+.tr-mcell { min-width: 220px; }
+.tr-mcell .tr-fp { flex-direction: row; align-items: baseline; gap: 8px; }
+.tr-mcell .tr-pbar { width: 140px; margin: 4px 0 6px; }
+
+/* 过去成绩 */
+.tr-sub { margin: 26px 0 10px; font-size: 15px; font-weight: 500; }
+.tr-kpi b { font-weight: 500; }
+.tr-kpi b.is-up { color: var(--field-finance-fg); }
+.tr-kpi b.is-down { color: var(--field-world-fg); }
+.tr-calib-mini small i { font-style: normal; opacity: 0.7; margin-left: 4px; }
+
+@media (max-width: 760px) {
+  .tr-conclusion li { grid-template-columns: 1fr; gap: 2px; }
+  .tr-year { grid-template-columns: 1fr; gap: 6px; }
+  .tr-fq { grid-template-columns: 70px minmax(0, 1fr); }
+  .tr-fq .tr-pbar { display: none; }
+}
+.tr-mkt { width: 100%; }
+.tr-sub-first { margin-top: 4px; }

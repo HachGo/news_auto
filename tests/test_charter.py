@@ -114,6 +114,77 @@ def test_write_report_skips_unchanged_content(tmp_path):
     assert path.read_text(encoding="utf-8") == first
 
 
+# ---------- 未来时间表、指数、过去成绩、结论 ----------
+
+def test_future_groups_open_questions_by_deadline_year(tmp_path):
+    manual = {**_q(10, 20), "resolution": {"kind": "manual"}, "statement": {"zh": "2027-12-31 前，某法律颁布", "en": "x"}}
+    later = {**_q(20, 45), "resolution": {"kind": "manual", "deadline": "2030-12-31"}}
+    root = _ledger(tmp_path, [_q(1, 92, "2027-07-01"), _q(6, 3, "2027-02-26"), manual, later])
+    out = charter.report(root, "2026-12-13")
+    years = {y["year"]: [q["n"] for q in y["items"]] for y in out["future"]}
+    assert years == {"2027": [6, 1, 10], "2030": [20]}             # 人工题用 deadline 或题面里的“YYYY-MM-DD 前”
+    assert all(q["due"] is None for q in out["questions"] if q["manual"])
+
+
+def _radar(tmp_path, name, data):
+    folder = tmp_path / "data" / "radar"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def _asset(key, p_month, close=100.0):
+    h = {"p_up": p_month, "target_date": "2027-01-11", "source": "baseline", "q": [-5.0, 2.0, 7.0], "price_q": [95.0, 102.0, 107.0]}
+    return {"key": key, "name": {"zh": key, "en": key}, "close": close, "as_of": "2026-12-11", "change_1w": -1.0,
+            "horizons": {"month": h, "quarter": {**h, "p_up": 99.4}}}
+
+
+def test_markets_and_conclusion_use_the_same_numbers(tmp_path):
+    root = _ledger(tmp_path, [_q(1, 92, "2027-07-01")])
+    _radar(tmp_path, "outlook.json", {"as_of": "2026-12-13", "groups": [{"key": "us", "name": {"zh": "美股", "en": "US"}, "assets": ["spx", "ixic", "gone"]}],
+                                      "assets": [_asset("spx", 68), _asset("ixic", 45)]})
+    _radar(tmp_path, "forecasts.json", {"record": {"resolved": 249, "correct": 84, "rate": 34, "by_horizon": []},
+                                        "questions": {"record": {"resolved": 128, "open": 33, "brier": 0.245, "baseline_brier": 0.241},
+                                                      "calibration": [{"label": "60–80", "n": 25, "predicted": 64, "observed": 48}, {"label": "80–100", "n": 0}]}})
+    out = charter.report(root, "2026-12-13")
+    group = out["markets"]["groups"][0]
+    assert [a["key"] for a in group["assets"]] == ["spx", "ixic"]   # 没数据的资产跳过
+    spx = group["assets"][0]
+    assert spx["month"]["p"] == 68 and spx["month"]["words"] == resolve.words(68) and spx["month"]["mid_pct"] == 2.0
+    assert spx["quarter"]["p"] == resolve.P_MAX                      # C1：截断到 97%
+    m = out["past"]["market"]
+    assert m["skill_coin"] == pytest.approx(0.02) and m["skill_base"] < 0 and len(m["calibration"]) == 1
+    assert out["past"]["legacy"]["rate"] == 34
+    text = {c["key"]: c["zh"] for c in out["conclusion"]}
+    assert "68%" in text["market"] and "45%" in text["market"]
+    assert "0.245" in text["record"] and "差" in text["record"]      # 不如简单规则时如实说
+
+
+def test_report_without_other_forecasts(tmp_path):
+    out = charter.report(_ledger(tmp_path, [_q(1, 60)]), "2026-12-13")
+    assert out["markets"] is None and out["past"] == {} and [c["key"] for c in out["conclusion"]] == ["firm"]
+
+
+def test_second_batch_is_registered_with_scenarios():
+    questions = [q for q in resolve.load_questions(ROOT) if q["created"] == "2026-12-13"]
+    assert [charter._number(q["id"]) for q in questions] == list(range(11, 21))
+    keys = {x["key"] for x in json.loads((ROOT / "data/ledger/scenarios/2026-12-05.json").read_text(encoding="utf-8"))["items"]}
+    assert all(q["scenario"] and set(q["scenario"]) <= keys for q in questions)
+    for q in questions:
+        rule = q["resolution"]
+        if rule["kind"] != "manual":                                  # 每道自动结算题的序列都读得到
+            assert resolve.read_series(ROOT / "history" / "revolution", rule["series"]), q["id"]
+
+
+def test_virtual_and_fallback_series(tmp_path):
+    rev, macro = tmp_path / "history" / "revolution", tmp_path / "history" / "usmacro"
+    rev.mkdir(parents=True), macro.mkdir(parents=True)
+    (rev / "PRODUCTIVITY.csv").write_text("date,value\n2020-01-01,100\n2025-01-01,110\n2025-04-01,111\n", encoding="utf-8")
+    (macro / "SAHM.csv").write_text("date,value\n2026-11-01,-0.03\n", encoding="utf-8")
+    five = resolve.read_series(rev, "PRODUCTIVITY_5Y")
+    assert len(five) == 1 and five[0][0] == "2025-01-01" and five[0][1] == pytest.approx((1.1 ** 0.2 - 1) * 100)
+    assert resolve.read_series(rev, "SAHM") == [("2026-11-01", -0.03)]
+
+
 # ---------- 页面（需要 hugo） ----------
 
 HUGO = shutil.which("hugo")
@@ -133,9 +204,11 @@ def test_track_record_page_and_nav(tmp_path):
     finally:
         if created:
             data.unlink()
-    for lang_dir, title, word in (("", "预测台账", "极可能"), ("en/", "Track Record", "very likely")):
+    for lang_dir, title, word in (("", "预测与验证", "极可能"), ("en/", "Forecasts & Results", "very likely")):
         page = (out / lang_dir / "track-record" / "index.html").read_text(encoding="utf-8")
         assert title in page and word in page
+        for section in ("conclusion", "future", "markets", "score", "questions"):    # 结论、时间表、指数、成绩、全部题目
+            assert f'id="{section}"' in page or f"id={section} " in page or f"id={section}>" in page, section
         assert page.count("<tr id=") >= 10                                         # 每题一行
         assert f"/news_auto/{lang_dir}rules/#forecast" in page                    # 链到规则页的预测原则
         home = (out / lang_dir / "index.html").read_text(encoding="utf-8")

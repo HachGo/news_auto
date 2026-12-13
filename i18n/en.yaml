@@ -1096,9 +1096,9 @@
 - id: revh_q7
   translation: "Question 7 threshold 30%"
 
-# 预测台账（/track-record/）
+# 预测与验证（/track-record/）
 - id: tr_desc
-  translation: "Every probabilistic forecast is registered here before the outcome is known, resolved from public data when due, and kept whether right or wrong."
+  translation: "What happens next, written as concrete forecasts with probabilities and deadlines: registered first, checked against public data when due, and kept whether right or wrong."
 - id: tr_rules_link
   translation: "Rules: Rules › Forecast charter →"
 - id: tr_registered
@@ -1183,3 +1183,79 @@
   translation: "Observatory · Historical comparison"
 - id: tr_github_link
   translation: "The raw ledger on GitHub"
+- id: tr_conclusion
+  translation: "Conclusions"
+- id: tr_conclusion_note
+  translation: "Generated from the data every day. Scenario and question probabilities are judgments, not backtested (rule C6). Not investment advice."
+- id: tr_c_past
+  translation: "Where we are"
+- id: tr_c_scenario
+  translation: "Most likely path"
+- id: tr_c_firm
+  translation: "Firmest calls"
+- id: tr_c_market
+  translation: "Next month's markets"
+- id: tr_c_record
+  translation: "Record so far"
+- id: tr_future
+  translation: "What happens when"
+- id: tr_future_desc
+  translation: "Every forecast not yet due, by deadline year. The bar is the probability; click through for the reasoning, what would prove it wrong, and the resolving data."
+- id: tr_future_note
+  translation: "Scenario tags show which path a question mainly tests. Scenarios and the historical basis are in"
+- id: tr_sc_frenzy
+  translation: "tests: frenzy continues"
+- id: tr_sc_turn
+  translation: "tests: turning point"
+- id: tr_sc_crisis
+  translation: "tests: turn plus crisis"
+- id: tr_sc_other
+  translation: "tests: framework fails"
+- id: tr_markets
+  translation: "Indices: one month and one quarter ahead"
+- id: tr_markets_desc
+  translation: "The chance each index closes above today's level on the target date, with the median close and an 80% range (about 8 times in 10 it lands inside)."
+- id: tr_markets_note
+  translation: "Probabilities come from the baseline (historical drift + HAR volatility); a signal model replaces it only after beating it in backtests; rows marked “signal model” have passed. Each day's week, month and quarter probabilities are registered as market questions and scored with Brier: see the record below. Data and backtests are in"
+- id: tr_trends_link
+  translation: "Trends & forecasts"
+- id: tr_asset
+  translation: "Index"
+- id: tr_close
+  translation: "Last close"
+- id: tr_h_week
+  translation: "Week"
+- id: tr_h_month
+  translation: "In a month"
+- id: tr_h_quarter
+  translation: "In a quarter"
+- id: tr_week
+  translation: "Past week"
+- id: tr_up
+  translation: "up"
+- id: tr_vix_up
+  translation: "above now"
+- id: tr_median
+  translation: "Median"
+- id: tr_range80
+  translation: "80% range"
+- id: tr_src_model
+  translation: "signal model"
+- id: tr_past_market
+  translation: "Market questions ({{ .N }} resolved)"
+- id: tr_base_brier
+  translation: "Simple-rule baseline"
+- id: tr_skill_vs
+  translation: "We beat it by"
+- id: tr_said_s
+  translation: "said"
+- id: tr_happened_s
+  translation: "got"
+- id: tr_past_market_note
+  translation: "Simple rule = the share of up days over the last 20 sessions. Calibration (right): the closer said and got, the better; the sample is still small, so a one-way month or two skews it."
+- id: tr_past_legacy
+  translation: "Old direction calls ({{ .N }}, no probabilities)"
+- id: tr_past_legacy_note
+  translation: "The early “up / down + high / medium / low confidence” calls had no probability, breaking rule C1, so only a hit rate exists: {{ .Correct }}/{{ .N }} = {{ .Rate }}%, worse than a coin. They still appear on the trends page but are left out of the scores above; listed here for the record."
+- id: tr_past_judgment
+  translation: "Judgment questions ({{ .N }} registered, {{ .R }} resolved)"

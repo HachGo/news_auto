@@ -1,8 +1,8 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-13",
  "summary": {
-  "registered": 10,
-  "open": 10,
+  "registered": 20,
+  "open": 20,
   "resolved": 0,
   "brier": null,
   "baseline_brier": null,
@@ -46,7 +46,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-02-26",
+   "deadline": "2027-02-26",
    "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -76,7 +78,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-06-30",
+   "deadline": "2027-06-30",
    "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -106,7 +110,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-07-01",
+   "deadline": "2027-07-01",
    "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -136,7 +142,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-12-01",
+   "deadline": "2027-12-01",
    "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv，首次公布值",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -166,7 +174,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-12-31",
+   "deadline": "2027-12-31",
    "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -196,7 +206,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-12-31",
+   "deadline": "2027-12-31",
    "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -226,7 +238,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-12-31",
+   "deadline": "2027-12-31",
    "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -256,7 +270,9 @@
    "backtested": false,
    "manual": false,
    "due": "2027-12-31",
+   "deadline": "2027-12-31",
    "source": "BLS 非农企业每小时产出（FRED OPHNFB，季度指数的年均值）→ history/revolution/PRODUCTIVITY.csv",
+   "scenario": null,
    "status": "open"
   },
   {
@@ -286,7 +302,321 @@
    "backtested": false,
    "manual": false,
    "due": "2028-10-01",
+   "deadline": "2028-10-01",
    "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "scenario": null,
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-11-nfci-positive-by-2028",
+   "n": 11,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "2028-12-31 前，芝加哥联储金融状况指数 NFCI 至少有一周高于 0（金融状况比历史平均更紧）",
+    "en": "By 2028-12-31, the Chicago Fed NFCI is above 0 (tighter than average) in at least one week"
+   },
+   "p": 12,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "现值 −0.42。过去 25 年 NFCI 转正主要在 2001–02 和 2008–09 年；1847、2000 年的转折点大多没有演变成全面金融危机。",
+    "en": "Now −0.42. In the past 25 years NFCI turned positive mainly in 2001–02 and 2008–09; most turning points (1847, 2000) did not become full financial crises."
+   },
+   "invalidation": {
+    "zh": "私募信贷或 AI 数据中心债务出现集中违约，并传导到银行。",
+    "en": "Concentrated defaults in private credit or AI data-centre debt spread to banks."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2028-12-31",
+   "deadline": "2028-12-31",
+   "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv",
+   "scenario": [
+    "crisis"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-12-hy-spread-6pct-by-2028",
+   "n": 12,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "2028-12-31 前，美国高收益债利差（ICE BofA HY OAS）至少有一天高于 6%",
+    "en": "By 2028-12-31, the US high-yield spread (ICE BofA HY OAS) is above 6% on at least one day"
+   },
+   "p": 25,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "现值 3.76%。2001–02 年互联网泡沫破裂后利差升到 10% 以上；2016、2020 年也越过 6%。",
+    "en": "Now 3.76%. After the dot-com bust spreads passed 10% in 2001–02; they also crossed 6% in 2016 and 2020."
+   },
+   "invalidation": {
+    "zh": "企业盈利继续上升，美联储降息，信用利差长期压在 4% 以下。",
+    "en": "Earnings keep rising, the Fed cuts, and spreads stay under 4%."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2028-12-31",
+   "deadline": "2028-12-31",
+   "source": "ICE BofA US High Yield OAS（FRED BAMLH0A0HYM2）→ history/revolution/HY.csv",
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-13-sahm-recession-by-2028",
+   "n": 13,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2028-12-31 前，萨姆规则衰退指标（失业率 3 个月均值较前 12 个月低点上升）达到 0.5 个百分点",
+    "en": "By 2028-12-31, the Sahm-rule recession indicator reaches 0.5 percentage points"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "现值 −0.03。美国大约每 6–8 年衰退一次；电信泡沫破裂（2001）伴随轻度衰退，1847 年铁路恐慌也伴随英国经济收缩。",
+    "en": "Now −0.03. The US has a recession roughly every 6–8 years; the telecom bust (2001) came with a mild recession, and the 1847 railway panic with a British contraction."
+   },
+   "invalidation": {
+    "zh": "AI 投资继续高速增长，同时劳动力市场保持紧张。",
+    "en": "AI investment keeps growing fast and the labour market stays tight."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2028-12-31",
+   "deadline": "2028-12-31",
+   "source": "FRED SAHMREALTIME → history/usmacro/SAHM.csv",
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-14-capex-2028-below-2027",
+   "n": 14,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "四大云厂商 2028 年全年资本开支合计低于 2027 年",
+    "en": "Big-four hyperscaler capex for full-year 2028 is below 2027"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "历次转折点投资见顶晚于价格 1–2 年：铁路投资 1847 年见顶，电信资本开支 2001 年下滑。SOX 在 2026 年 6 月见顶，按此节奏 2028 年是投资回落的窗口；但整年下降比单季下降（第 3 题，35%）门槛更高。",
+    "en": "Investment peaked 1–2 years after prices at past turning points: railway investment in 1847, telecom capex in 2001. SOX peaked in June 2026, so 2028 is the window for investment to fall, though a full-year decline is a higher bar than one quarter (question 3, 35%)."
+   },
+   "invalidation": {
+    "zh": "AI 收入增长赶上投资（推理需求、企业付费），资本开支增长能自我维持。",
+    "en": "AI revenue catches up with spending (inference demand, enterprise subscriptions) and capex growth sustains itself."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2028-12-31",
+   "deadline": "2028-12-31",
+   "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-15-sox-new-high-by-2029",
+   "n": 15,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "market",
+   "statement": {
+    "zh": "费城半导体指数在 2029-12-31 前收盘突破 14,634.72（2026-06-22 高点）",
+    "en": "The Philadelphia Semiconductor Index closes above 14,634.72 (its 2026-06-22 high) by 2029-12-31"
+   },
+   "p": 55,
+   "words": {
+    "zh": "略偏向",
+    "en": "leaning yes"
+   },
+   "rationale": {
+    "zh": "现较高点 −37%，需上涨约 60%。纳指用了 15 年才回到 2000 年高点，但那次跌了 78%；跌幅在 30–40% 的板块回调（如 2022 年 SOX −46%）通常 1–3 年收复。第 4 题给 2027 年底前 30%。",
+    "en": "Now 37% below the high, so it needs to rise about 60%. The Nasdaq took 15 years to regain its 2000 peak after falling 78%, but sector drops of 30–40% (SOX −46% in 2022) were usually recovered in 1–3 years. Question 4 gives 30% for the end of 2027."
+   },
+   "invalidation": {
+    "zh": "跌幅扩大到 50% 以上（第 5 题触发），走上 2000 年式的长期下跌。",
+    "en": "The fall deepens past 50% (question 5 triggers) and turns into a 2000-style long decline."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2029-12-31",
+   "deadline": "2029-12-31",
+   "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+   "scenario": [
+    "frenzy",
+    "turn"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-18-productivity-5y-2p5-by-2030",
+   "n": 18,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "2030 年第四季度及之前，美国非农企业劳动生产率 5 年年化增速至少有一个季度 ≥ 2.5%",
+    "en": "By 2030 Q4, the 5-year annualised growth of US nonfarm business productivity is ≥ 2.5% in at least one quarter"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "现值 1.9%。生产率 J 曲线：IT 的生产率加速（1995–2004 年约 3%）出现在投资高峰之后、微处理器问世约 25 年后；电力在 1920 年代，约 40 年后。AI 起步只有 4–9 年，2030 年前出现说明这次比历史快得多。",
+    "en": "Now 1.9%. Productivity J-curve: IT's acceleration (about 3% in 1995–2004) came after the investment peak, about 25 years after the microprocessor; electricity's came in the 1920s, about 40 years in. AI is only 4–9 years old, so a jump before 2030 would mean this cycle is much faster."
+   },
+   "invalidation": {
+    "zh": "企业 AI 使用率快速过半，且统计上出现明显的单位劳动产出跃升。",
+    "en": "Firm AI use passes half quickly and output per hour visibly jumps in the statistics."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2030-10-01",
+   "deadline": "2030-10-01",
+   "source": "BLS 非农企业每小时产出（FRED OPHNFB）→ history/revolution/PRODUCTIVITY.csv，5 年年化",
+   "scenario": [
+    "frenzy",
+    "other"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-16-csd-emp-new-high-by-2030",
+   "n": 16,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2030-12-31 前，美国计算机系统设计业就业回到 2023 年 3 月的峰值 248.35 万人以上",
+    "en": "By 2030-12-31, US computer-systems-design employment is back above its March 2023 peak of 2.4835 million"
+   },
+   "p": 30,
+   "words": {
+    "zh": "不太可能",
+    "en": "unlikely"
+   },
+   "rationale": {
+    "zh": "现值 235.1 万，较峰值 −5.3%。美国 IT 行业就业 2001 年见顶后到 2007 年左右才恢复；AI 直接替代编程工作，恢复可能更慢。",
+    "en": "Now 2.351 million, 5.3% below the peak. US IT employment peaked in 2001 and took until about 2007 to recover; AI substitutes directly for programming work, so recovery may be slower."
+   },
+   "invalidation": {
+    "zh": "AI 带来新的软件需求，就业每年增长 2% 以上。",
+    "en": "AI creates new software demand and employment grows more than 2% a year."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2030-12-31",
+   "deadline": "2030-12-31",
+   "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv",
+   "scenario": [
+    "frenzy"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-17-labor-share-2019-by-2030",
+   "n": 17,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2030-12-31 前，美国非农企业劳动份额指数回到 2019 年第四季度的 99.588 以上",
+    "en": "By 2030-12-31, the US nonfarm labour-share index is back above its 2019 Q4 level of 99.588"
+   },
+   "p": 10,
+   "words": {
+    "zh": "极不可能",
+    "en": "very unlikely"
+   },
+   "rationale": {
+    "zh": "现值 93.3，创有数据以来新低，需回升约 7%。恩格斯停顿：英国约 1790–1840 年产出上升、工资停滞了半个世纪；劳动份额回升通常要等到制度重建之后。",
+    "en": "Now 93.3, a record low; it needs to rise about 7%. Engels' pause: in Britain c. 1790–1840 output rose while wages stalled for half a century; labour share usually recovers only after institutions are rebuilt."
+   },
+   "invalidation": {
+    "zh": "出现大规模再分配政策（自动化税、工时缩短），或劳动力短缺推高工资。",
+    "en": "Large redistribution policies (automation tax, shorter hours), or labour shortages push wages up."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2030-12-31",
+   "deadline": "2030-12-31",
+   "source": "BLS via FRED PRS85006173 → history/revolution/LABOR_SHARE.csv",
+   "scenario": [
+    "other"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-19-btos-ai-50pct-by-2030",
+   "n": 19,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "productivity",
+   "statement": {
+    "zh": "2030-12-31 前，美国人口普查局 BTOS 调查中使用 AI 的企业占比至少有一期 ≥ 50%",
+    "en": "By 2030-12-31, the share of firms using AI in the Census BTOS survey is ≥ 50% in at least one wave"
+   },
+   "p": 35,
+   "words": {
+    "zh": "略不利",
+    "en": "leaning no"
+   },
+   "rationale": {
+    "zh": "现值 24.6%。电力、计算机在企业中的普及都走 S 曲线，从 25% 到 50% 通常要 5–10 年；按近一年约 7 个百分点的速度线性外推，2030 年刚好接近 50%。",
+    "en": "Now 24.6%. Electricity and computers spread through firms on S-curves, usually taking 5–10 years to go from 25% to 50%; extrapolating the past year's pace of about 7 points lands near 50% in 2030."
+   },
+   "invalidation": {
+    "zh": "普及在 30% 左右停滞（小企业用不起或用不上），或调查问法改变。",
+    "en": "Adoption stalls around 30% (small firms cannot afford or use it), or the survey question changes."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": false,
+   "due": "2030-12-31",
+   "deadline": "2030-12-31",
+   "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv",
+   "scenario": [
+    "frenzy",
+    "turn"
+   ],
    "status": "open"
   },
   {
@@ -316,8 +646,1315 @@
    "backtested": false,
    "manual": true,
    "due": null,
+   "deadline": "2027-12-31",
    "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算",
+   "scenario": null,
    "status": "open"
+  },
+  {
+   "id": "judg-2026-12-13-20-ai-layoff-law-by-2030",
+   "n": 20,
+   "created": "2026-12-13",
+   "type": "event",
+   "axis": "relations",
+   "statement": {
+    "zh": "2030-12-31 前，美、欧、中、日、英任一出台专门针对 AI 导致裁员的强制性措施（预告期、再培训费或自动化税之一），以法律或行政法规形式正式颁布",
+    "en": "By 2030-12-31, the US, EU, China, Japan or UK formally enacts a binding measure aimed specifically at AI-driven layoffs (notice period, retraining levy or automation tax), as a law or administrative regulation"
+   },
+   "p": 45,
+   "words": {
+    "zh": "五五开",
+    "en": "toss-up"
+   },
+   "rationale": {
+    "zh": "第 10 题给 2027 年底前 20%。制度重建在破裂之后、滞后数年：1825–26 年危机后到 1833 年《工厂法》，1929 年后到 1935 年新政劳工立法。如果转折点在 2027–28 年，2030 年前正处在立法窗口。",
+    "en": "Question 10 gives 20% for the end of 2027. Institutions are rebuilt after the bust, with a lag of years: from the 1825–26 crisis to the 1833 Factory Act, from 1929 to the 1935 New Deal labour laws. If the turning point is in 2027–28, the years to 2030 are the window for legislation."
+   },
+   "invalidation": {
+    "zh": "AI 带来的失业没有集中爆发，政策停留在补贴与培训层面。",
+    "en": "AI-driven unemployment never concentrates, and policy stays at subsidies and training."
+   },
+   "issued_by": "judgment",
+   "backtested": false,
+   "manual": true,
+   "due": null,
+   "deadline": "2030-12-31",
+   "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算",
+   "scenario": [
+    "turn",
+    "crisis"
+   ],
+   "status": "open"
+  }
+ ],
+ "future": [
+  {
+   "year": "2027",
+   "items": [
+    {
+     "id": "judg-2026-12-05-06-nfci-positive-2027-02-26",
+     "n": 6,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "2027-02-26 当周芝加哥联储全国金融状况指数 NFCI 高于 0（比历史平均更紧）",
+      "en": "The Chicago Fed NFCI for the week of 2027-02-26 is above 0 (tighter than average)"
+     },
+     "p": 3,
+     "words": {
+      "zh": "极不可能",
+      "en": "very unlikely"
+     },
+     "rationale": {
+      "zh": "本站观测台基准模型概率 3%（历史发生率 7%）；当前 −0.41，金融体系未承压。",
+      "en": "The observatory's baseline model gives 3% (historical rate 7%); currently −0.41, no systemic strain."
+     },
+     "invalidation": {
+      "zh": "信用事件从 AI 板块外溢到银行或私募信贷。",
+      "en": "A credit event spills from the AI sector into banks or private credit."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-02-26",
+     "deadline": "2027-02-26",
+     "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-05-sox-half-peak-2027h1",
+     "n": 5,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "费城半导体指数在 2027-06-30 前收盘跌破 7,317.36（较峰值 −50%）",
+      "en": "The Philadelphia Semiconductor Index closes below 7,317.36 (−50% from peak) by 2027-06-30"
+     },
+     "p": 25,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "还需再跌约 22%；2000 年以来一年内出现 30% 以上回撤的频率约 52%，但已大幅下跌。",
+      "en": "Needs a further ~22% fall; since 2000 a 30%+ drawdown within a year happened ~52% of the time, but much of the fall has already happened."
+     },
+     "invalidation": {
+      "zh": "金融状况急剧收紧（NFCI 转正）。",
+      "en": "Financial conditions tighten sharply (NFCI turns positive)."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-06-30",
+     "deadline": "2027-06-30",
+     "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-01-capex-yoy-q3-2027",
+     "n": 1,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "四大云厂商 2027 年第三季度资本开支同比增速低于 2026 年第三季度的 +107.588%",
+      "en": "Big-four hyperscaler capex growth in Q3 2027 is below Q3 2026's +107.588% year on year"
+     },
+     "p": 92,
+     "words": {
+      "zh": "极可能",
+      "en": "very likely"
+     },
+     "rationale": {
+      "zh": "基数效应：要持平需单季超过 4,000 亿美元。",
+      "en": "Base effect: matching it would need over $400B in one quarter."
+     },
+     "invalidation": {
+      "zh": "AI 需求再次加速，且四家同时大幅上调资本开支指引。",
+      "en": "AI demand re-accelerates and all four sharply raise capex guidance."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-07-01",
+     "deadline": "2027-07-01",
+     "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-08-csd-emp-yoy-negative-2027-12",
+     "n": 8,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2027 年 12 月美国计算机系统设计业就业仍同比下降",
+      "en": "US computer systems design employment is still down year on year in December 2027"
+     },
+     "p": 60,
+     "words": {
+      "zh": "略偏向",
+      "en": "leaning yes"
+     },
+     "rationale": {
+      "zh": "2023 年 3 月峰值以来下降 5.3%，连续三年同比为负；对应恩格斯停顿。",
+      "en": "Down 5.3% since the March 2023 peak, negative year on year for three straight years; an Engels'-pause pattern."
+     },
+     "invalidation": {
+      "zh": "AI 部署带动集成与咨询需求反弹。",
+      "en": "AI deployment drives a rebound in integration and consulting demand."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-12-01",
+     "deadline": "2027-12-01",
+     "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv，首次公布值",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-02-capex-2027-above-2026",
+     "n": 2,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "四大云厂商 2027 年全年资本开支合计高于 2026 年",
+      "en": "Big-four hyperscaler capex for full-year 2027 exceeds 2026"
+     },
+     "p": 75,
+     "words": {
+      "zh": "很可能",
+      "en": "likely"
+     },
+     "rationale": {
+      "zh": "历次转折点投资见顶晚于价格 1–2 年（铁路 1845→1847；电信 2000→2001），已签合同推动继续增长。",
+      "en": "At past turning points investment peaked 1–2 years after prices (railways 1845→1847; telecom 2000→2001); signed contracts keep it rising."
+     },
+     "invalidation": {
+      "zh": "2027 年初财报季集体下调资本开支指引。",
+      "en": "Capex guidance is cut across the board in the early-2027 earnings season."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-12-31",
+     "deadline": "2027-12-31",
+     "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-04-sox-new-high-2027",
+     "n": 4,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "费城半导体指数在 2027-12-31 前收盘突破 14,634.72（2026-06-22 高点）",
+      "en": "The Philadelphia Semiconductor Index closes above 14,634.72 (2026-06-22 peak) by 2027-12-31"
+     },
+     "p": 30,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "2000 年以来跌幅超过 35% 后的修复结果不一（2000–02 年未修复，2022–23 年修复）。",
+      "en": "Since 2000, recoveries after falls of more than 35% have been mixed (none in 2000–02, full in 2022–23)."
+     },
+     "invalidation": {
+      "zh": "资本开支指引上调叠加降息。",
+      "en": "Raised capex guidance combined with rate cuts."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-12-31",
+     "deadline": "2027-12-31",
+     "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-07-btos-ai-30pct-2027",
+     "n": 7,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "美国人口普查局 BTOS 2027 年最后一期调查中，使用 AI 的企业占比 ≥ 30%",
+      "en": "In the last 2027 Census BTOS survey, the share of businesses using AI is ≥ 30%"
+     },
+     "p": 50,
+     "words": {
+      "zh": "五五开",
+      "en": "toss-up"
+     },
+     "rationale": {
+      "zh": "过去一年 +7 个百分点（17.3→24.6），但最近两个月持平。",
+      "en": "+7 points over the past year (17.3→24.6), but flat for the past two months."
+     },
+     "invalidation": {
+      "zh": "问卷措辞再次改版（将使本题按人工规则处理）。",
+      "en": "The survey wording changes again (would move this question to manual resolution)."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-12-31",
+     "deadline": "2027-12-31",
+     "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-09-us-productivity-2027-3pct",
+     "n": 9,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "2027 年美国非农企业劳动生产率年均增速 ≥ 3%",
+      "en": "US nonfarm business labor productivity grows ≥ 3% in 2027 (annual average)"
+     },
+     "p": 25,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "基准率：2006–2025 年有 4 年 ≥ 3%（2009、2010、2020、2024），约 20%；近三年 2.1%、3.1%、2.4%。J 曲线意味着 AI 的总量贡献仍有滞后，只在基准率上小幅上调。",
+      "en": "Base rate: 4 of 20 years in 2006–2025 reached ≥3% (2009, 2010, 2020, 2024), about 20%; the last three years were 2.1%, 3.1%, 2.4%. The J-curve implies AI's aggregate contribution still lags, so only a small upward adjustment."
+     },
+     "invalidation": {
+      "zh": "衰退导致工时骤降（周期性抬高生产率）。",
+      "en": "A recession cuts hours sharply (a cyclical productivity boost)."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2027-12-31",
+     "deadline": "2027-12-31",
+     "source": "BLS 非农企业每小时产出（FRED OPHNFB，季度指数的年均值）→ history/revolution/PRODUCTIVITY.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-05-10-ai-layoff-law-2027",
+     "n": 10,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2027-12-31 前，美、欧、中、日、英任一出台专门针对 AI 导致裁员的强制性措施（预告期、再培训费或自动化税之一），以法律或行政法规形式正式颁布",
+      "en": "By 2027-12-31, the US, EU, China, Japan or UK formally enacts a binding measure aimed specifically at AI-driven layoffs (notice period, retraining levy or automation tax), as a law or administrative regulation"
+     },
+     "p": 20,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "制度重建通常在泡沫破裂之后且滞后数年（1833 年《工厂法》、新政）。",
+      "en": "Institutional rebuilding usually follows the bust with a lag of years (1833 Factory Act, the New Deal)."
+     },
+     "invalidation": {
+      "zh": "大规模、集中的白领裁员事件引发立法快速通道。",
+      "en": "A large, concentrated white-collar layoff wave fast-tracks legislation."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": true,
+     "due": null,
+     "deadline": "2027-12-31",
+     "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算",
+     "scenario": null,
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "year": "2028",
+   "items": [
+    {
+     "id": "judg-2026-12-05-03-capex-yoy-negative-by-2028",
+     "n": 3,
+     "created": "2026-12-05",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "2028 年底前，四大云厂商资本开支至少有一个季度同比下降（2026Q4–2028Q4）",
+      "en": "Before end-2028, big-four hyperscaler capex falls year on year in at least one quarter (2026Q4–2028Q4)"
+     },
+     "p": 35,
+     "words": {
+      "zh": "略不利",
+      "en": "leaning no"
+     },
+     "rationale": {
+      "zh": "转折点后的投资收缩通常滞后 1–2 年出现。",
+      "en": "Investment contraction after a turning point usually lags by 1–2 years."
+     },
+     "invalidation": {
+      "zh": "SOX 重回新高、融资环境重新放松。",
+      "en": "SOX returns to new highs and funding conditions loosen again."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2028-10-01",
+     "deadline": "2028-10-01",
+     "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+     "scenario": null,
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-11-nfci-positive-by-2028",
+     "n": 11,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "2028-12-31 前，芝加哥联储金融状况指数 NFCI 至少有一周高于 0（金融状况比历史平均更紧）",
+      "en": "By 2028-12-31, the Chicago Fed NFCI is above 0 (tighter than average) in at least one week"
+     },
+     "p": 12,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "现值 −0.42。过去 25 年 NFCI 转正主要在 2001–02 和 2008–09 年；1847、2000 年的转折点大多没有演变成全面金融危机。",
+      "en": "Now −0.42. In the past 25 years NFCI turned positive mainly in 2001–02 and 2008–09; most turning points (1847, 2000) did not become full financial crises."
+     },
+     "invalidation": {
+      "zh": "私募信贷或 AI 数据中心债务出现集中违约，并传导到银行。",
+      "en": "Concentrated defaults in private credit or AI data-centre debt spread to banks."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2028-12-31",
+     "deadline": "2028-12-31",
+     "source": "Chicago Fed NFCI 周度（FRED NFCI）→ history/revolution/NFCI.csv",
+     "scenario": [
+      "crisis"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-12-hy-spread-6pct-by-2028",
+     "n": 12,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "2028-12-31 前，美国高收益债利差（ICE BofA HY OAS）至少有一天高于 6%",
+      "en": "By 2028-12-31, the US high-yield spread (ICE BofA HY OAS) is above 6% on at least one day"
+     },
+     "p": 25,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "现值 3.76%。2001–02 年互联网泡沫破裂后利差升到 10% 以上；2016、2020 年也越过 6%。",
+      "en": "Now 3.76%. After the dot-com bust spreads passed 10% in 2001–02; they also crossed 6% in 2016 and 2020."
+     },
+     "invalidation": {
+      "zh": "企业盈利继续上升，美联储降息，信用利差长期压在 4% 以下。",
+      "en": "Earnings keep rising, the Fed cuts, and spreads stay under 4%."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2028-12-31",
+     "deadline": "2028-12-31",
+     "source": "ICE BofA US High Yield OAS（FRED BAMLH0A0HYM2）→ history/revolution/HY.csv",
+     "scenario": [
+      "turn",
+      "crisis"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-13-sahm-recession-by-2028",
+     "n": 13,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2028-12-31 前，萨姆规则衰退指标（失业率 3 个月均值较前 12 个月低点上升）达到 0.5 个百分点",
+      "en": "By 2028-12-31, the Sahm-rule recession indicator reaches 0.5 percentage points"
+     },
+     "p": 30,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "现值 −0.03。美国大约每 6–8 年衰退一次；电信泡沫破裂（2001）伴随轻度衰退，1847 年铁路恐慌也伴随英国经济收缩。",
+      "en": "Now −0.03. The US has a recession roughly every 6–8 years; the telecom bust (2001) came with a mild recession, and the 1847 railway panic with a British contraction."
+     },
+     "invalidation": {
+      "zh": "AI 投资继续高速增长，同时劳动力市场保持紧张。",
+      "en": "AI investment keeps growing fast and the labour market stays tight."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2028-12-31",
+     "deadline": "2028-12-31",
+     "source": "FRED SAHMREALTIME → history/usmacro/SAHM.csv",
+     "scenario": [
+      "turn",
+      "crisis"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-14-capex-2028-below-2027",
+     "n": 14,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "四大云厂商 2028 年全年资本开支合计低于 2027 年",
+      "en": "Big-four hyperscaler capex for full-year 2028 is below 2027"
+     },
+     "p": 30,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "历次转折点投资见顶晚于价格 1–2 年：铁路投资 1847 年见顶，电信资本开支 2001 年下滑。SOX 在 2026 年 6 月见顶，按此节奏 2028 年是投资回落的窗口；但整年下降比单季下降（第 3 题，35%）门槛更高。",
+      "en": "Investment peaked 1–2 years after prices at past turning points: railway investment in 1847, telecom capex in 2001. SOX peaked in June 2026, so 2028 is the window for investment to fall, though a full-year decline is a higher bar than one quarter (question 3, 35%)."
+     },
+     "invalidation": {
+      "zh": "AI 收入增长赶上投资（推理需求、企业付费），资本开支增长能自我维持。",
+      "en": "AI revenue catches up with spending (inference demand, enterprise subscriptions) and capex growth sustains itself."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2028-12-31",
+     "deadline": "2028-12-31",
+     "source": "SEC EDGAR 10-Q/10-K PaymentsToAcquirePropertyPlantAndEquipment（微软、Alphabet、亚马逊、Meta 合计）→ history/revolution/CAPEX_*.csv",
+     "scenario": [
+      "turn",
+      "crisis"
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "year": "2029",
+   "items": [
+    {
+     "id": "judg-2026-12-13-15-sox-new-high-by-2029",
+     "n": 15,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "market",
+     "statement": {
+      "zh": "费城半导体指数在 2029-12-31 前收盘突破 14,634.72（2026-06-22 高点）",
+      "en": "The Philadelphia Semiconductor Index closes above 14,634.72 (its 2026-06-22 high) by 2029-12-31"
+     },
+     "p": 55,
+     "words": {
+      "zh": "略偏向",
+      "en": "leaning yes"
+     },
+     "rationale": {
+      "zh": "现较高点 −37%，需上涨约 60%。纳指用了 15 年才回到 2000 年高点，但那次跌了 78%；跌幅在 30–40% 的板块回调（如 2022 年 SOX −46%）通常 1–3 年收复。第 4 题给 2027 年底前 30%。",
+      "en": "Now 37% below the high, so it needs to rise about 60%. The Nasdaq took 15 years to regain its 2000 peak after falling 78%, but sector drops of 30–40% (SOX −46% in 2022) were usually recovered in 1–3 years. Question 4 gives 30% for the end of 2027."
+     },
+     "invalidation": {
+      "zh": "跌幅扩大到 50% 以上（第 5 题触发），走上 2000 年式的长期下跌。",
+      "en": "The fall deepens past 50% (question 5 triggers) and turns into a 2000-style long decline."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2029-12-31",
+     "deadline": "2029-12-31",
+     "source": "费城半导体指数 ^SOX 日收盘（Yahoo）→ history/revolution/SOX.csv",
+     "scenario": [
+      "frenzy",
+      "turn"
+     ],
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "year": "2030",
+   "items": [
+    {
+     "id": "judg-2026-12-13-18-productivity-5y-2p5-by-2030",
+     "n": 18,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "2030 年第四季度及之前，美国非农企业劳动生产率 5 年年化增速至少有一个季度 ≥ 2.5%",
+      "en": "By 2030 Q4, the 5-year annualised growth of US nonfarm business productivity is ≥ 2.5% in at least one quarter"
+     },
+     "p": 30,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "现值 1.9%。生产率 J 曲线：IT 的生产率加速（1995–2004 年约 3%）出现在投资高峰之后、微处理器问世约 25 年后；电力在 1920 年代，约 40 年后。AI 起步只有 4–9 年，2030 年前出现说明这次比历史快得多。",
+      "en": "Now 1.9%. Productivity J-curve: IT's acceleration (about 3% in 1995–2004) came after the investment peak, about 25 years after the microprocessor; electricity's came in the 1920s, about 40 years in. AI is only 4–9 years old, so a jump before 2030 would mean this cycle is much faster."
+     },
+     "invalidation": {
+      "zh": "企业 AI 使用率快速过半，且统计上出现明显的单位劳动产出跃升。",
+      "en": "Firm AI use passes half quickly and output per hour visibly jumps in the statistics."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2030-10-01",
+     "deadline": "2030-10-01",
+     "source": "BLS 非农企业每小时产出（FRED OPHNFB）→ history/revolution/PRODUCTIVITY.csv，5 年年化",
+     "scenario": [
+      "frenzy",
+      "other"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-16-csd-emp-new-high-by-2030",
+     "n": 16,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2030-12-31 前，美国计算机系统设计业就业回到 2023 年 3 月的峰值 248.35 万人以上",
+      "en": "By 2030-12-31, US computer-systems-design employment is back above its March 2023 peak of 2.4835 million"
+     },
+     "p": 30,
+     "words": {
+      "zh": "不太可能",
+      "en": "unlikely"
+     },
+     "rationale": {
+      "zh": "现值 235.1 万，较峰值 −5.3%。美国 IT 行业就业 2001 年见顶后到 2007 年左右才恢复；AI 直接替代编程工作，恢复可能更慢。",
+      "en": "Now 2.351 million, 5.3% below the peak. US IT employment peaked in 2001 and took until about 2007 to recover; AI substitutes directly for programming work, so recovery may be slower."
+     },
+     "invalidation": {
+      "zh": "AI 带来新的软件需求，就业每年增长 2% 以上。",
+      "en": "AI creates new software demand and employment grows more than 2% a year."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2030-12-31",
+     "deadline": "2030-12-31",
+     "source": "BLS CES 6054150001（FRED）→ history/revolution/CSD_EMP.csv",
+     "scenario": [
+      "frenzy"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-17-labor-share-2019-by-2030",
+     "n": 17,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2030-12-31 前，美国非农企业劳动份额指数回到 2019 年第四季度的 99.588 以上",
+      "en": "By 2030-12-31, the US nonfarm labour-share index is back above its 2019 Q4 level of 99.588"
+     },
+     "p": 10,
+     "words": {
+      "zh": "极不可能",
+      "en": "very unlikely"
+     },
+     "rationale": {
+      "zh": "现值 93.3，创有数据以来新低，需回升约 7%。恩格斯停顿：英国约 1790–1840 年产出上升、工资停滞了半个世纪；劳动份额回升通常要等到制度重建之后。",
+      "en": "Now 93.3, a record low; it needs to rise about 7%. Engels' pause: in Britain c. 1790–1840 output rose while wages stalled for half a century; labour share usually recovers only after institutions are rebuilt."
+     },
+     "invalidation": {
+      "zh": "出现大规模再分配政策（自动化税、工时缩短），或劳动力短缺推高工资。",
+      "en": "Large redistribution policies (automation tax, shorter hours), or labour shortages push wages up."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2030-12-31",
+     "deadline": "2030-12-31",
+     "source": "BLS via FRED PRS85006173 → history/revolution/LABOR_SHARE.csv",
+     "scenario": [
+      "other"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-19-btos-ai-50pct-by-2030",
+     "n": 19,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "productivity",
+     "statement": {
+      "zh": "2030-12-31 前，美国人口普查局 BTOS 调查中使用 AI 的企业占比至少有一期 ≥ 50%",
+      "en": "By 2030-12-31, the share of firms using AI in the Census BTOS survey is ≥ 50% in at least one wave"
+     },
+     "p": 35,
+     "words": {
+      "zh": "略不利",
+      "en": "leaning no"
+     },
+     "rationale": {
+      "zh": "现值 24.6%。电力、计算机在企业中的普及都走 S 曲线，从 25% 到 50% 通常要 5–10 年；按近一年约 7 个百分点的速度线性外推，2030 年刚好接近 50%。",
+      "en": "Now 24.6%. Electricity and computers spread through firms on S-curves, usually taking 5–10 years to go from 25% to 50%; extrapolating the past year's pace of about 7 points lands near 50% in 2030."
+     },
+     "invalidation": {
+      "zh": "普及在 30% 左右停滞（小企业用不起或用不上），或调查问法改变。",
+      "en": "Adoption stalls around 30% (small firms cannot afford or use it), or the survey question changes."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": false,
+     "due": "2030-12-31",
+     "deadline": "2030-12-31",
+     "source": "Census BTOS National.xlsx 现行题目 → history/revolution/BTOS_AI.csv",
+     "scenario": [
+      "frenzy",
+      "turn"
+     ],
+     "status": "open"
+    },
+    {
+     "id": "judg-2026-12-13-20-ai-layoff-law-by-2030",
+     "n": 20,
+     "created": "2026-12-13",
+     "type": "event",
+     "axis": "relations",
+     "statement": {
+      "zh": "2030-12-31 前，美、欧、中、日、英任一出台专门针对 AI 导致裁员的强制性措施（预告期、再培训费或自动化税之一），以法律或行政法规形式正式颁布",
+      "en": "By 2030-12-31, the US, EU, China, Japan or UK formally enacts a binding measure aimed specifically at AI-driven layoffs (notice period, retraining levy or automation tax), as a law or administrative regulation"
+     },
+     "p": 45,
+     "words": {
+      "zh": "五五开",
+      "en": "toss-up"
+     },
+     "rationale": {
+      "zh": "第 10 题给 2027 年底前 20%。制度重建在破裂之后、滞后数年：1825–26 年危机后到 1833 年《工厂法》，1929 年后到 1935 年新政劳工立法。如果转折点在 2027–28 年，2030 年前正处在立法窗口。",
+      "en": "Question 10 gives 20% for the end of 2027. Institutions are rebuilt after the bust, with a lag of years: from the 1825–26 crisis to the 1833 Factory Act, from 1929 to the 1935 New Deal labour laws. If the turning point is in 2027–28, the years to 2030 are the window for legislation."
+     },
+     "invalidation": {
+      "zh": "AI 带来的失业没有集中爆发，政策停留在补贴与培训层面。",
+      "en": "AI-driven unemployment never concentrates, and policy stays at subsidies and training."
+     },
+     "issued_by": "judgment",
+     "backtested": false,
+     "manual": true,
+     "due": null,
+     "deadline": "2030-12-31",
+     "source": "各国立法机构 / 官方公报；指导意见、提案、地方法规不算",
+     "scenario": [
+      "turn",
+      "crisis"
+     ],
+     "status": "open"
+    }
+   ]
+  }
+ ],
+ "markets": {
+  "as_of": "2026-12-13",
+  "model_version": "outlook-v1",
+  "groups": [
+   {
+    "key": "us",
+    "name": {
+     "zh": "美股",
+     "en": "US stocks"
+    },
+    "assets": [
+     {
+      "key": "spx",
+      "name": {
+       "zh": "标普500",
+       "en": "S&P 500"
+      },
+      "close": 7066.17,
+      "as_of": "2026-12-11",
+      "change_1w": -3.16,
+      "month": {
+       "p": 68,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 6674.05,
+       "mid": 7235.58,
+       "hi": 7564.72,
+       "mid_pct": 2.4,
+       "lo_pct": -5.55,
+       "hi_pct": 7.06
+      },
+      "quarter": {
+       "p": 78,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 6613.52,
+       "mid": 7454.03,
+       "hi": 7948.66,
+       "mid_pct": 5.5,
+       "lo_pct": -6.41,
+       "hi_pct": 12.49
+      }
+     },
+     {
+      "key": "ixic",
+      "name": {
+       "zh": "纳斯达克",
+       "en": "Nasdaq"
+      },
+      "close": 23587.96,
+      "as_of": "2026-12-11",
+      "change_1w": -2.48,
+      "month": {
+       "p": 66,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 21856.91,
+       "mid": 24298.84,
+       "hi": 25914.17,
+       "mid_pct": 3.0,
+       "lo_pct": -7.34,
+       "hi_pct": 9.86
+      },
+      "quarter": {
+       "p": 75,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 21322.09,
+       "mid": 25232.55,
+       "hi": 27773.58,
+       "mid_pct": 7.0,
+       "lo_pct": -9.61,
+       "hi_pct": 17.74
+      }
+     },
+     {
+      "key": "dji",
+      "name": {
+       "zh": "道琼斯",
+       "en": "Dow Jones"
+      },
+      "close": 48993.88,
+      "as_of": "2026-12-11",
+      "change_1w": -3.48,
+      "month": {
+       "p": 66,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 46390.54,
+       "mid": 49828.45,
+       "hi": 52152.8,
+       "mid_pct": 1.7,
+       "lo_pct": -5.31,
+       "hi_pct": 6.45
+      },
+      "quarter": {
+       "p": 72,
+       "words": {
+        "zh": "很可能",
+        "en": "likely"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 46319.89,
+       "mid": 50799.72,
+       "hi": 54666.86,
+       "mid_pct": 3.7,
+       "lo_pct": -5.46,
+       "hi_pct": 11.58
+      }
+     }
+    ]
+   },
+   {
+    "key": "cn",
+    "name": {
+     "zh": "A股",
+     "en": "China A-shares"
+    },
+    "assets": [
+     {
+      "key": "sse",
+      "name": {
+       "zh": "上证指数",
+       "en": "SSE Composite"
+      },
+      "close": 3629.1,
+      "as_of": "2026-12-11",
+      "change_1w": 0.29,
+      "month": {
+       "p": 54,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 3431.72,
+       "mid": 3645.17,
+       "hi": 3868.87,
+       "mid_pct": 0.4,
+       "lo_pct": -5.44,
+       "hi_pct": 6.61
+      },
+      "quarter": {
+       "p": 55,
+       "words": {
+        "zh": "略偏向",
+        "en": "leaning yes"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 3295.93,
+       "mid": 3655.33,
+       "hi": 4207.51,
+       "mid_pct": 0.7,
+       "lo_pct": -9.18,
+       "hi_pct": 15.94
+      }
+     },
+     {
+      "key": "szse",
+      "name": {
+       "zh": "深证成指",
+       "en": "SZSE Component"
+      },
+      "close": 10684.36,
+      "as_of": "2026-12-11",
+      "change_1w": -0.16,
+      "month": {
+       "p": 53,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 9598.31,
+       "mid": 10740.1,
+       "hi": 11916.43,
+       "mid_pct": 0.5,
+       "lo_pct": -10.16,
+       "hi_pct": 11.53
+      },
+      "quarter": {
+       "p": 53,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 9026.08,
+       "mid": 10790.87,
+       "hi": 13497.8,
+       "mid_pct": 1.0,
+       "lo_pct": -15.52,
+       "hi_pct": 26.33
+      }
+     },
+     {
+      "key": "chinext",
+      "name": {
+       "zh": "创业板指",
+       "en": "ChiNext"
+      },
+      "close": 2316.96,
+      "as_of": "2026-12-11",
+      "change_1w": -1.58,
+      "month": {
+       "p": 48,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "model",
+       "lo": 1966.74,
+       "mid": 2304.33,
+       "hi": 2737.07,
+       "mid_pct": -0.5,
+       "lo_pct": -15.12,
+       "hi_pct": 18.13
+      },
+      "quarter": {
+       "p": 48,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 1789.16,
+       "mid": 2289.11,
+       "hi": 3228.19,
+       "mid_pct": -1.2,
+       "lo_pct": -22.78,
+       "hi_pct": 39.33
+      }
+     }
+    ]
+   },
+   {
+    "key": "hk",
+    "name": {
+     "zh": "港股",
+     "en": "Hong Kong"
+    },
+    "assets": [
+     {
+      "key": "hsi",
+      "name": {
+       "zh": "恒生指数",
+       "en": "Hang Seng"
+      },
+      "close": 22227.41,
+      "as_of": "2026-12-11",
+      "change_1w": -0.2,
+      "month": {
+       "p": 51,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 20605.08,
+       "mid": 22264.93,
+       "hi": 23906.75,
+       "mid_pct": 0.2,
+       "lo_pct": -7.3,
+       "hi_pct": 7.56
+      },
+      "quarter": {
+       "p": 50,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 19671.38,
+       "mid": 22200.95,
+       "hi": 25352.2,
+       "mid_pct": -0.1,
+       "lo_pct": -11.5,
+       "hi_pct": 14.06
+      }
+     },
+     {
+      "key": "hstech",
+      "name": {
+       "zh": "恒生科技",
+       "en": "Hang Seng Tech"
+      },
+      "close": 3560.25,
+      "as_of": "2026-12-11",
+      "change_1w": 2.63,
+      "month": {
+       "p": 45,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 3092.28,
+       "mid": 3512.32,
+       "hi": 3977.7,
+       "mid_pct": -1.3,
+       "lo_pct": -13.14,
+       "hi_pct": 11.73
+      },
+      "quarter": {
+       "p": 39,
+       "words": {
+        "zh": "略不利",
+        "en": "leaning no"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 2736.68,
+       "mid": 3367.63,
+       "hi": 4433.04,
+       "mid_pct": -5.4,
+       "lo_pct": -23.13,
+       "hi_pct": 24.51
+      }
+     }
+    ]
+   },
+   {
+    "key": "commodity",
+    "name": {
+     "zh": "商品",
+     "en": "Commodities"
+    },
+    "assets": [
+     {
+      "key": "gold",
+      "name": {
+       "zh": "黄金",
+       "en": "Gold"
+      },
+      "close": 3743.7,
+      "as_of": "2026-12-11",
+      "change_1w": -1.34,
+      "month": {
+       "p": 57,
+       "words": {
+        "zh": "略偏向",
+        "en": "leaning yes"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 3427.92,
+       "mid": 3792.85,
+       "hi": 4261.94,
+       "mid_pct": 1.3,
+       "lo_pct": -8.43,
+       "hi_pct": 13.84
+      },
+      "quarter": {
+       "p": 65,
+       "words": {
+        "zh": "略偏向",
+        "en": "leaning yes"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 3373.15,
+       "mid": 3978.58,
+       "hi": 4724.32,
+       "mid_pct": 6.3,
+       "lo_pct": -9.9,
+       "hi_pct": 26.19
+      }
+     },
+     {
+      "key": "oil",
+      "name": {
+       "zh": "原油",
+       "en": "Crude oil"
+      },
+      "close": 77.2,
+      "as_of": "2026-12-11",
+      "change_1w": -8.37,
+      "month": {
+       "p": 53,
+       "words": {
+        "zh": "五五开",
+        "en": "toss-up"
+       },
+       "target_date": "2027-01-11",
+       "source": "baseline",
+       "lo": 65.78,
+       "mid": 78.06,
+       "hi": 89.73,
+       "mid_pct": 1.1,
+       "lo_pct": -14.79,
+       "hi_pct": 16.23
+      },
+      "quarter": {
+       "p": 55,
+       "words": {
+        "zh": "略偏向",
+        "en": "leaning yes"
+       },
+       "target_date": "2027-03-10",
+       "source": "baseline",
+       "lo": 58.93,
+       "mid": 78.86,
+       "hi": 100.42,
+       "mid_pct": 2.2,
+       "lo_pct": -23.66,
+       "hi_pct": 30.07
+      }
+     }
+    ]
+   },
+   {
+    "key": "vol",
+    "name": {
+     "zh": "波动率",
+     "en": "Volatility"
+    },
+    "assets": [
+     {
+      "key": "vix",
+      "name": {
+       "zh": "VIX",
+       "en": "VIX"
+      },
+      "close": 23.25,
+      "as_of": "2026-12-11",
+      "change_1w": 7.29,
+      "month": {
+       "p": 32,
+       "words": {
+        "zh": "不太可能",
+        "en": "unlikely"
+       },
+       "target_date": "2027-01-11",
+       "source": "model",
+       "lo": 15.04,
+       "mid": 19.84,
+       "hi": 31.45,
+       "mid_pct": -14.7,
+       "lo_pct": -35.33,
+       "hi_pct": 35.27
+      },
+      "quarter": {
+       "p": 27,
+       "words": {
+        "zh": "不太可能",
+        "en": "unlikely"
+       },
+       "target_date": "2027-03-10",
+       "source": "model",
+       "lo": 12.95,
+       "mid": 18.44,
+       "hi": 32.98,
+       "mid_pct": -20.7,
+       "lo_pct": -44.3,
+       "hi_pct": 41.87
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "past": {
+  "market": {
+   "resolved": 128,
+   "open": 33,
+   "brier": 0.245,
+   "baseline_brier": 0.241,
+   "coin_brier": 0.25,
+   "skill_coin": 0.02,
+   "skill_base": -0.017,
+   "calibration": [
+    {
+     "label": "0–20",
+     "n": 6,
+     "predicted": 12,
+     "observed": 17
+    },
+    {
+     "label": "20–40",
+     "n": 43,
+     "predicted": 32,
+     "observed": 42
+    },
+    {
+     "label": "40–60",
+     "n": 54,
+     "predicted": 50,
+     "observed": 44
+    },
+    {
+     "label": "60–80",
+     "n": 25,
+     "predicted": 64,
+     "observed": 48
+    }
+   ],
+   "enough": true
+  },
+  "legacy": {
+   "resolved": 249,
+   "correct": 84,
+   "rate": 34,
+   "by_horizon": [
+    {
+     "horizon": "week",
+     "resolved": 118,
+     "correct": 48,
+     "rate": 41
+    },
+    {
+     "horizon": "month",
+     "resolved": 96,
+     "correct": 36,
+     "rate": 38
+    },
+    {
+     "horizon": "quarter",
+     "resolved": 35,
+     "correct": 0,
+     "rate": 0
+    }
+   ]
+  }
+ },
+ "conclusion": [
+  {
+   "key": "past",
+   "zh": "AI 从起步算只有 4–9 年，前五次技术革命在起步后 15–29 年才到转折点；但转折信号已经亮了 3/8 个：龙头板块从高点回撤 ≥ 30%、核心行业就业较峰值下降 ≥ 3%、劳动份额创有数据以来新低。龙头板块（费城半导体）见顶 121 个交易日后在高点的 63%；作为对照，纳斯达克 2000 年见顶后用了约 2.5 年跌到高点的 22%。",
+   "en": "AI is only 4–9 years old, while the last five revolutions reached their turning point 15–29 years in; yet 3 of 8 turning-point signals are already on: leading sector ≥ 30% off its peak; core-industry jobs ≥ 3% below peak; labor share at a record low. The leading sector (Philadelphia semiconductors) stands at 63% of its peak 121 trading days after it; for comparison, the Nasdaq took about 2.5 years after its 2000 peak to fall to 22% of it."
+  },
+  {
+   "key": "scenario",
+   "zh": "「行业内转折」（45%）：类似 1847 或 2000–01，不外溢为金融危机。其余：狂热延续 30%，框架不适用 15%，转折 + 金融危机 10%。",
+   "en": "“Turning point within the industry” (45%): like 1847 or 2000–01, without a financial crisis. The rest: Frenzy continues 30%, Framework does not apply 15%, Turning point plus financial crisis 10%."
+  },
+  {
+   "key": "firm",
+   "zh": "极不可能 3%——2027-02-26 当周芝加哥联储全国金融状况指数 NFCI 高于 0（比历史平均更紧）；极可能 92%——四大云厂商 2027 年第三季度资本开支同比增速低于 2026 年第三季度的 +107.588%；极不可能 10%——2030-12-31 前，美国非农企业劳动份额指数回到 2019 年第四季度的 99.588 以上。",
+   "en": "Very unlikely at 3%: the Chicago Fed NFCI for the week of 2027-02-26 is above 0 (tighter than average); very likely at 92%: big-four hyperscaler capex growth in Q3 2027 is below Q3 2026's +107.588% year on year; very unlikely at 10%: by 2030-12-31, the US nonfarm labour-share index is back above its 2019 Q4 level of 99.588."
+  },
+  {
+   "key": "market",
+   "zh": "到 2027-01-11，上涨概率最高的是标普500 68%（中位数 +2%），最低的是恒生科技 45%（中位数 -1%）。概率多数来自基准模型，信号模型要在回测中赢过它才会替代它。",
+   "en": "By 2027-01-11, the highest chance of rising is S&P 500 at 68% (median +2%), the lowest Hang Seng Tech at 45% (median -1%). Most probabilities come from the baseline; a signal model replaces it only after beating it in backtests."
+  },
+  {
+   "key": "record",
+   "zh": "128 道行情概率题已结算，Brier 0.245，比一直报 50%（0.250）好 2%，但比“近 20 日上涨天数”基准（0.241）差——还没有证明比简单规则更会预测。",
+   "en": "128 market questions resolved, Brier 0.245, 2% better than always saying 50% (0.250), but worse than the recent up-days baseline (0.241): not yet shown to beat a simple rule."
   }
  ],
  "bands": [

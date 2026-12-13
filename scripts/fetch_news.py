@@ -116,19 +116,19 @@ def main(force_refresh=None):
     except Exception as exc:
         print(f"[error] 预测台账结算失败: {exc}", file=sys.stderr)
 
-    # 台账战绩页（/track-record/）：在结算之后汇总，失败不影响其他内容。
-    try:
-        record = ledger_charter.write_report(CONTENT_DIR.parent, date_str)
-        print(f"[info] 台账战绩：登记 {record['summary']['registered']} 题，已结算 {record['summary']['resolved']} 题")
-    except Exception as exc:
-        print(f"[error] 台账战绩生成失败: {exc}", file=sys.stderr)
-
     # 行情概率问题：生成与到期结算只追加记录，失败不影响其他内容。
     try:
         outcome = market_forecast.run(trend_data_dir, date_str, outlook=outlook_probabilities)
         print(f"[info] 行情问题新增 {len(outcome['created'])} 个，结算 {len(outcome['resolved'])} 个")
     except Exception as exc:
         print(f"[error] 行情概率问题生成失败: {exc}", file=sys.stderr)
+
+    # 预测与验证页（/track-record/）：在台账结算与行情题结算之后汇总（读资产预测、观测台、行情题成绩），失败不影响其他内容。
+    try:
+        record = ledger_charter.write_report(CONTENT_DIR.parent, date_str)
+        print(f"[info] 台账战绩：登记 {record['summary']['registered']} 题，已结算 {record['summary']['resolved']} 题")
+    except Exception as exc:
+        print(f"[error] 台账战绩生成失败: {exc}", file=sys.stderr)
 
     # 今日简报数据（首页）：在趋势之后，上升信号与预测依赖当日快照
     try:

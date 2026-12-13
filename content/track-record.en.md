@@ -1,6 +1,6 @@
 ---
-title: "Track Record"
+title: "Forecasts & Results"
 layout: "track-record"
 body_class: "section-track-record"
-summary: "Every probabilistic forecast is registered before the outcome is known and resolved from public data when due; right and wrong calls both stay."
+summary: "Where the AI industrial revolution goes next and where each index will be in a month and a quarter, written as concrete probabilities, checked against public data when due, right and wrong calls both kept."
 ---
