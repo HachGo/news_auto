@@ -21,6 +21,7 @@ from trends import market_forecast, pipeline as trend_pipeline
 from outlook import build as outlook_build
 from revolution import build as revolution_build
 from usmacro import build as usmacro_build
+from demand import build as demand_build
 from ledger import charter as ledger_charter, resolve as ledger_resolve
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,6 +109,13 @@ def main(force_refresh=None):
         print(f"[info] 美债美股预警 {macro['checks']['triggered']} / {macro['checks']['total']} 项亮灯，抓取失败 {len(macro['fetch_failed'])} 个")
     except Exception as exc:
         print(f"[error] 美债美股面板生成失败: {exc}", file=sys.stderr)
+
+    # 需求追踪（/demand/）：热搜、App 榜单、Ask HN、维基、零售 → 需求分类与主要需求。失败不影响其他内容。
+    try:
+        demand = demand_build.run(CONTENT_DIR.parent, date_str, client=client)
+        print(f"[info] 需求追踪：主要需求 {len(demand['main_needs'])} 个，结论来源 {demand['findings_by']}，快照 {demand['history_days']} 天")
+    except Exception as exc:
+        print(f"[error] 需求追踪生成失败: {exc}", file=sys.stderr)
 
     # 预测台账（判断类 / 事件类）：用观测台刚刷新的缓存到期结算，只追加，失败不影响其他内容。
     try:

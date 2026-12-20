@@ -1257,3 +1257,124 @@
   translation: "早期的“看涨 / 看跌 + 高中低信心”判断没有概率，不符合规则 C1，只能算命中率：{{ .Correct }}/{{ .N }} = {{ .Rate }}%，低于抛硬币。它仍显示在趋势页，但不计入上面的成绩，这里如实列出。"
 - id: tr_past_judgment
   translation: "判断题（{{ .N }} 道登记，{{ .R }} 道已结算）"
+# 需求追踪（/demand/）
+- id: dm_desc
+  translation: "人们的需求在怎样转变。看四层数据：搜的（热搜）、说的（提问与新闻）、装的（App 榜单）、花钱的（零售）；几层同向才算真正的转变。"
+- id: dm_sources
+  translation: "来源"
+- id: dm_items_today
+  translation: "今日条目"
+- id: dm_days
+  translation: "快照天数"
+- id: dm_empty
+  translation: "需求数据还没有生成。"
+- id: dm_findings
+  translation: "结论"
+- id: dm_findings_desc
+  translation: "由下面的统计归纳而来；数字都由代码计算，模型只负责把它们写成话。"
+- id: dm_by_llm
+  translation: "模型归纳"
+- id: dm_by_rules
+  translation: "规则生成"
+- id: dm_main
+  translation: "主要需求"
+- id: dm_main_desc
+  translation: "近 7 天每条热搜、应用、提问背后的具体需求，同类合并后按权重排列（榜单名次越高权重越大）。点例子可看原始条目。"
+- id: dm_weight
+  translation: "权重"
+- id: dm_needs
+  translation: "十二类需求：热度与变化"
+- id: dm_needs_desc
+  translation: "每格 = 该来源近 7 天里这类需求的份额，小字 = 相对前 28 天的变化。动量 = 各来源变化与维基同比的平均。"
+- id: dm_need
+  translation: "需求"
+- id: dm_heat
+  translation: "热度"
+- id: dm_momentum
+  translation: "动量"
+- id: dm_wiki_short
+  translation: "维基"
+- id: dm_shift_up
+  translation: "多层升温"
+- id: dm_shift_down
+  translation: "多层降温"
+- id: dm_needs_note
+  translation: "每日快照已有 {{ .Days }} 天；满 14 天后才有热搜与榜单的变化。所有条目里约 {{ .Noise }}% 是时事与八卦，不计入任何需求。"
+- id: dm_today
+  translation: "今天各榜单"
+- id: dm_today_desc
+  translation: "每个来源今天的前 10 名，以及它背后的需求；灰色的是时事，不算需求。"
+- id: dm_stale
+  translation: "今天抓取失败"
+- id: dm_wiki
+  translation: "长期关注：英文维基浏览量"
+- id: dm_wiki_desc
+  translation: "近 28 天日均浏览量的同比。维基整体流量同比 {{ .Total }}%（AI 摘要分流），所以主要看“相对全站”一列。"
+- id: dm_article
+  translation: "条目"
+- id: dm_daily
+  translation: "日均浏览"
+- id: dm_yoy
+  translation: "同比"
+- id: dm_rel_yoy
+  translation: "相对全站"
+- id: dm_two_years
+  translation: "近两年（周）"
+- id: dm_retail
+  translation: "花钱：美国零售分类销售"
+- id: dm_retail_desc
+  translation: "钱真正流向哪里。月度、季调，最新为 {{ .Month }}；份额变化 = 占零售总额的百分点，对比 3 年前。"
+- id: dm_category
+  translation: "类别"
+- id: dm_month_sales
+  translation: "当月销售"
+- id: dm_share
+  translation: "份额"
+- id: dm_share_3y
+  translation: "份额 3 年变化"
+- id: dm_five_years
+  translation: "近五年"
+- id: dm_method
+  translation: "方法：为什么是这些数据"
+- id: dm_method_desc
+  translation: "需求的转变要分层看：越靠前越快、噪声越大，越靠后越接近真实行为、但越慢。"
+- id: dm_layer
+  translation: "层次"
+- id: dm_source
+  translation: "来源"
+- id: dm_what
+  translation: "说明什么"
+- id: dm_m_src_search
+  translation: "百度实时热搜（中国）、Google 每日搜索趋势（美国）"
+- id: dm_m_what_search
+  translation: "此刻在找什么：最快，但大部分是时事"
+- id: dm_m_src_say
+  translation: "Ask HN（技术人群主动提问）、本站新闻（关键词计数）"
+- id: dm_m_what_say
+  translation: "主动提出的问题与痛点；媒体在报道哪些需求"
+- id: dm_m_src_use
+  translation: "App Store 免费榜与付费榜（中国、美国）"
+- id: dm_m_what_use
+  translation: "愿意下载、付费来解决的需求：行为，比搜索更可信"
+- id: dm_m_src_spend
+  translation: "美国零售分类销售（FRED，月度）"
+- id: dm_m_what_spend
+  translation: "钱的流向：最慢，但最难造假"
+- id: dm_m_src_attention
+  translation: "英文维基百科浏览量（16 个条目 + 全站合计）"
+- id: dm_m_what_attention
+  translation: "一年尺度的关注变化，剔除维基整体流量趋势"
+- id: dm_rule_1
+  translation: "每个来源每天：某类需求的份额 = 该类条目权重之和 / 全部条目权重之和；榜单第 1 名权重 1，往下线性递减。"
+- id: dm_rule_2
+  translation: "最近 = 最近 7 天份额的平均；对照 = 再往前 28 天；对照期不足 7 天时只显示份额，不算变化。"
+- id: dm_rule_3
+  translation: "相对变化 = (最近 − 对照) / max(对照, 2%)，截断在 −100% 到 +200%；|变化| ≥ 20% 记为该来源升温或降温。"
+- id: dm_rule_4
+  translation: "至少两个不同层次同向，才标“多层升温 / 降温”；只有一层在动的，可能只是一时的热点。"
+- id: dm_rule_5
+  translation: "条目的需求类别和具体短语由模型标注（没有模型时按关键词），每个标题只标一次；所有数字由代码计算。"
+- id: dm_rule_6
+  translation: "局限：只覆盖中国和美国；热搜偏时事；App 榜单反映新增下载而不是使用时长；中文维基在大陆不可访问，没有用。"
+- id: dm_cache_failed
+  translation: "今天抓取失败、沿用缓存的序列："

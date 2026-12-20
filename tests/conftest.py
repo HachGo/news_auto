@@ -43,6 +43,18 @@ def offline_usmacro_sources(monkeypatch):
     monkeypatch.setattr(sources, "fetch_raw", offline)
 
 
+@pytest.fixture(autouse=True)
+def offline_demand_sources(monkeypatch):
+    """需求追踪数据源默认离线：快照来源为空，维基与零售抓取失败、沿用缓存；需要数据的测试显式传入。"""
+    from demand import build, sources
+
+    def offline(*args, **kwargs):
+        raise RuntimeError("offline in tests")
+    monkeypatch.setattr(sources, "FETCHERS", {})
+    monkeypatch.setattr(sources, "wiki", offline)
+    monkeypatch.setattr(build, "_fred", offline)
+
+
 @pytest.fixture
 def fake_summaries():
     """批量摘要替身：给每条打上可预期的中文标题/摘要，返回成功条数。
