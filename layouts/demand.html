@@ -1,0 +1,161 @@
+{{- define "main" -}}
+{{- $lang := cond (eq site.Language.Lang "en") "en" "zh" -}}
+{{- $d := site.Data.radar.demand | default dict -}}
+{{- $needNames := $d.need_names | default dict -}}
+{{- $srcNames := $d.source_names | default dict -}}
+{{- $layers := $d.layers | default dict -}}
+<div class="radar-page demand-page">
+  <header class="radar-header">
+    <div>
+      {{- with $d.as_of }}<p class="radar-updated mono"><span class="dot dot-ai_tech" aria-hidden="true"></span>{{ i18n "updated_at" (dict "Time" .) }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p class="radar-description">{{ i18n "dm_desc" }}</p>
+    </div>
+    {{- with $d.sources }}
+    <div class="radar-stats mono">
+      <div><strong>{{ len . }}</strong><span>{{ i18n "dm_sources" }}</span></div>
+      <div><strong>{{ $n := 0 }}{{ range . }}{{ $n = add $n .today }}{{ end }}{{ $n }}</strong><span>{{ i18n "dm_items_today" }}</span></div>
+      <div><strong>{{ $d.history_days }}</strong><span>{{ i18n "dm_days" }}</span></div>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if not $d.needs }}
+  <p class="panel radar-empty">{{ i18n "dm_empty" }}</p>
+  {{- else }}
+
+  {{- /* 一、结论 */}}
+  <section id="findings" class="outlook-section" aria-labelledby="findings-title">
+    <div class="outlook-head"><div><h2 id="findings-title">{{ i18n "dm_findings" }}</h2><p class="outlook-sub">{{ i18n "dm_findings_desc" }}</p></div>
+      <span class="kind-chip {{ if eq $d.findings_by "llm" }}kind-model{{ else }}kind-observed{{ end }}">{{ i18n (printf "dm_by_%s" $d.findings_by) }}</span></div>
+    <div class="dm-findings">
+      {{- range $d.findings }}
+      <article class="panel dm-finding">
+        <h3>{{ index . (printf "title_%s" $lang) }}</h3>
+        <p>{{ index . (printf "body_%s" $lang) }}</p>
+        {{- with .needs }}<p class="dm-chips">{{ range . }}<a class="kind-chip" href="#need-{{ . }}">{{ index (index $needNames .) $lang }}</a>{{ end }}</p>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- /* 二、主要需求 */}}
+  {{- with $d.main_needs }}
+  <section id="main-needs" class="outlook-section" aria-labelledby="main-title">
+    <div class="outlook-head"><div><h2 id="main-title">{{ i18n "dm_main" }}</h2><p class="outlook-sub">{{ i18n "dm_main_desc" }}</p></div></div>
+    {{- $max := (index . 0).weight }}
+    <ol class="dm-main">
+      {{- range . }}
+      <li class="panel">
+        <div class="dm-main-head"><h3>{{ index .name $lang }}</h3><a class="kind-chip" href="#need-{{ .need }}">{{ index (index $needNames .need) $lang }}</a></div>
+        {{ with index .desc $lang }}<p class="dm-main-desc">{{ . }}</p>{{ end }}
+        <span class="tr-pbar" aria-hidden="true"><i style="width: {{ div (mul .weight 100) $max }}%"></i></span>
+        <p class="dm-src mono">{{ i18n "dm_weight" }} {{ .weight }} · {{ range $i, $s := .sources }}{{ if $i }} · {{ end }}{{ index (index $srcNames $s) $lang }}{{ end }}</p>
+        <ul class="dm-examples">{{ range .examples }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></li>{{ end }}</ul>
+        {{- if gt (len .members) 1 }}<p class="dm-members">{{ range $i, $m := .members }}{{ if $i }} · {{ end }}{{ index $m $lang }}{{ end }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- /* 三、十二类需求的热度与变化 */}}
+  <section id="needs" class="outlook-section" aria-labelledby="needs-title">
+    <div class="outlook-head"><div><h2 id="needs-title">{{ i18n "dm_needs" }}</h2><p class="outlook-sub">{{ i18n "dm_needs_desc" }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table dm-table">
+      <thead><tr><th>{{ i18n "dm_need" }}</th><th>{{ i18n "dm_heat" }}</th><th>{{ i18n "dm_momentum" }}</th>
+        {{- range $d.sources }}<th class="dm-src-col" title="{{ index .name $lang }}"><span>{{ index $layers .layer $lang }}</span>{{ index .short $lang }}</th>{{ end }}
+        <th class="dm-src-col"><span>{{ index $layers "attention" $lang }}</span>{{ i18n "dm_wiki_short" }}</th></tr></thead>
+      <tbody>
+      {{- range $d.needs }}
+      {{- $n := . }}
+      <tr id="need-{{ .key }}">
+        <th scope="row">{{ index .name $lang }}{{ with .shift }}<span class="kind-chip dm-shift-{{ . }}">{{ i18n (printf "dm_shift_%s" .) }}</span>{{ end }}</th>
+        <td class="mono rev-nowrap">{{ if ne .heat nil }}<span class="dm-heat"><i style="width: {{ math.Min 100 (mul .heat 2) }}%"></i></span>{{ printf "%.1f%%" .heat }}{{ else }}—{{ end }}</td>
+        <td class="mono rev-nowrap">{{ with .momentum }}<span class="{{ if ge . 0.2 }}is-up{{ else if le . -0.2 }}is-down{{ end }}">{{ printf "%+.0f%%" (mul . 100) }}</span>{{ else }}—{{ end }}</td>
+        {{- range $d.sources }}
+        {{- with index $n.by_source .key }}
+        <td class="mono dm-cell">{{ printf "%.1f%%" .recent }}{{ with .rel }}<small class="{{ if ge . 20. }}is-up{{ else if le . -20. }}is-down{{ end }}">{{ printf "%+.0f%%" . }}</small>{{ end }}</td>
+        {{- else }}<td class="mono dm-cell">—</td>{{ end }}
+        {{- end }}
+        <td class="mono dm-cell">{{ range $i, $w := $n.wiki }}{{ with $w.rel_yoy }}<small class="{{ if ge . 20. }}is-up{{ else if le . -20. }}is-down{{ end }}" title="{{ $w.title }}">{{ printf "%+.0f%%" . }}</small>{{ end }}{{ else }}—{{ end }}</td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table></div>
+    <p class="outlook-note">{{ i18n "dm_needs_note" (dict "Days" $d.history_days "Noise" $d.noise_share) }}</p>
+  </section>
+
+  {{- /* 四、今天各榜单 */}}
+  {{- with $d.today_top }}
+  <section id="today" class="outlook-section" aria-labelledby="today-title">
+    <div class="outlook-head"><div><h2 id="today-title">{{ i18n "dm_today" }}</h2><p class="outlook-sub">{{ i18n "dm_today_desc" }}</p></div></div>
+    <div class="dm-boards">
+      {{- range $d.sources }}
+      {{- $rows := index $d.today_top .key }}
+      {{- if $rows }}
+      <div class="panel dm-board">
+        <h3>{{ index .name $lang }}{{ if .failed }} <span class="kind-chip kind-research">{{ i18n "dm_stale" }}</span>{{ end }}</h3>
+        <ol>{{ range $rows }}<li class="{{ if eq .need "event" }}is-noise{{ end }}"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a><small>{{ with .phrase }}{{ index . $lang }}{{ else }}{{ index (index $needNames .need) $lang }}{{ end }}</small></li>{{ end }}</ol>
+      </div>
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* 五、长期关注：英文维基 */}}
+  {{- with $d.wiki }}
+  <section id="wiki" class="outlook-section" aria-labelledby="wiki-title">
+    <div class="outlook-head"><div><h2 id="wiki-title">{{ i18n "dm_wiki" }}</h2><p class="outlook-sub">{{ i18n "dm_wiki_desc" (dict "Total" $d.wiki_total_yoy) }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table dm-table">
+      <thead><tr><th>{{ i18n "dm_article" }}</th><th>{{ i18n "dm_need" }}</th><th>{{ i18n "dm_daily" }}</th><th>{{ i18n "dm_yoy" }}</th><th>{{ i18n "dm_rel_yoy" }}</th><th>{{ i18n "dm_two_years" }}</th></tr></thead>
+      <tbody>{{ range sort . "rel_yoy" "desc" }}<tr>
+        <td><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></td>
+        <td>{{ index (index $needNames .need) $lang }}</td>
+        <td class="mono">{{ lang.FormatNumber 0 .daily }}</td>
+        <td class="mono">{{ with .yoy }}{{ printf "%+.0f%%" . }}{{ end }}</td>
+        <td class="mono">{{ with .rel_yoy }}<strong class="{{ if ge . 20. }}is-up{{ else if le . -20. }}is-down{{ end }}">{{ printf "%+.0f%%" . }}</strong>{{ end }}</td>
+        <td>{{ with .spark }}<svg class="dm-spark" viewBox="0 0 120 28" aria-hidden="true"><polyline points="{{ . }}"/></svg>{{ end }}</td>
+      </tr>{{ end }}</tbody>
+    </table></div>
+  </section>
+  {{- end }}
+
+  {{- /* 六、花钱：美国零售 */}}
+  {{- with $d.retail.rows }}
+  <section id="retail" class="outlook-section" aria-labelledby="retail-title">
+    <div class="outlook-head"><div><h2 id="retail-title">{{ i18n "dm_retail" }}</h2><p class="outlook-sub">{{ i18n "dm_retail_desc" (dict "Month" $d.retail.as_of) }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table dm-table">
+      <thead><tr><th>{{ i18n "dm_category" }}</th><th>{{ i18n "dm_need" }}</th><th>{{ i18n "dm_month_sales" }}</th><th>{{ i18n "dm_yoy" }}</th><th>{{ i18n "dm_share" }}</th><th>{{ i18n "dm_share_3y" }}</th><th>{{ i18n "dm_five_years" }}</th></tr></thead>
+      <tbody>{{ range . }}<tr>
+        <td>{{ index .name $lang }}</td><td>{{ index (index $needNames .need) $lang }}</td>
+        <td class="mono">${{ printf "%.1f" .value }}B</td>
+        <td class="mono">{{ with .yoy }}<strong class="{{ if ge . 5. }}is-up{{ else if lt . 0. }}is-down{{ end }}">{{ printf "%+.1f%%" . }}</strong>{{ end }}</td>
+        <td class="mono">{{ with .share }}{{ printf "%.1f%%" . }}{{ end }}</td>
+        <td class="mono">{{ with .share_3y }}{{ printf "%+.2f" . }}{{ end }}</td>
+        <td>{{ with .spark }}<svg class="dm-spark" viewBox="0 0 120 28" aria-hidden="true"><polyline points="{{ . }}"/></svg>{{ end }}</td>
+      </tr>{{ end }}</tbody>
+    </table></div>
+  </section>
+  {{- end }}
+
+  {{- /* 七、方法 */}}
+  <section id="method" class="outlook-section" aria-labelledby="method-title">
+    <div class="outlook-head"><div><h2 id="method-title">{{ i18n "dm_method" }}</h2><p class="outlook-sub">{{ i18n "dm_method_desc" }}</p></div></div>
+    <div class="radar-table-wrap"><table class="radar-table">
+      <thead><tr><th>{{ i18n "dm_layer" }}</th><th>{{ i18n "dm_source" }}</th><th>{{ i18n "dm_what" }}</th></tr></thead>
+      <tbody>
+        {{- range slice "search" "say" "use" "spend" "attention" }}
+        <tr><td>{{ index $layers . $lang }}</td><td>{{ i18n (printf "dm_m_src_%s" .) }}</td><td>{{ i18n (printf "dm_m_what_%s" .) }}</td></tr>
+        {{- end }}
+      </tbody>
+    </table></div>
+    <ul class="dm-rules">
+      {{- range slice "1" "2" "3" "4" "5" "6" }}<li>{{ i18n (printf "dm_rule_%s" .) }}</li>{{ end }}
+    </ul>
+    {{- with $d.cache_failed }}<p class="outlook-note">{{ i18n "dm_cache_failed" }} <span class="mono">{{ delimit . ", " }}</span></p>{{ end }}
+  </section>
+  {{- end }}
+</div>
+{{- end -}}

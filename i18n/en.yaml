@@ -1259,3 +1259,124 @@
   translation: "The early “up / down + high / medium / low confidence” calls had no probability, breaking rule C1, so only a hit rate exists: {{ .Correct }}/{{ .N }} = {{ .Rate }}%, worse than a coin. They still appear on the trends page but are left out of the scores above; listed here for the record."
 - id: tr_past_judgment
   translation: "Judgment questions ({{ .N }} registered, {{ .R }} resolved)"
+# 需求追踪（/demand/）
+- id: dm_desc
+  translation: "How people's needs are shifting, read across four layers: what they search (trending searches), say (questions and news), install (app charts) and spend on (retail). Only a move across several layers counts as a real shift."
+- id: dm_sources
+  translation: "Sources"
+- id: dm_items_today
+  translation: "Items today"
+- id: dm_days
+  translation: "Days of snapshots"
+- id: dm_empty
+  translation: "Demand data has not been generated yet."
+- id: dm_findings
+  translation: "Conclusions"
+- id: dm_findings_desc
+  translation: "Drawn from the statistics below. Every number is computed by code; the model only puts them into words."
+- id: dm_by_llm
+  translation: "Model summary"
+- id: dm_by_rules
+  translation: "Rule-based"
+- id: dm_main
+  translation: "Main needs"
+- id: dm_main_desc
+  translation: "The concrete need behind each trending search, app and question in the last 7 days, merged into groups and ranked by weight (higher chart positions weigh more). Examples link to the originals."
+- id: dm_weight
+  translation: "Weight"
+- id: dm_needs
+  translation: "Twelve needs: level and change"
+- id: dm_needs_desc
+  translation: "Each cell is the need's share of that source over the last 7 days; the small number is the change against the 28 days before. Momentum averages the changes across sources and Wikipedia's year-on-year."
+- id: dm_need
+  translation: "Need"
+- id: dm_heat
+  translation: "Level"
+- id: dm_momentum
+  translation: "Momentum"
+- id: dm_wiki_short
+  translation: "Wiki"
+- id: dm_shift_up
+  translation: "rising across layers"
+- id: dm_shift_down
+  translation: "cooling across layers"
+- id: dm_needs_note
+  translation: "{{ .Days }} days of daily snapshots so far; changes in searches and charts appear after 14. About {{ .Noise }}% of all items are news or gossip and count toward no need."
+- id: dm_today
+  translation: "Today's charts"
+- id: dm_today_desc
+  translation: "Each source's top 10 today and the need behind each; grey items are news, not needs."
+- id: dm_stale
+  translation: "fetch failed today"
+- id: dm_wiki
+  translation: "Long-run attention: English Wikipedia views"
+- id: dm_wiki_desc
+  translation: "Year-on-year change in 28-day average daily views. Wikipedia as a whole is {{ .Total }}% year on year (AI summaries take traffic), so read the “vs all Wikipedia” column."
+- id: dm_article
+  translation: "Article"
+- id: dm_daily
+  translation: "Daily views"
+- id: dm_yoy
+  translation: "YoY"
+- id: dm_rel_yoy
+  translation: "vs all Wikipedia"
+- id: dm_two_years
+  translation: "Two years (weekly)"
+- id: dm_retail
+  translation: "Spend: US retail sales by category"
+- id: dm_retail_desc
+  translation: "Where the money actually goes. Monthly, seasonally adjusted, latest {{ .Month }}; share change is percentage points of total retail versus 3 years ago."
+- id: dm_category
+  translation: "Category"
+- id: dm_month_sales
+  translation: "Monthly sales"
+- id: dm_share
+  translation: "Share"
+- id: dm_share_3y
+  translation: "Share, 3-yr change"
+- id: dm_five_years
+  translation: "Five years"
+- id: dm_method
+  translation: "Method: why these data"
+- id: dm_method_desc
+  translation: "Shifts in demand are read in layers: the earlier ones are faster and noisier, the later ones slower but closer to real behaviour."
+- id: dm_layer
+  translation: "Layer"
+- id: dm_source
+  translation: "Source"
+- id: dm_what
+  translation: "What it shows"
+- id: dm_m_src_search
+  translation: "Baidu real-time hot searches (China), Google daily trending searches (US)"
+- id: dm_m_what_search
+  translation: "What people look for right now: fastest, but mostly news"
+- id: dm_m_src_say
+  translation: "Ask HN (questions from tech workers), this site's news (keyword counts)"
+- id: dm_m_what_say
+  translation: "Problems people raise themselves; which needs the media cover"
+- id: dm_m_src_use
+  translation: "App Store free and paid charts (China, US)"
+- id: dm_m_what_use
+  translation: "Needs people download or pay to solve: behaviour, more reliable than searches"
+- id: dm_m_src_spend
+  translation: "US retail sales by category (FRED, monthly)"
+- id: dm_m_what_spend
+  translation: "Where money flows: slowest, hardest to fake"
+- id: dm_m_src_attention
+  translation: "English Wikipedia page views (16 articles plus the site total)"
+- id: dm_m_what_attention
+  translation: "Year-scale change in attention, net of Wikipedia's overall trend"
+- id: dm_rule_1
+  translation: "Per source per day: a need's share = the weight of its items / the weight of all items; the top chart position weighs 1, falling linearly."
+- id: dm_rule_2
+  translation: "Recent = mean share over the last 7 days; baseline = the 28 days before; with under 7 baseline days only the share is shown."
+- id: dm_rule_3
+  translation: "Relative change = (recent − baseline) / max(baseline, 2%), capped at −100% to +200%; |change| ≥ 20% marks the source as rising or cooling."
+- id: dm_rule_4
+  translation: "“Rising / cooling across layers” needs at least two different layers moving the same way; a move in one layer may be a passing spike."
+- id: dm_rule_5
+  translation: "Each item's need and phrase are labelled by a model (keywords when no model is available), once per title; all numbers are computed by code."
+- id: dm_rule_6
+  translation: "Limits: China and the US only; hot searches lean towards news; app charts reflect new downloads, not time spent; Chinese Wikipedia is blocked in mainland China and is not used."
+- id: dm_cache_failed
+  translation: "Series that failed today and use the cache:"
