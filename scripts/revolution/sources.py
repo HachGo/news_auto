@@ -32,9 +32,26 @@ def _num(value):
     return number if math.isfinite(number) else None
 
 
+FRED_UA = os.environ.get("FRED_USER_AGENT", "news_auto research bot (+https://github.com/HachGo/news_auto)")
+
+
+def fetch_fred_api(series_id, api_key):
+    """FRED 官方 API（需要免费的 FRED_API_KEY）：公开 CSV 被拦截时的稳定替代。"""
+    response = requests.get("https://api.stlouisfed.org/fred/series/observations", timeout=30, headers={"User-Agent": FRED_UA},
+                            params={"series_id": series_id, "api_key": api_key, "file_type": "json"})
+    response.raise_for_status()
+    return [{"date": o["date"][:10], "value": v} for o in response.json().get("observations", [])
+            if (v := _num(o.get("value"))) is not None]
+
+
 def fetch_fred(series_id):
-    """FRED 公开 CSV：DATE,VALUE；缺失值为 '.' 或空，直接丢弃（不插值）。"""
-    response = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=30)
+    """FRED 公开 CSV：DATE,VALUE；缺失值为 '.' 或空，直接丢弃（不插值）。
+    设置了 FRED_API_KEY 时改走官方 API（2026-12-20 起公开 CSV 对 GitHub Actions 返回 403）。"""
+    api_key = os.environ.get("FRED_API_KEY")
+    if api_key:
+        return fetch_fred_api(series_id, api_key)
+    response = requests.get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}", timeout=30,
+                            headers={"User-Agent": FRED_UA, "Accept": "text/csv,*/*"})
     response.raise_for_status()
     rows = []
     for record in csv.reader(io.StringIO(response.text)):

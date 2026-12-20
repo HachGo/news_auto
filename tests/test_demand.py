@@ -247,3 +247,23 @@ def test_demand_page_and_nav(tmp_path):
         home = (out / lang_dir / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<ul id="?menu"?[^>]*>(.*?)</ul>', home, re.S).group(1)
         assert f"/news_auto/{lang_dir}demand/" in nav
+
+
+def test_fred_uses_official_api_when_key_is_set(monkeypatch):
+    from revolution import sources as rs
+    seen = {}
+    class R:
+        def raise_for_status(self):
+            pass
+        def json(self):
+            return {"observations": [{"date": "2026-11-01", "value": "12.5"}, {"date": "2026-12-01", "value": "."}]}
+        text = "observation_date,X\n2026-11-01,1\n"
+    def get(url, **kw):
+        seen["url"], seen["headers"] = url, kw.get("headers")
+        return R()
+    monkeypatch.setattr(rs.requests, "get", get)
+    monkeypatch.setenv("FRED_API_KEY", "k")
+    assert rs.fetch_fred("RSNSR") == [{"date": "2026-11-01", "value": 12.5}] and "api.stlouisfed.org" in seen["url"]
+    monkeypatch.delenv("FRED_API_KEY")
+    assert rs.fetch_fred("RSNSR") == [{"date": "2026-11-01", "value": 1.0}]
+    assert "fredgraph.csv" in seen["url"] and "news_auto" in seen["headers"]["User-Agent"]
