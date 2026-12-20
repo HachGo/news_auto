@@ -276,9 +276,22 @@ def _save_csv(path, rows):
             writer.writerow([r["date"], r["value"]])
 
 
-def _fred(series_id):
+RETAIL_EVERY_DAYS = 7   # 零售是月度数据：成功后一周内不再抓，减少对 FRED 的请求（同一次运行里观测台已请求几十次）
+FRED_PAUSE = 2.0
+
+
+def _fred(series_id, tries=3):
+    """FRED 公开 CSV；被限流（403 / 429）时退避重试。"""
+    import time
     from revolution.sources import fetch_fred
-    return fetch_fred(series_id)
+    for attempt in range(tries):
+        time.sleep(FRED_PAUSE * (1 + 4 * attempt))
+        try:
+            return fetch_fred(series_id)
+        except Exception as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status not in (403, 429) or attempt == tries - 1:
+                raise
 
 
 def refresh_cache(root, today, wiki_fetch=None, fred_fetch=None):
@@ -299,9 +312,13 @@ def refresh_cache(root, today, wiki_fetch=None, fred_fetch=None):
     articles = [sources.WIKI_TOTAL] + [a for arts in catalog.WIKI.values() for a in arts]
     jobs = [(f"wiki_{a}", lambda a=a: wiki_job(a)) for a in articles]
     jobs += [(sid, lambda sid=sid: fred_fetch(sid)) for sid, _, _ in catalog.RETAIL] + [(catalog.RETAIL_TOTAL, lambda: fred_fetch(catalog.RETAIL_TOTAL))]
+    retail_names = {sid for sid, _, _ in catalog.RETAIL} | {catalog.RETAIL_TOTAL}
     failed = []
     for name, job in jobs:
-        if meta["fetched"].get(name) == today:
+        last = meta["fetched"].get(name)
+        if last == today:
+            continue
+        if name in retail_names and last and (date.fromisoformat(today) - date.fromisoformat(last)).days < RETAIL_EVERY_DAYS:
             continue
         try:
             rows = job()

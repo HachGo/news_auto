@@ -11,6 +11,7 @@ import pytest
 from demand import build, catalog, sources
 
 ROOT = Path(__file__).resolve().parent.parent
+REAL_FRED = build._fred          # conftest 会把它换成离线版本；收集测试时先留一份
 
 
 # ---------- 口径 ----------
@@ -188,6 +189,31 @@ def test_refresh_cache_only_once_a_day_and_keeps_cache_on_failure(tmp_path, monk
         raise RuntimeError("429")
     assert sorted(build.refresh_cache(tmp_path, "2026-12-21", broken, fred)) == ["wiki_A", f"wiki_{sources.WIKI_TOTAL}"]
     assert (tmp_path / "history" / "demand" / "wiki_A.csv").read_text().strip().endswith("5")   # 缓存还在
+
+
+def test_retail_is_fetched_weekly_and_retries_throttling(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog, "WIKI", {})
+    monkeypatch.setattr(catalog, "RETAIL", [])
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    calls = []
+    fred = lambda sid: calls.append(sid) or [{"date": "2026-11-01", "value": 1.0}]
+    wiki = lambda *a, **k: [{"date": "2026-12-19", "value": 5}]
+    build.refresh_cache(tmp_path, "2026-12-20", wiki, fred)
+    build.refresh_cache(tmp_path, "2026-12-25", wiki, fred)          # 不到 7 天：不重抓零售
+    build.refresh_cache(tmp_path, "2026-12-27", wiki, fred)
+    assert calls == ["RSAFS", "RSAFS"]
+    import requests
+    from revolution import sources as rs
+    attempts = []
+    def throttled(sid):
+        attempts.append(sid)
+        if len(attempts) < 3:
+            err = requests.HTTPError("403")
+            err.response = type("R", (), {"status_code": 403})()
+            raise err
+        return [{"date": "2026-11-01", "value": 2.0}]
+    monkeypatch.setattr(rs, "fetch_fred", throttled)
+    assert REAL_FRED("RSNSR") == [{"date": "2026-11-01", "value": 2.0}] and len(attempts) == 3
 
 
 def test_run_end_to_end_offline(tmp_path):
