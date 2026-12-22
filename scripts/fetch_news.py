@@ -110,10 +110,10 @@ def main(force_refresh=None):
     except Exception as exc:
         print(f"[error] 美债美股面板生成失败: {exc}", file=sys.stderr)
 
-    # 需求追踪（/demand/）：热搜、App 榜单、Ask HN、维基、零售 → 需求分类与主要需求。失败不影响其他内容。
+    # 需求追踪（/demand/）：中国与世界各地区当地平台的热搜、讨论、App 榜单 → 分地区需求分类、主要需求与跨地区对比。失败不影响其他内容。
     try:
         demand = demand_build.run(CONTENT_DIR.parent, date_str, client=client)
-        print(f"[info] 需求追踪：主要需求 {len(demand['main_needs'])} 个，结论来源 {demand['findings_by']}，快照 {demand['history_days']} 天")
+        print(f"[info] 需求追踪：{len(demand['regions'])} 个地区，跨地区结论来源 {demand['global_by']}，快照 {demand['history_days']} 天")
     except Exception as exc:
         print(f"[error] 需求追踪生成失败: {exc}", file=sys.stderr)
 
