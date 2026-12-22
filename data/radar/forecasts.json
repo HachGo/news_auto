@@ -86,7 +86,7 @@
   },
   {
    "horizon": "month",
-   "direction": "negative",
+   "direction": "positive",
    "confidence": "high",
    "created": "2026-12-22",
    "target_date": "2027-01-21",
@@ -97,7 +97,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.282827
+     "momentum": 0.30881
     },
     {
      "topic": "foundation_models",
@@ -105,15 +105,15 @@
       "zh": "基础模型",
       "en": "Foundation models"
      },
-     "momentum": 0.2
+     "momentum": 0.303661
     },
     {
-     "topic": "open_source",
+     "topic": "chips_compute",
      "name": {
-      "zh": "开源生态",
-      "en": "Open source"
+      "zh": "芯片与算力",
+      "en": "Chips & compute"
      },
-     "momentum": 0.178244
+     "momentum": -0.202202
     }
    ],
    "scenarios": [
@@ -122,10 +122,10 @@
       "zh": "基准",
       "en": "Base case"
      },
-     "direction": "negative",
+     "direction": "positive",
      "description": {
-      "zh": "风险信号延续，市场偏向防御。",
-      "en": "Risk signals persist and markets stay defensive."
+      "zh": "主题动量与市场信号维持当前方向。",
+      "en": "Topic momentum and market signals hold their current direction."
      }
     },
     {
@@ -135,8 +135,8 @@
      },
      "direction": "positive",
      "description": {
-      "zh": "流动性改善并出现新的产业催化。",
-      "en": "Liquidity improves and a new industry catalyst appears."
+      "zh": "多源事件持续确认，风险偏好继续改善。",
+      "en": "More sources confirm the events and risk appetite keeps improving."
      }
     },
     {
@@ -146,8 +146,8 @@
      },
      "direction": "negative",
      "description": {
-      "zh": "波动率和负面事件同时上升。",
-      "en": "Volatility and negative events rise together."
+      "zh": "热点退潮或宏观风险重新抬升。",
+      "en": "Hot topics fade or macro risk rises again."
      }
     }
    ],
@@ -169,7 +169,7 @@
   },
   {
    "horizon": "quarter",
-   "direction": "negative",
+   "direction": "positive",
    "confidence": "high",
    "created": "2026-12-22",
    "target_date": "2027-03-23",
@@ -180,7 +180,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.282827
+     "momentum": 0.30881
     },
     {
      "topic": "foundation_models",
@@ -188,15 +188,15 @@
       "zh": "基础模型",
       "en": "Foundation models"
      },
-     "momentum": 0.2
+     "momentum": 0.303661
     },
     {
-     "topic": "open_source",
+     "topic": "chips_compute",
      "name": {
-      "zh": "开源生态",
-      "en": "Open source"
+      "zh": "芯片与算力",
+      "en": "Chips & compute"
      },
-     "momentum": 0.178244
+     "momentum": -0.202202
     }
    ],
    "scenarios": [
@@ -205,10 +205,10 @@
       "zh": "基准",
       "en": "Base case"
      },
-     "direction": "negative",
+     "direction": "positive",
      "description": {
-      "zh": "风险信号延续，市场偏向防御。",
-      "en": "Risk signals persist and markets stay defensive."
+      "zh": "主题动量与市场信号维持当前方向。",
+      "en": "Topic momentum and market signals hold their current direction."
      }
     },
     {
@@ -218,8 +218,8 @@
      },
      "direction": "positive",
      "description": {
-      "zh": "流动性改善并出现新的产业催化。",
-      "en": "Liquidity improves and a new industry catalyst appears."
+      "zh": "多源事件持续确认，风险偏好继续改善。",
+      "en": "More sources confirm the events and risk appetite keeps improving."
      }
     },
     {
@@ -229,8 +229,8 @@
      },
      "direction": "negative",
      "description": {
-      "zh": "波动率和负面事件同时上升。",
-      "en": "Volatility and negative events rise together."
+      "zh": "热点退潮或宏观风险重新抬升。",
+      "en": "Hot topics fade or macro risk rises again."
      }
     }
    ],
@@ -301,36 +301,6 @@
   }
  ],
  "resolved": [
-  {
-   "id": "trend-quarter-2026-09-22",
-   "horizon": "quarter",
-   "created": "2026-09-22",
-   "target_date": "2026-12-22",
-   "direction": "insufficient_data",
-   "confidence": "low",
-   "observed": "negative",
-   "correct": false
-  },
-  {
-   "id": "trend-month-2026-11-22",
-   "horizon": "month",
-   "created": "2026-11-22",
-   "target_date": "2026-12-22",
-   "direction": "negative",
-   "confidence": "high",
-   "observed": "negative",
-   "correct": true
-  },
-  {
-   "id": "trend-week-2026-12-15",
-   "horizon": "week",
-   "created": "2026-12-15",
-   "target_date": "2026-12-22",
-   "direction": "positive",
-   "confidence": "high",
-   "observed": "negative",
-   "correct": false
-  },
   {
    "id": "trend-quarter-2026-09-21",
    "horizon": "quarter",
@@ -800,29 +770,59 @@
    "confidence": "high",
    "observed": "negative",
    "correct": false
+  },
+  {
+   "id": "trend-quarter-2026-09-05",
+   "horizon": "quarter",
+   "created": "2026-09-05",
+   "target_date": "2026-12-05",
+   "direction": "insufficient_data",
+   "confidence": "low",
+   "observed": "negative",
+   "correct": false
+  },
+  {
+   "id": "trend-month-2026-11-05",
+   "horizon": "month",
+   "created": "2026-11-05",
+   "target_date": "2026-12-05",
+   "direction": "positive",
+   "confidence": "high",
+   "observed": "negative",
+   "correct": false
+  },
+  {
+   "id": "trend-week-2026-11-28",
+   "horizon": "week",
+   "created": "2026-11-28",
+   "target_date": "2026-12-05",
+   "direction": "positive",
+   "confidence": "high",
+   "observed": "negative",
+   "correct": false
   }
  ],
  "record": {
-  "resolved": 276,
-  "correct": 91,
+  "resolved": 273,
+  "correct": 90,
   "rate": 33,
   "open": 4,
   "by_horizon": [
    {
     "horizon": "week",
-    "resolved": 127,
+    "resolved": 126,
     "correct": 52,
     "rate": 41
    },
    {
     "horizon": "month",
-    "resolved": 105,
-    "correct": 39,
+    "resolved": 104,
+    "correct": 38,
     "rate": 37
    },
    {
     "horizon": "quarter",
-    "resolved": 44,
+    "resolved": 43,
     "correct": 0,
     "rate": 0
    }
@@ -831,7 +831,7 @@
  "calibration": [
   {
    "confidence": "low",
-   "n": 65,
+   "n": 64,
    "correct": 0,
    "rate": 0
   },
@@ -843,8 +843,8 @@
   },
   {
    "confidence": "high",
-   "n": 194,
-   "correct": 79,
+   "n": 192,
+   "correct": 78,
    "rate": 41
   }
  ],
