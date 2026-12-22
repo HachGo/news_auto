@@ -1261,7 +1261,7 @@
   translation: "Judgment questions ({{ .N }} registered, {{ .R }} resolved)"
 # 需求追踪（/demand/）
 - id: dm_desc
-  translation: "How people's needs are shifting, read across four layers: what they search (trending searches), say (questions and news), install (app charts) and spend on (retail). Only a move across several layers counts as a real shift."
+  translation: "What people in China and around the world need, and how that is shifting. Each region is read through the platforms its own people use: in China, Baidu, Weibo, Douyin, Bilibili, Toutiao, Zhihu, Tieba, Douban and the China App Store; elsewhere, local search trends, app charts and home-grown communities. Classify first, summarise per region, then compare regions."
 - id: dm_sources
   translation: "Sources"
 - id: dm_items_today
@@ -1285,7 +1285,7 @@
 - id: dm_weight
   translation: "Weight"
 - id: dm_needs
-  translation: "Twelve needs: level and change"
+  translation: "Twelve needs by platform"
 - id: dm_needs_desc
   translation: "Each cell is the need's share of that source over the last 7 days; the small number is the change against the 28 days before. Momentum averages the changes across sources and Wikipedia's year-on-year."
 - id: dm_need
@@ -1303,7 +1303,7 @@
 - id: dm_needs_note
   translation: "{{ .Days }} days of daily snapshots so far; changes in searches and charts appear after 14. About {{ .Noise }}% of all items are news or gossip and count toward no need."
 - id: dm_today
-  translation: "Today's charts"
+  translation: "Today's top 10 per platform"
 - id: dm_today_desc
   translation: "Each source's top 10 today and the need behind each; grey items are news, not needs."
 - id: dm_stale
@@ -1367,16 +1367,44 @@
 - id: dm_m_what_attention
   translation: "Year-scale change in attention, net of Wikipedia's overall trend"
 - id: dm_rule_1
-  translation: "Per source per day: a need's share = the weight of its items / the weight of all items; the top chart position weighs 1, falling linearly."
+  translation: "Per source per day: a need's share = its items' weight / all items' weight; rank 1 weighs 1, falling linearly down the chart."
 - id: dm_rule_2
-  translation: "Recent = mean share over the last 7 days; baseline = the 28 days before; with under 7 baseline days only the share is shown."
+  translation: "Regional heat averages platforms within each layer first, then averages the layers, so regions with many trending lists are not dominated by search."
 - id: dm_rule_3
-  translation: "Relative change = (recent − baseline) / max(baseline, 2%), capped at −100% to +200%; |change| ≥ 20% marks the source as rising or cooling."
+  translation: "Recent = mean share over the last 7 days; baseline = the 28 days before; with under 7 baseline days only the share is shown. Relative change = (recent − baseline) / max(baseline, 2%); |change| ≥ 20% counts as rising or cooling."
 - id: dm_rule_4
-  translation: "“Rising / cooling across layers” needs at least two different layers moving the same way; a move in one layer may be a passing spike."
+  translation: "A need is marked as shifting only when at least two different layers in the same region agree; a move in one layer may be a passing spike."
 - id: dm_rule_5
-  translation: "Each item's need and phrase are labelled by a model (keywords when no model is available), once per title; all numbers are computed by code."
+  translation: "Each item's need and phrase are labelled by a model (multilingual; keywords if no model), once per title. Each region's main needs are the model's grouping of local phrases, which must exist in the data. All numbers are computed by code."
 - id: dm_rule_6
-  translation: "Limits: China and the US only; hot searches lean towards news; app charts reflect new downloads, not time spent; Chinese Wikipedia is blocked in mainland China and is not used."
+  translation: "Limits: Google Trends gives only ~10 items a day outside the US and skews to news; app charts reflect new downloads, not time spent; Xiaohongshu and Reddit need a login and are not used; Europe = UK, Germany, France; Latin America = Brazil, Mexico; Southeast Asia = Indonesia, Vietnam."
 - id: dm_cache_failed
   translation: "Series that failed today and use the cache:"
+- id: dm_regions
+  translation: "Regions"
+- id: dm_overview
+  translation: "Across regions"
+- id: dm_overview_desc
+  translation: "Which needs are shared, which are specific to one region, and which are moving. Drawn from the statistics below; every number is computed by code."
+- id: dm_kind_common
+  translation: "Shared need"
+- id: dm_kind_distinct
+  translation: "Regional difference"
+- id: dm_kind_shift
+  translation: "Shift"
+- id: dm_matrix
+  translation: "Twelve needs × regions"
+- id: dm_matrix_desc
+  translation: "Each cell = that need's share of attention in the region over the last 7 days (%, averaged over the search, say and install layers); darker = hotter, underline = the region where it is hottest; small text = change vs the prior 28 days."
+- id: dm_avg
+  translation: "Average"
+- id: dm_region_sources
+  translation: "Sources: "
+- id: dm_region_empty
+  translation: "No data for this region today yet."
+- id: dm_region
+  translation: "Region"
+- id: dm_layers_note
+  translation: "Search = searches and trending lists, what people look for now; Say = what people discuss and ask themselves; Install = what they download or pay for. The US also has long-run attention (English Wikipedia views, YoY) and spend (retail sales by category)."
+- id: dm_rule_7
+  translation: "China's Say layer (Weibo, Zhihu, Tieba, Douban) is far richer than other regions', so China's findings are the most detailed; elsewhere they rest more on search and app charts."

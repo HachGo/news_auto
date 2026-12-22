@@ -3,15 +3,17 @@
 为什么是这些来源：需求的转变要从人们“说的、搜的、装的、花钱的”四个层次看，
 越往后越接近真实行为、但越慢；越往前越快、但噪声越大。四层同向时才算可信的转变。
 
-| 层次 | 来源 | 地区 | 频率 | 说明什么 |
-|---|---|---|---|---|
-| 搜 | 百度热搜、Google 每日搜索趋势 | 中国 / 美国 | 每日 | 此刻在找什么（注意力） |
-| 说 | Ask HN、本站新闻 | 全球 | 每日 | 主动提出的问题与痛点；媒体在报道哪些需求 |
-| 装 | App Store 免费榜 / 付费榜 | 中国 / 美国 | 每日 | 愿意花时间、下载来解决的需求（行为） |
-| 花钱 | 美国零售分类销售（FRED） | 美国 | 每月 | 钱真正流向哪里（结构） |
-| 长期关注 | 英文维基百科浏览量 | 全球 | 每日，看同比 | 慢变量：一年尺度上的关注变化 |
+每个地区用当地的平台（见 REGIONS）：
 
-中文维基在中国大陆不可访问，浏览量太小，不用。所有来源都不需要 API Key。
+| 层次 | 中国 | 其他地区 | 说明什么 |
+|---|---|---|---|
+| 搜 | 百度热搜、百度民生榜、抖音、B站、头条热榜 | 当地 Google 搜索趋势；韩国 Nate | 此刻在找什么（注意力） |
+| 说 | 微博热搜、知乎热榜、贴吧热议、豆瓣小组 | Ask HN（美）、はてな（日） | 人们自己提出、讨论的问题与痛点 |
+| 装 | App Store 中国免费 / 付费榜 | 当地 App Store 免费榜 | 愿意下载、付费来解决的需求（行为） |
+| 花钱 | — | 美国零售分类销售（FRED，月度） | 钱真正流向哪里 |
+| 长期关注 | — | 英文维基百科浏览量（看同比） | 一年尺度的关注变化 |
+
+小红书、Reddit 不登录抓不到，没用；中文维基在大陆不可访问，不用。所有来源都不需要 API Key。
 """
 
 from __future__ import annotations
@@ -60,25 +62,94 @@ NOISE = {"key": "event", "name": {"zh": "时事与八卦（不是需求）", "en
 NEED_KEYS = [n["key"] for n in NEEDS]
 ALL_KEYS = NEED_KEYS + [NOISE["key"]]
 
+# ---------- 地区 ----------
+# 每个地区用当地人自己用的平台：中国用国内的热搜、问答、社区和应用榜；其他地区用当地的 Google 搜索趋势、
+# App Store 当地榜单，再加上当地的本土社区（日本はてな、韩国 Nate）。顺序即页面顺序。
+REGIONS = [
+    {"key": "cn", "name": {"zh": "中国", "en": "China"},
+     "note": {"zh": "百度、微博、抖音、B站、头条、知乎、贴吧、豆瓣、App Store 中国区", "en": "Baidu, Weibo, Douyin, Bilibili, Toutiao, Zhihu, Tieba, Douban, App Store China"}},
+    {"key": "us", "name": {"zh": "美国", "en": "United States"},
+     "note": {"zh": "Google 搜索趋势、Ask HN、App Store 美国区、英文维基、美国零售", "en": "Google Trends, Ask HN, App Store US, English Wikipedia, US retail"}},
+    {"key": "jp", "name": {"zh": "日本", "en": "Japan"},
+     "note": {"zh": "Google 搜索趋势、はてなブックマーク（暮らし）、App Store 日本区", "en": "Google Trends, Hatena Bookmark (life), App Store Japan"}},
+    {"key": "kr", "name": {"zh": "韩国", "en": "South Korea"},
+     "note": {"zh": "Google 搜索趋势、Nate 实时搜索词、App Store 韩国区", "en": "Google Trends, Nate live keywords, App Store Korea"}},
+    {"key": "eu", "name": {"zh": "欧洲", "en": "Europe"},
+     "note": {"zh": "英国、德国、法国的 Google 搜索趋势与 App Store 榜单", "en": "Google Trends and App Store in the UK, Germany and France"}},
+    {"key": "in", "name": {"zh": "印度", "en": "India"},
+     "note": {"zh": "Google 搜索趋势、App Store 印度区", "en": "Google Trends, App Store India"}},
+    {"key": "latam", "name": {"zh": "拉美", "en": "Latin America"},
+     "note": {"zh": "巴西、墨西哥的 Google 搜索趋势与 App Store 榜单", "en": "Google Trends and App Store in Brazil and Mexico"}},
+    {"key": "sea", "name": {"zh": "东南亚", "en": "Southeast Asia"},
+     "note": {"zh": "印尼、越南的 Google 搜索趋势与 App Store 榜单", "en": "Google Trends and App Store in Indonesia and Vietnam"}},
+]
+REGION_KEYS = [r["key"] for r in REGIONS]
+
 # ---------- 每日快照来源 ----------
-# layer：search 搜 / say 说 / use 装；weight_by_rank：榜单按名次加权（第 1 名权重最大）
-SOURCES = {
-    "baidu":    {"layer": "search", "region": "cn", "short": {"zh": "百度", "en": "Baidu"}, "name": {"zh": "百度热搜", "en": "Baidu hot searches"},
-                 "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime", "limit": 50},
-    "gtrends":  {"layer": "search", "region": "us", "short": {"zh": "Google", "en": "Google"}, "name": {"zh": "Google 搜索趋势（美国）", "en": "Google Trends (US)"},
-                 "url": "https://trends.google.com/trending/rss?geo=US", "limit": 30},
-    "askhn":    {"layer": "say", "region": "global", "short": {"zh": "Ask HN", "en": "Ask HN"}, "name": {"zh": "Ask HN（技术人群的提问）", "en": "Ask HN"},
-                 "url": "https://hn.algolia.com/api/v1/search_by_date", "limit": 30},
-    "app_cn":   {"layer": "use", "region": "cn", "short": {"zh": "中国免费榜", "en": "CN free"}, "name": {"zh": "App Store 中国免费榜", "en": "App Store China, free"},
-                 "url": "https://rss.marketingtools.apple.com/api/v2/cn/apps/top-free/50/apps.json", "limit": 50},
-    "app_us":   {"layer": "use", "region": "us", "short": {"zh": "美国免费榜", "en": "US free"}, "name": {"zh": "App Store 美国免费榜", "en": "App Store US, free"},
-                 "url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/50/apps.json", "limit": 50},
-    "app_cn_paid": {"layer": "use", "region": "cn", "short": {"zh": "中国付费榜", "en": "CN paid"}, "name": {"zh": "App Store 中国付费榜", "en": "App Store China, paid"},
-                 "url": "https://rss.marketingtools.apple.com/api/v2/cn/apps/top-paid/25/apps.json", "limit": 25},
-    "app_us_paid": {"layer": "use", "region": "us", "short": {"zh": "美国付费榜", "en": "US paid"}, "name": {"zh": "App Store 美国付费榜", "en": "App Store US, paid"},
-                 "url": "https://rss.marketingtools.apple.com/api/v2/us/apps/top-paid/25/apps.json", "limit": 25},
-}
-NEWS_SOURCE = {"short": {"zh": "本站新闻", "en": "Our news"}, "layer": "say", "region": "global", "name": {"zh": "本站新闻（按关键词）", "en": "This site's news (keywords)"}}
+# layer：search 搜 / say 说 / use 装；榜单按名次加权（第 1 名权重最大）
+APPLE = "https://rss.marketingtools.apple.com/api/v2/{cc}/apps/top-{kind}/{n}/apps.json"
+GTRENDS = "https://trends.google.com/trending/rss?geo={geo}"
+
+
+def _gt(geo, region, zh, en):
+    return {"layer": "search", "region": region, "geo": geo, "short": {"zh": f"Google {zh}", "en": f"Google {en}"},
+            "name": {"zh": f"Google 搜索趋势（{zh}）", "en": f"Google Trends ({en})"}, "url": GTRENDS.format(geo=geo), "limit": 30}
+
+
+def _app(cc, region, zh, en, kind="free", n=30):
+    paid = kind == "paid"
+    return {"layer": "use", "region": region, "short": {"zh": f"{zh}{'付费' if paid else '免费'}榜", "en": f"{en} {kind}"},
+            "name": {"zh": f"App Store {zh}{'付费' if paid else '免费'}榜", "en": f"App Store {en}, {kind}"},
+            "url": APPLE.format(cc=cc, kind=kind, n=n), "limit": n}
+
+
+def _cn(key, layer, short, name, url, limit, en_short, en_name):
+    return key, {"layer": layer, "region": "cn", "short": {"zh": short, "en": en_short}, "name": {"zh": name, "en": en_name}, "url": url, "limit": limit}
+
+
+SOURCES = dict([
+    # 中国：搜（搜索与热榜）
+    _cn("baidu", "search", "百度", "百度热搜", "https://top.baidu.com/api/board?platform=wise&tab=realtime", 50, "Baidu", "Baidu hot searches"),
+    _cn("baidu_life", "search", "百度民生", "百度民生榜", "https://top.baidu.com/api/board?platform=wise&tab=livelihood", 30, "Baidu life", "Baidu livelihood board"),
+    _cn("douyin", "search", "抖音", "抖音热榜", "https://www.iesdouyin.com/web/api/v2/hotsearch/billboard/word/", 50, "Douyin", "Douyin hot list"),
+    _cn("bili", "search", "B站", "B站热搜", "https://app.bilibili.com/x/v2/search/trending/ranking?limit=30", 30, "Bilibili", "Bilibili trending searches"),
+    _cn("toutiao", "search", "头条", "今日头条热榜", "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc", 50, "Toutiao", "Toutiao hot board"),
+    # 中国：说（人们自己在讨论、提问）
+    _cn("weibo", "say", "微博", "微博热搜", "https://weibo.com/ajax/side/hotSearch", 50, "Weibo", "Weibo hot searches"),
+    _cn("zhihu", "say", "知乎", "知乎热榜（问题）", "https://api.zhihu.com/topstory/hot-lists/total?limit=50", 30, "Zhihu", "Zhihu hot questions"),
+    _cn("tieba", "say", "贴吧", "百度贴吧热议", "https://tieba.baidu.com/hottopic/browse/topicList", 30, "Tieba", "Baidu Tieba hot topics"),
+    _cn("douban", "say", "豆瓣", "豆瓣小组精选", "https://www.douban.com/group/explore", 30, "Douban", "Douban groups, picks"),
+    # 中国：装
+    ("app_cn", {**_app("cn", "cn", "中国", "China", n=50), "short": {"zh": "中国免费榜", "en": "CN free"}}),
+    ("app_cn_paid", {**_app("cn", "cn", "中国", "China", "paid", 25), "short": {"zh": "中国付费榜", "en": "CN paid"}}),
+    # 美国
+    ("gtrends", {**_gt("US", "us", "美国", "US"), "short": {"zh": "Google", "en": "Google"}}),
+    ("askhn", {"layer": "say", "region": "us", "short": {"zh": "Ask HN", "en": "Ask HN"}, "name": {"zh": "Ask HN（技术人群的提问）", "en": "Ask HN"},
+               "url": "https://hn.algolia.com/api/v1/search_by_date", "limit": 30}),
+    ("app_us", {**_app("us", "us", "美国", "US", n=50), "short": {"zh": "美国免费榜", "en": "US free"}}),
+    ("app_us_paid", {**_app("us", "us", "美国", "US", "paid", 25), "short": {"zh": "美国付费榜", "en": "US paid"}}),
+    # 日本
+    ("gt_jp", _gt("JP", "jp", "日本", "Japan")),
+    ("hatena", {"layer": "say", "region": "jp", "short": {"zh": "はてな", "en": "Hatena"}, "name": {"zh": "はてなブックマーク·暮らし", "en": "Hatena Bookmark, life"},
+                "url": "https://b.hatena.ne.jp/hotentry/life.rss", "limit": 30}),
+    ("app_jp", _app("jp", "jp", "日本", "Japan")),
+    # 韩国
+    ("gt_kr", _gt("KR", "kr", "韩国", "Korea")),
+    ("nate", {"layer": "search", "region": "kr", "short": {"zh": "Nate", "en": "Nate"}, "name": {"zh": "Nate 实时搜索词", "en": "Nate live keywords"},
+              "url": "https://www.nate.com/js/data/jsonLiveKeywordDataV1.js", "limit": 10}),
+    ("app_kr", _app("kr", "kr", "韩国", "Korea")),
+    # 欧洲
+    ("gt_gb", _gt("GB", "eu", "英国", "UK")), ("gt_de", _gt("DE", "eu", "德国", "Germany")), ("gt_fr", _gt("FR", "eu", "法国", "France")),
+    ("app_gb", _app("gb", "eu", "英国", "UK")), ("app_de", _app("de", "eu", "德国", "Germany")), ("app_fr", _app("fr", "eu", "法国", "France")),
+    # 印度
+    ("gt_in", _gt("IN", "in", "印度", "India")), ("app_in", _app("in", "in", "印度", "India")),
+    # 拉美
+    ("gt_br", _gt("BR", "latam", "巴西", "Brazil")), ("gt_mx", _gt("MX", "latam", "墨西哥", "Mexico")),
+    ("app_br", _app("br", "latam", "巴西", "Brazil")), ("app_mx", _app("mx", "latam", "墨西哥", "Mexico")),
+    # 东南亚
+    ("gt_id", _gt("ID", "sea", "印尼", "Indonesia")), ("gt_vn", _gt("VN", "sea", "越南", "Vietnam")),
+    ("app_id", _app("id", "sea", "印尼", "Indonesia")), ("app_vn", _app("vn", "sea", "越南", "Vietnam")),
+])
 LAYERS = {"search": {"zh": "搜", "en": "Search"}, "say": {"zh": "说", "en": "Say"}, "use": {"zh": "装", "en": "Install"},
           "spend": {"zh": "花钱", "en": "Spend"}, "attention": {"zh": "长期关注", "en": "Long-run attention"}}
 

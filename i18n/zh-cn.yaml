@@ -1259,7 +1259,7 @@
   translation: "判断题（{{ .N }} 道登记，{{ .R }} 道已结算）"
 # 需求追踪（/demand/）
 - id: dm_desc
-  translation: "人们的需求在怎样转变。看四层数据：搜的（热搜）、说的（提问与新闻）、装的（App 榜单）、花钱的（零售）；几层同向才算真正的转变。"
+  translation: "中国和世界各地的人们需要什么、需求在怎样变化。每个地区用当地人自己用的平台：中国看百度、微博、抖音、B站、头条、知乎、贴吧、豆瓣和中国区 App 榜；其他地区看当地的搜索趋势、App 榜和本土社区。先分类，再按地区归纳，最后做跨地区对比。"
 - id: dm_sources
   translation: "来源"
 - id: dm_items_today
@@ -1283,7 +1283,7 @@
 - id: dm_weight
   translation: "权重"
 - id: dm_needs
-  translation: "十二类需求：热度与变化"
+  translation: "十二类需求明细（各平台）"
 - id: dm_needs_desc
   translation: "每格 = 该来源近 7 天里这类需求的份额，小字 = 相对前 28 天的变化。动量 = 各来源变化与维基同比的平均。"
 - id: dm_need
@@ -1301,7 +1301,7 @@
 - id: dm_needs_note
   translation: "每日快照已有 {{ .Days }} 天；满 14 天后才有热搜与榜单的变化。所有条目里约 {{ .Noise }}% 是时事与八卦，不计入任何需求。"
 - id: dm_today
-  translation: "今天各榜单"
+  translation: "今天各平台前 10"
 - id: dm_today_desc
   translation: "每个来源今天的前 10 名，以及它背后的需求；灰色的是时事，不算需求。"
 - id: dm_stale
@@ -1367,14 +1367,42 @@
 - id: dm_rule_1
   translation: "每个来源每天：某类需求的份额 = 该类条目权重之和 / 全部条目权重之和；榜单第 1 名权重 1，往下线性递减。"
 - id: dm_rule_2
-  translation: "最近 = 最近 7 天份额的平均；对照 = 再往前 28 天；对照期不足 7 天时只显示份额，不算变化。"
+  translation: "地区热度先在每一层内对平台取平均，再对层取平均，避免热榜多的地区被“搜”一层主导。"
 - id: dm_rule_3
-  translation: "相对变化 = (最近 − 对照) / max(对照, 2%)，截断在 −100% 到 +200%；|变化| ≥ 20% 记为该来源升温或降温。"
+  translation: "最近 = 最近 7 天份额的平均；对照 = 再往前 28 天；对照期不足 7 天时只显示份额，不算变化。相对变化 = (最近 − 对照) / max(对照, 2%)，|变化| ≥ 20% 记为升温或降温。"
 - id: dm_rule_4
-  translation: "至少两个不同层次同向，才标“多层升温 / 降温”；只有一层在动的，可能只是一时的热点。"
+  translation: "同一地区至少两个不同层次同向，才标“多层升温 / 降温”；只有一层在动的，可能只是一时的热点。"
 - id: dm_rule_5
-  translation: "条目的需求类别和具体短语由模型标注（没有模型时按关键词），每个标题只标一次；所有数字由代码计算。"
+  translation: "条目的需求类别和具体短语由模型标注（多语种，没有模型时按关键词），每个标题只标一次；每个地区的主要需求由模型把当地短语归并而来，引用的短语必须真实出现过；所有数字由代码计算。"
 - id: dm_rule_6
-  translation: "局限：只覆盖中国和美国；热搜偏时事；App 榜单反映新增下载而不是使用时长；中文维基在大陆不可访问，没有用。"
+  translation: "局限：其他地区的 Google 趋势每天只有约 10 条、且偏时事，App 榜反映新增下载不是使用时长；小红书、Reddit 不登录抓不到，没有用；欧洲只看英德法、拉美只看巴西墨西哥、东南亚只看印尼越南。"
 - id: dm_cache_failed
   translation: "今天抓取失败、沿用缓存的序列："
+- id: dm_regions
+  translation: "地区"
+- id: dm_overview
+  translation: "跨地区结论"
+- id: dm_overview_desc
+  translation: "哪些需求是共同的、哪些是某个地区特有的、哪些在变化。由下面的统计归纳而来，数字都由代码计算。"
+- id: dm_kind_common
+  translation: "共同需求"
+- id: dm_kind_distinct
+  translation: "地区差异"
+- id: dm_kind_shift
+  translation: "变化"
+- id: dm_matrix
+  translation: "十二类需求 × 地区"
+- id: dm_matrix_desc
+  translation: "每格 = 该地区近 7 天里这类需求占的注意力份额（%，搜、说、装三层平均），颜色越深越热，下划线 = 这一类需求最热的地区；小字 = 相对前 28 天的变化。"
+- id: dm_avg
+  translation: "平均"
+- id: dm_region_sources
+  translation: "数据来自："
+- id: dm_region_empty
+  translation: "这个地区今天还没有抓到数据。"
+- id: dm_region
+  translation: "地区"
+- id: dm_layers_note
+  translation: "搜 = 搜索与热榜，此刻在找什么；说 = 人们自己在讨论、提问的；装 = 愿意下载、付费来解决的。另外，美国还有两层：长期关注（英文维基浏览量同比）和花钱（零售分类销售）。"
+- id: dm_rule_7
+  translation: "中国平台的“说”层（微博、知乎、贴吧、豆瓣）比其他地区丰富，所以中国的结论最细；其他地区的结论更多来自搜索与 App 榜。"

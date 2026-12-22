@@ -23,6 +23,20 @@ def test_catalog_is_consistent():
     assert {need for _, need, _ in catalog.RETAIL} <= set(keys)
     assert {s["layer"] for s in catalog.SOURCES.values()} <= set(catalog.LAYERS)
     assert all(s["name"]["zh"] and s["short"]["en"] for s in catalog.SOURCES.values())
+    assert {s["region"] for s in catalog.SOURCES.values()} == set(catalog.REGION_KEYS)        # 每个地区都有来源
+    assert all(callable(sources._fetcher(k)) for k in catalog.SOURCES)   # FETCHERS 在测试里被清空，直接查工厂
+
+
+def test_each_region_uses_its_own_platforms():
+    by_region = lambda r: {k for k, v in catalog.SOURCES.items() if v["region"] == r}
+    cn = by_region("cn")
+    assert {"baidu", "weibo", "douyin", "bili", "toutiao", "zhihu", "tieba", "douban", "app_cn"} <= cn   # 中国用国内平台
+    assert {catalog.SOURCES[k]["layer"] for k in cn} == {"search", "say", "use"}
+    assert not any("geo" in catalog.SOURCES[k] for k in cn)                                    # 不用 Google 看中国
+    for region in catalog.REGION_KEYS:
+        assert len(by_region(region)) >= 2 and any(catalog.SOURCES[k]["layer"] == "use" for k in by_region(region)), region
+    assert "hatena" in by_region("jp") and "nate" in by_region("kr")
+    assert {catalog.SOURCES[k]["geo"] for k in by_region("eu") if "geo" in catalog.SOURCES[k]} == {"GB", "DE", "FR"}
 
 
 def test_keywords_use_word_boundaries_for_ascii():
@@ -65,6 +79,38 @@ def test_baidu_and_trends_parsers(monkeypatch):
     monkeypatch.setattr(sources, "_get", lambda url, **kw: R(content=rss))
     rows = sources.gtrends()
     assert [(x["title"], x["rank"], x["traffic"]) for x in rows] == [("b", 1, 10000), ("a", 2, 500)] and rows[0]["text"] == "B news"
+    assert "geo=JP" in sources.gtrends("gt_jp")[0]["url"]
+
+
+def test_chinese_and_local_platform_parsers(monkeypatch):
+    class R:
+        def __init__(self, body=None, content=b"", text=""):
+            self.body, self.content, self.text = body, content, text
+        def json(self):
+            return self.body
+    seen = {}
+    def fake(body=None, content=b"", text=""):
+        def get(url, headers=None, **kw):
+            seen["headers"] = headers or {}
+            return R(body, content, text)
+        return get
+    monkeypatch.setattr(sources, "_get", fake({"data": {"realtime": [{"word": "甲流后掉头发", "num": 9}, {"word": "某品牌广告", "is_ad": 1}, {"word": "冬至饺子"}]}}))
+    assert [x["title"] for x in sources.weibo()] == ["甲流后掉头发", "冬至饺子"] and seen["headers"]["Referer"] == "https://weibo.com/"
+    monkeypatch.setattr(sources, "_get", fake({"data": [{"target": {"id": 7, "title": "年轻人为什么不想买房？", "excerpt": "e"}, "detail_text": "100 万热度"}]}))
+    assert sources.zhihu()[0] == {"title": "年轻人为什么不想买房？", "rank": 1, "url": "https://www.zhihu.com/question/7", "traffic": "100 万热度", "text": "e"}
+    page = """<div class="channel-item"><div class="likes">5<br>喜欢</div><h3><a href="https://www.douban.com/group/topic/1/?x=1">少的</a></h3><p>正文</p>
+      <span class="from">来自<a href="g">省钱小组</a></span></div>
+      <div class="channel-item"><div class="likes">300<br>喜欢</div><h3><a href="https://www.douban.com/group/topic/2/">攒钱出国</a></h3><p>考研太累</p></div>"""
+    monkeypatch.setattr(sources, "_get", fake(text=page))
+    rows = sources.douban()
+    assert [x["title"] for x in rows] == ["攒钱出国", "少的"] and rows[1]["url"] == "https://www.douban.com/group/topic/1/" and rows[1]["text"].startswith("省钱小组：")
+    monkeypatch.setattr(sources, "_get", fake(content='[["1", "전기요금 인상", "s", "0", "전기요금 인상"]]'.encode("cp949")))
+    assert sources.nate()[0]["title"] == "전기요금 인상"
+    rss = b"""<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:hatena="http://www.hatena.ne.jp/info/xmlns#">
+      <item><title>a</title><link>u1</link><hatena:bookmarkcount>3</hatena:bookmarkcount></item>
+      <item><title>b</title><link>u2</link><hatena:bookmarkcount>90</hatena:bookmarkcount></item></rdf:RDF>"""
+    monkeypatch.setattr(sources, "_get", fake(content=rss))
+    assert [(x["title"], x["traffic"]) for x in sources.hatena()] == [("b", 90), ("a", 3)]
 
 
 # ---------- 标注 ----------
@@ -115,23 +161,50 @@ def test_shift_needs_two_layers(tmp_path):
         _snap(tmp_path, day, {"app_cn": ["短剧", "新闻"] if hot else ["新闻", "短剧"],
                               "baidu": ["短剧", "新闻"] if hot else ["新闻", "AI 助手"]})
     snaps = build.load_snapshots(tmp_path, today.isoformat(), 35)
-    out = build.analyse(tmp_path, today.isoformat(), snaps, labels, [], [], {"rows": []})
-    fun = next(n for n in out["needs"] if n["key"] == "fun")
+    out = build.analyse(tmp_path, today.isoformat(), snaps, labels, [], {"rows": []})
+    cn = out["regions"][0]
+    assert cn["key"] == "cn" and cn["has_data"] and not any(r["has_data"] for r in out["regions"][1:])
+    fun = next(n for n in cn["needs"] if n["key"] == "fun")
     assert fun["by_source"]["app_cn"]["recent"] == pytest.approx(66.7, abs=0.1)
     assert fun["by_source"]["app_cn"]["base"] == pytest.approx(33.3, abs=0.1) and fun["by_source"]["app_cn"]["rel"] == 100
     assert fun["layers"]["up"] == ["search", "use"] and fun["shift"] == "up"
-    ai = next(n for n in out["needs"] if n["key"] == "ai")
+    ai = next(n for n in cn["needs"] if n["key"] == "ai")
     assert ai["layers"]["down"] == ["search"] and ai["shift"] is None       # 只有一层在降：不算转变
-    assert out["main_needs"][0]["name"]["zh"] == "追短剧" and out["findings_by"] == "rules"
+    assert cn["main_needs"][0]["name"]["zh"] == "追短剧" and cn["findings_by"] == "rules" and out["global_by"] == "rules"
+    assert out["matrix"][0]["key"] == "fun" and out["matrix"][0]["cells"]["cn"]["shift"] == "up"
 
 
 def test_no_change_without_enough_baseline(tmp_path):
     _snap(tmp_path, "2026-12-20", {"app_cn": ["短剧"]})
     snaps = build.load_snapshots(tmp_path, "2026-12-20", 35)
-    out = build.analyse(tmp_path, "2026-12-20", snaps, {"短剧": {"need": "fun", "phrase": None}}, [], [], {"rows": []})
-    fun = next(n for n in out["needs"] if n["key"] == "fun")
+    out = build.analyse(tmp_path, "2026-12-20", snaps, {"短剧": {"need": "fun", "phrase": None}}, [], {"rows": []})
+    fun = next(n for n in out["regions"][0]["needs"] if n["key"] == "fun")
     assert fun["by_source"]["app_cn"] == {"recent": 100.0, "base": None, "rel": None} and fun["momentum"] is None
-    assert any(f["title_zh"] == "数据积累中" for f in out["findings"])
+    assert any(f["title_zh"] == "数据积累中" for f in out["regions"][0]["findings"])
+    assert any(f["kind"] == "shift" and f["title_zh"] == "变化还在积累" for f in out["global_findings"])
+
+
+def test_heat_balances_layers_and_matrix_compares_regions(tmp_path):
+    labels = {"新闻": {"need": "event", "phrase": None}, "省钱": {"need": "cost", "phrase": {"zh": "省钱", "en": "save"}},
+              "ai": {"need": "ai", "phrase": {"zh": "AI 帮忙", "en": "AI help"}}}
+    # 中国：五个“搜”来源全是时事，一个“装”来源全是省钱 → 层平衡后省钱热度 50%，而不是 1/6
+    _snap(tmp_path, "2026-12-20", {**{k: ["新闻"] for k in ("baidu", "douyin", "bili", "toutiao", "baidu_life")}, "app_cn": ["省钱"],
+                                   "gtrends": ["新闻"], "app_us": ["AI"]})
+    out = build.analyse(tmp_path, "2026-12-20", build.load_snapshots(tmp_path, "2026-12-20", 35), labels, [], {"rows": []})
+    cn, us = out["regions"][0], out["regions"][1]
+    assert next(n for n in cn["needs"] if n["key"] == "cost")["heat"] == 50.0
+    assert next(n for n in us["needs"] if n["key"] == "ai")["heat"] == 50.0
+    rows = {r["key"]: r for r in out["matrix"]}
+    assert rows["cost"]["top"] == "cn" and rows["cost"]["avg"] == 25.0 and rows["ai"]["top"] == "us"
+    distinct = {f["regions"][0]: f["needs"][0] for f in out["global_findings"] if f["kind"] == "distinct"}
+    assert distinct == {"cn": "cost", "us": "ai"}
+
+
+def test_global_synthesis_keeps_only_known_regions_and_needs():
+    got = build._parse_global(json.dumps({"findings": [
+        {"kind": "distinct", "title_zh": "中国更看重省钱", "body_zh": "b", "needs": ["cost", "nope"], "regions": ["cn", "mars"]},
+        {"kind": "weird", "title_zh": "t", "body_zh": "b"}, {"title_zh": "缺正文"}]}))
+    assert got[0]["needs"] == ["cost"] and got[0]["regions"] == ["cn"] and got[1]["kind"] == "common" and len(got) == 2
 
 
 def test_main_needs_keep_only_real_phrases():
@@ -217,9 +290,11 @@ def test_retail_is_fetched_weekly_and_retries_throttling(tmp_path, monkeypatch):
 
 
 def test_run_end_to_end_offline(tmp_path):
-    payload = build.run(tmp_path, "2026-12-20", fetchers={"app_cn": lambda: [{"title": "千问 - 阿里AI助手", "rank": 1}]}, corpus_items=[])
+    payload = build.run(tmp_path, "2026-12-20", fetchers={"app_cn": lambda: [{"title": "千问 - 阿里AI助手", "rank": 1}]})
     assert payload["sources"][0]["key"] == "baidu" and next(s for s in payload["sources"] if s["key"] == "app_cn")["today"] == 1
-    assert next(n for n in payload["needs"] if n["key"] == "ai")["heat"] == 100.0
+    cn = payload["regions"][0]
+    assert next(n for n in cn["needs"] if n["key"] == "ai")["heat"] == 100.0 and cn["today_top"]["app_cn"][0]["need"] == "ai"
+    assert payload["region_names"]["cn"]["zh"] == "中国" and payload["matrix"][0]["top"] == "cn"
     assert (tmp_path / "data" / "radar" / "demand.json").exists()
 
 
@@ -242,7 +317,7 @@ def test_demand_page_and_nav(tmp_path):
     for lang_dir, title in (("", "需求追踪"), ("en/", "Demand Tracker")):
         page = (out / lang_dir / "demand" / "index.html").read_text(encoding="utf-8")
         assert title in page
-        for section in ("findings", "main-needs", "needs", "today", "method"):
+        for section in ("overview", "matrix", "region-cn", "region-jp", "method"):
             assert re.search(rf'id="?{section}"?[ >]', page), section
         home = (out / lang_dir / "index.html").read_text(encoding="utf-8")
         nav = re.search(r'<ul id="?menu"?[^>]*>(.*?)</ul>', home, re.S).group(1)
