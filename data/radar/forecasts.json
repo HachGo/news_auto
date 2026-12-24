@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "open": [
   {
    "horizon": "week",
    "direction": "positive",
    "confidence": "high",
-   "created": "2026-12-23",
-   "target_date": "2026-12-30",
+   "created": "2026-12-24",
+   "target_date": "2026-12-31",
    "drivers": [
     {
      "topic": "foundation_models",
@@ -88,8 +88,8 @@
    "horizon": "month",
    "direction": "positive",
    "confidence": "high",
-   "created": "2026-12-23",
-   "target_date": "2027-01-22",
+   "created": "2026-12-24",
+   "target_date": "2027-01-23",
    "drivers": [
     {
      "topic": "foundation_models",
@@ -97,7 +97,7 @@
       "zh": "基础模型",
       "en": "Foundation models"
      },
-     "momentum": 0.322589
+     "momentum": 0.45375
     },
     {
      "topic": "policy_safety",
@@ -105,7 +105,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.316845
+     "momentum": 0.378006
     },
     {
      "topic": "chips_compute",
@@ -113,7 +113,7 @@
       "zh": "芯片与算力",
       "en": "Chips & compute"
      },
-     "momentum": -0.232292
+     "momentum": -0.173274
     }
    ],
    "scenarios": [
@@ -171,8 +171,8 @@
    "horizon": "quarter",
    "direction": "positive",
    "confidence": "high",
-   "created": "2026-12-23",
-   "target_date": "2027-03-24",
+   "created": "2026-12-24",
+   "target_date": "2027-03-25",
    "drivers": [
     {
      "topic": "foundation_models",
@@ -180,7 +180,7 @@
       "zh": "基础模型",
       "en": "Foundation models"
      },
-     "momentum": 0.322589
+     "momentum": 0.45375
     },
     {
      "topic": "policy_safety",
@@ -188,7 +188,7 @@
       "zh": "政策、安全与监管",
       "en": "Policy, safety & regulation"
      },
-     "momentum": 0.316845
+     "momentum": 0.378006
     },
     {
      "topic": "chips_compute",
@@ -196,7 +196,7 @@
       "zh": "芯片与算力",
       "en": "Chips & compute"
      },
-     "momentum": -0.232292
+     "momentum": -0.173274
     }
    ],
    "scenarios": [
@@ -254,8 +254,8 @@
    "horizon": "year",
    "direction": "insufficient_data",
    "confidence": "low",
-   "created": "2026-12-23",
-   "target_date": "2027-12-23",
+   "created": "2026-12-24",
+   "target_date": "2027-12-24",
    "drivers": [],
    "scenarios": [
     {
@@ -301,6 +301,36 @@
   }
  ],
  "resolved": [
+  {
+   "id": "trend-quarter-2026-09-24",
+   "horizon": "quarter",
+   "created": "2026-09-24",
+   "target_date": "2026-12-24",
+   "direction": "insufficient_data",
+   "confidence": "low",
+   "observed": "positive",
+   "correct": false
+  },
+  {
+   "id": "trend-month-2026-11-24",
+   "horizon": "month",
+   "created": "2026-11-24",
+   "target_date": "2026-12-24",
+   "direction": "positive",
+   "confidence": "high",
+   "observed": "positive",
+   "correct": true
+  },
+  {
+   "id": "trend-week-2026-12-17",
+   "horizon": "week",
+   "created": "2026-12-17",
+   "target_date": "2026-12-24",
+   "direction": "positive",
+   "confidence": "high",
+   "observed": "positive",
+   "correct": true
+  },
   {
    "id": "trend-quarter-2026-09-23",
    "horizon": "quarter",
@@ -770,59 +800,29 @@
    "confidence": "high",
    "observed": "positive",
    "correct": false
-  },
-  {
-   "id": "trend-quarter-2026-09-07",
-   "horizon": "quarter",
-   "created": "2026-09-07",
-   "target_date": "2026-12-07",
-   "direction": "insufficient_data",
-   "confidence": "low",
-   "observed": "negative",
-   "correct": false
-  },
-  {
-   "id": "trend-month-2026-11-07",
-   "horizon": "month",
-   "created": "2026-11-07",
-   "target_date": "2026-12-07",
-   "direction": "negative",
-   "confidence": "high",
-   "observed": "negative",
-   "correct": true
-  },
-  {
-   "id": "trend-week-2026-11-30",
-   "horizon": "week",
-   "created": "2026-11-30",
-   "target_date": "2026-12-07",
-   "direction": "positive",
-   "confidence": "high",
-   "observed": "negative",
-   "correct": false
   }
  ],
  "record": {
-  "resolved": 279,
-  "correct": 91,
+  "resolved": 282,
+  "correct": 93,
   "rate": 33,
   "open": 4,
   "by_horizon": [
    {
     "horizon": "week",
-    "resolved": 128,
-    "correct": 53,
-    "rate": 41
+    "resolved": 129,
+    "correct": 54,
+    "rate": 42
    },
    {
     "horizon": "month",
-    "resolved": 106,
-    "correct": 38,
+    "resolved": 107,
+    "correct": 39,
     "rate": 36
    },
    {
     "horizon": "quarter",
-    "resolved": 45,
+    "resolved": 46,
     "correct": 0,
     "rate": 0
    }
@@ -831,7 +831,7 @@
  "calibration": [
   {
    "confidence": "low",
-   "n": 66,
+   "n": 67,
    "correct": 0,
    "rate": 0
   },
@@ -843,70 +843,13 @@
   },
   {
    "confidence": "high",
-   "n": 196,
-   "correct": 79,
-   "rate": 40
+   "n": 198,
+   "correct": 81,
+   "rate": 41
   }
  ],
  "questions": {
   "open": [
-   {
-    "id": "mq-week-2026-12-17-上证指数",
-    "quote": "上证指数",
-    "horizon": "week",
-    "created": "2026-12-17",
-    "deadline": "2026-12-24",
-    "p": 54,
-    "baseline": 50,
-    "model_version": "outlook-v1",
-    "question": {
-     "zh": "上证指数在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
-     "en": "Will SSE Composite close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
-    },
-    "rationale": {
-     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.802），未达到上线门槛。",
-     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.802), below the publishing bar."
-    },
-    "days_left": 1
-   },
-   {
-    "id": "mq-week-2026-12-17-深证成指",
-    "quote": "深证成指",
-    "horizon": "week",
-    "created": "2026-12-17",
-    "deadline": "2026-12-24",
-    "p": 53,
-    "baseline": 55,
-    "model_version": "outlook-v1",
-    "question": {
-     "zh": "深证成指在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
-     "en": "Will SZSE Component close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
-    },
-    "rationale": {
-     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.3%（p=0.085），未达到上线门槛。",
-     "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.3% skill in backtests (p=0.085), below the publishing bar."
-    },
-    "days_left": 1
-   },
-   {
-    "id": "mq-week-2026-12-17-创业板指",
-    "quote": "创业板指",
-    "horizon": "week",
-    "created": "2026-12-17",
-    "deadline": "2026-12-24",
-    "p": 51,
-    "baseline": 55,
-    "model_version": "outlook-v1",
-    "question": {
-     "zh": "创业板指在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
-     "en": "Will ChiNext close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
-    },
-    "rationale": {
-     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.565），未达到上线门槛。",
-     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.565), below the publishing bar."
-    },
-    "days_left": 1
-   },
    {
     "id": "mq-week-2026-12-19-标普500",
     "quote": "标普500",
@@ -924,7 +867,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.741），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.741), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-纳斯达克",
@@ -943,7 +886,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.875），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.875), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-道琼斯",
@@ -962,7 +905,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.825），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.825), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-黄金",
@@ -981,7 +924,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.796），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.796), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-VIX",
@@ -1000,7 +943,7 @@
      "zh": "HAR 波动率 + 信号组合。滚动回测 696 次（2013–2026），Brier 技能分 +4.7%，DM 检验 p=0.001。",
      "en": "HAR volatility + signal combination. 696 walk-forward tests (2013–2026), Brier skill +4.7%, DM test p=0.001."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-原油",
@@ -1019,7 +962,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.604），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.604), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-19-恒生科技",
@@ -1038,7 +981,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.1%（p=0.421），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.1% skill in backtests (p=0.421), below the publishing bar."
     },
-    "days_left": 3
+    "days_left": 2
    },
    {
     "id": "mq-week-2026-12-22-恒生指数",
@@ -1057,7 +1000,64 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.892），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.892), below the publishing bar."
     },
-    "days_left": 6
+    "days_left": 5
+   },
+   {
+    "id": "mq-week-2026-12-24-上证指数",
+    "quote": "上证指数",
+    "horizon": "week",
+    "created": "2026-12-24",
+    "deadline": "2026-12-31",
+    "p": 54,
+    "baseline": 41,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "上证指数在 2026-12-31 或之后首个交易日收盘，会高于 2026-12-24 吗？",
+     "en": "Will SSE Composite close higher on the first trading day on or after 2026-12-31 than on 2026-12-24?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.800），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.800), below the publishing bar."
+    },
+    "days_left": 7
+   },
+   {
+    "id": "mq-week-2026-12-24-深证成指",
+    "quote": "深证成指",
+    "horizon": "week",
+    "created": "2026-12-24",
+    "deadline": "2026-12-31",
+    "p": 53,
+    "baseline": 50,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "深证成指在 2026-12-31 或之后首个交易日收盘，会高于 2026-12-24 吗？",
+     "en": "Will SZSE Component close higher on the first trading day on or after 2026-12-31 than on 2026-12-24?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.3%（p=0.088），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.3% skill in backtests (p=0.088), below the publishing bar."
+    },
+    "days_left": 7
+   },
+   {
+    "id": "mq-week-2026-12-24-创业板指",
+    "quote": "创业板指",
+    "horizon": "week",
+    "created": "2026-12-24",
+    "deadline": "2026-12-31",
+    "p": 51,
+    "baseline": 50,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "创业板指在 2026-12-31 或之后首个交易日收盘，会高于 2026-12-24 吗？",
+     "en": "Will ChiNext close higher on the first trading day on or after 2026-12-31 than on 2026-12-24?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.575），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.575), below the publishing bar."
+    },
+    "days_left": 7
    },
    {
     "id": "mq-month-2026-12-03-标普500",
@@ -1076,7 +1076,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.843），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.843), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-纳斯达克",
@@ -1095,7 +1095,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.500），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.500), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-道琼斯",
@@ -1114,7 +1114,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.3%（p=0.939），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.3% skill in backtests (p=0.939), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-VIX",
@@ -1133,7 +1133,7 @@
      "zh": "HAR 波动率 + 信号组合。滚动回测 681 次（2013–2026），Brier 技能分 +8.5%，DM 检验 p=0.001。",
      "en": "HAR volatility + signal combination. 681 walk-forward tests (2013–2026), Brier skill +8.5%, DM test p=0.001."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-黄金",
@@ -1152,7 +1152,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.533），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.533), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-恒生科技",
@@ -1171,7 +1171,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.4%（p=0.724），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.4% skill in backtests (p=0.724), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-原油",
@@ -1190,7 +1190,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -1.7%（p=0.960），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -1.7% skill in backtests (p=0.960), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-03-恒生指数",
@@ -1209,7 +1209,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.491），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.491), below the publishing bar."
     },
-    "days_left": 10
+    "days_left": 9
    },
    {
     "id": "mq-month-2026-12-07-上证指数",
@@ -1228,7 +1228,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.7%（p=0.781），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.7% skill in backtests (p=0.781), below the publishing bar."
     },
-    "days_left": 14
+    "days_left": 13
    },
    {
     "id": "mq-month-2026-12-07-深证成指",
@@ -1247,7 +1247,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.6%（p=0.780），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.6% skill in backtests (p=0.780), below the publishing bar."
     },
-    "days_left": 14
+    "days_left": 13
    },
    {
     "id": "mq-month-2026-12-07-创业板指",
@@ -1266,7 +1266,7 @@
      "zh": "HAR 波动率 + 信号组合。滚动回测 631 次（2013–2026），Brier 技能分 +1.4%，DM 检验 p=0.032。",
      "en": "HAR volatility + signal combination. 631 walk-forward tests (2013–2026), Brier skill +1.4%, DM test p=0.032."
     },
-    "days_left": 14
+    "days_left": 13
    },
    {
     "id": "mq-quarter-2026-11-23-黄金",
@@ -1285,7 +1285,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +1.1%（p=0.218），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +1.1% skill in backtests (p=0.218), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-恒生科技",
@@ -1304,7 +1304,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -1.2%（p=0.931），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -1.2% skill in backtests (p=0.931), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-上证指数",
@@ -1323,7 +1323,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -3.2%（p=0.924），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -3.2% skill in backtests (p=0.924), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-原油",
@@ -1342,7 +1342,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -3.8%（p=0.914），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -3.8% skill in backtests (p=0.914), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-深证成指",
@@ -1361,7 +1361,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -1.3%（p=0.892），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -1.3% skill in backtests (p=0.892), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-创业板指",
@@ -1380,7 +1380,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.8%（p=0.352），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.8% skill in backtests (p=0.352), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-23-恒生指数",
@@ -1399,7 +1399,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.064），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.064), below the publishing bar."
     },
-    "days_left": 61
+    "days_left": 60
    },
    {
     "id": "mq-quarter-2026-11-24-VIX",
@@ -1418,7 +1418,7 @@
      "zh": "HAR 波动率 + 信号组合。滚动回测 646 次（2013–2026），Brier 技能分 +9.9%，DM 检验 p=0.039。",
      "en": "HAR volatility + signal combination. 646 walk-forward tests (2013–2026), Brier skill +9.9%, DM test p=0.039."
     },
-    "days_left": 62
+    "days_left": 61
    },
    {
     "id": "mq-quarter-2026-11-24-标普500",
@@ -1437,7 +1437,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.908），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.908), below the publishing bar."
     },
-    "days_left": 62
+    "days_left": 61
    },
    {
     "id": "mq-quarter-2026-11-24-纳斯达克",
@@ -1456,7 +1456,7 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.0%（p=0.149），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.0% skill in backtests (p=0.149), below the publishing bar."
     },
-    "days_left": 62
+    "days_left": 61
    },
    {
     "id": "mq-quarter-2026-11-24-道琼斯",
@@ -1475,10 +1475,82 @@
      "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.6%（p=0.911），未达到上线门槛。",
      "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.6% skill in backtests (p=0.911), below the publishing bar."
     },
-    "days_left": 62
+    "days_left": 61
    }
   ],
   "resolved": [
+   {
+    "id": "mq-week-2026-12-17-深证成指",
+    "quote": "深证成指",
+    "horizon": "week",
+    "created": "2026-12-17",
+    "deadline": "2026-12-24",
+    "p": 53,
+    "baseline": 55,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "深证成指在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
+     "en": "Will SZSE Component close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 +0.3%（p=0.085），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored +0.3% skill in backtests (p=0.085), below the publishing bar."
+    },
+    "status": "resolved",
+    "resolved_on": "2026-12-24",
+    "change_pct": -1.46,
+    "outcome": 0,
+    "brier": 0.2809,
+    "baseline_brier": 0.3025
+   },
+   {
+    "id": "mq-week-2026-12-17-创业板指",
+    "quote": "创业板指",
+    "horizon": "week",
+    "created": "2026-12-17",
+    "deadline": "2026-12-24",
+    "p": 51,
+    "baseline": 55,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "创业板指在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
+     "en": "Will ChiNext close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.1%（p=0.565），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.1% skill in backtests (p=0.565), below the publishing bar."
+    },
+    "status": "resolved",
+    "resolved_on": "2026-12-24",
+    "change_pct": -3.03,
+    "outcome": 0,
+    "brier": 0.2601,
+    "baseline_brier": 0.3025
+   },
+   {
+    "id": "mq-week-2026-12-17-上证指数",
+    "quote": "上证指数",
+    "horizon": "week",
+    "created": "2026-12-17",
+    "deadline": "2026-12-24",
+    "p": 54,
+    "baseline": 50,
+    "model_version": "outlook-v1",
+    "question": {
+     "zh": "上证指数在 2026-12-24 或之后首个交易日收盘，会高于 2026-12-17 吗？",
+     "en": "Will SSE Composite close higher on the first trading day on or after 2026-12-24 than on 2026-12-17?"
+    },
+    "rationale": {
+     "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.802），未达到上线门槛。",
+     "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.802), below the publishing bar."
+    },
+    "status": "resolved",
+    "resolved_on": "2026-12-24",
+    "change_pct": -0.15,
+    "outcome": 0,
+    "brier": 0.2916,
+    "baseline_brier": 0.25
+   },
    {
     "id": "mq-week-2026-12-15-恒生指数",
     "quote": "恒生指数",
@@ -2606,86 +2678,14 @@
     "outcome": 1,
     "brier": 0.3969,
     "baseline_brier": 0.25
-   },
-   {
-    "id": "mq-week-2026-11-21-标普500",
-    "quote": "标普500",
-    "horizon": "week",
-    "created": "2026-11-21",
-    "deadline": "2026-11-28",
-    "p": 39,
-    "baseline": 45,
-    "model_version": "market-v1",
-    "question": {
-     "zh": "标普500在 2026-11-28 或之后首个交易日收盘，会高于 2026-11-21 吗？",
-     "en": "Will S&P 500 close higher on the first trading day on or after 2026-11-28 than on 2026-11-21?"
-    },
-    "rationale": {
-     "zh": "近 20 个交易日波动 1.23%/日，平均涨跌 -0.32%/日（按一半计入），周期约 5 个交易日（一周）。",
-     "en": "20-day volatility 1.23%/day; average move -0.32%/day, counted at half weight; about 5 trading days (one week)."
-    },
-    "status": "resolved",
-    "resolved_on": "2026-11-28",
-    "change_pct": 5.61,
-    "outcome": 1,
-    "brier": 0.3721,
-    "baseline_brier": 0.3025
-   },
-   {
-    "id": "mq-week-2026-11-21-恒生科技",
-    "quote": "恒生科技",
-    "horizon": "week",
-    "created": "2026-11-21",
-    "deadline": "2026-11-28",
-    "p": 30,
-    "baseline": 32,
-    "model_version": "market-v1",
-    "question": {
-     "zh": "恒生科技在 2026-11-28 或之后首个交易日收盘，会高于 2026-11-21 吗？",
-     "en": "Will Hang Seng Tech close higher on the first trading day on or after 2026-11-28 than on 2026-11-21?"
-    },
-    "rationale": {
-     "zh": "近 20 个交易日波动 1.80%/日，平均涨跌 -0.86%/日（按一半计入），周期约 5 个交易日（一周）。",
-     "en": "20-day volatility 1.80%/day; average move -0.86%/day, counted at half weight; about 5 trading days (one week)."
-    },
-    "status": "resolved",
-    "resolved_on": "2026-11-28",
-    "change_pct": 9.71,
-    "outcome": 1,
-    "brier": 0.49,
-    "baseline_brier": 0.4624
-   },
-   {
-    "id": "mq-week-2026-11-21-恒生指数",
-    "quote": "恒生指数",
-    "horizon": "week",
-    "created": "2026-11-21",
-    "deadline": "2026-11-28",
-    "p": 35,
-    "baseline": 36,
-    "model_version": "market-v1",
-    "question": {
-     "zh": "恒生指数在 2026-11-28 或之后首个交易日收盘，会高于 2026-11-21 吗？",
-     "en": "Will Hang Seng close higher on the first trading day on or after 2026-11-28 than on 2026-11-21?"
-    },
-    "rationale": {
-     "zh": "近 20 个交易日波动 1.15%/日，平均涨跌 -0.38%/日（按一半计入），周期约 5 个交易日（一周）。",
-     "en": "20-day volatility 1.15%/day; average move -0.38%/day, counted at half weight; about 5 trading days (one week)."
-    },
-    "status": "resolved",
-    "resolved_on": "2026-11-28",
-    "change_pct": 3.51,
-    "outcome": 1,
-    "brier": 0.4225,
-    "baseline_brier": 0.4096
    }
   ],
   "record": {
-   "resolved": 140,
+   "resolved": 143,
    "open": 33,
    "void": 0,
-   "brier": 0.243,
-   "baseline_brier": 0.245
+   "brier": 0.244,
+   "baseline_brier": 0.246
   },
   "calibration": [
    {
@@ -2702,9 +2702,9 @@
    },
    {
     "label": "40–60",
-    "n": 63,
+    "n": 66,
     "predicted": 50,
-    "observed": 48
+    "observed": 45
    },
    {
     "label": "60–80",
