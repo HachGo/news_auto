@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-26",
+ "questions": [
+  {
+   "id": "mq-week-2026-12-26-黄金",
+   "quote": "黄金",
+   "horizon": "week",
+   "created": "2026-12-26",
+   "deadline": "2027-01-02",
+   "p": 55,
+   "baseline": 59,
+   "model_version": "outlook-v1",
+   "question": {
+    "zh": "黄金在 2027-01-02 或之后首个交易日收盘，会高于 2026-12-26 吗？",
+    "en": "Will Gold close higher on the first trading day on or after 2027-01-02 than on 2026-12-26?"
+   },
+   "rationale": {
+    "zh": "基准：历史平均漂移 + HAR 波动率。信号模型回测技能分 -0.2%（p=0.800），未达到上线门槛。",
+    "en": "Baseline: historical average drift + HAR volatility. The signal model scored -0.2% skill in backtests (p=0.800), below the publishing bar."
+   }
+  },
+  {
+   "id": "mq-week-2026-12-26-VIX",
+   "quote": "VIX",
+   "horizon": "week",
+   "created": "2026-12-26",
+   "deadline": "2027-01-02",
+   "p": 56,
+   "baseline": 36,
+   "model_version": "outlook-v1",
+   "question": {
+    "zh": "VIX在 2027-01-02 或之后首个交易日收盘，会高于 2026-12-26 吗？",
+    "en": "Will VIX close higher on the first trading day on or after 2027-01-02 than on 2026-12-26?"
+   },
+   "rationale": {
+    "zh": "HAR 波动率 + 信号组合。滚动回测 697 次（2013–2026），Brier 技能分 +4.8%，DM 检验 p=0.001。",
+    "en": "HAR volatility + signal combination. 697 walk-forward tests (2013–2026), Brier skill +4.8%, DM test p=0.001."
+   }
+  }
+ ]
+}
