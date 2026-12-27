@@ -96,18 +96,18 @@ jobs:
       - name: Check API key
         if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -z "$DEEPSEEK_API_KEY" ]; then
-            echo "::error::DEEPSEEK_API_KEY secret 未配置！请到 Settings -> Secrets and variables -> Actions -> Repository secrets 添加，名称必须为 DEEPSEEK_API_KEY"
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret 未配置！请到 Settings -> Secrets and variables -> Actions -> Repository secrets 添加，名称必须为 GEMINI_API_KEY"
             exit 1
           fi
-          echo "API key 已配置 (长度: ${#DEEPSEEK_API_KEY})"
+          echo "API key 已配置 (长度: ${#GEMINI_API_KEY})"
 
       - name: Fetch and summarize news
         if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NEWS_FORCE_REFRESH: ${{ github.event_name == 'push' && '1' || '0' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}  # 可选：配置后 FRED 走官方 API，不受公开 CSV 拦截影响

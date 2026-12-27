@@ -1,6 +1,6 @@
 # news_auto — 世界雷达 / World Radar
 
-每天定时或在 `main` 分支收到新推送时抓取 AI、国际、市场与深度刊物 RSS，用 DeepSeek 生成中英双语标题与摘要（中文页在站点根目录，英文页在 `/en/`），首页“今日简报”把三个领域的条目按重要性排成事件列表，并附上升信号（相对 30 日基线的 z 值）与趋势预测；通过 Hugo + PaperMod 构建成静态站点，托管在 GitHub Pages。
+每天定时或在 `main` 分支收到新推送时抓取 AI、国际、市场与深度刊物 RSS，用 Gemini（免费额度）生成中英双语标题与摘要（中文页在站点根目录，英文页在 `/en/`），首页“今日简报”把三个领域的条目按重要性排成事件列表，并附上升信号（相对 30 日基线的 z 值）与趋势预测；通过 Hugo + PaperMod 构建成静态站点，托管在 GitHub Pages。
 
 站点地址：<https://hachgo.github.io/news_auto/>
 
@@ -27,8 +27,8 @@ GitHub Actions (每日 UTC 22:00 / 北京 06:00，或 main 分支收到推送)
 ## 首次部署配置（必做）
 
 1. **配置 API Key**：仓库 Settings → Secrets and variables → Actions → New repository secret
-   - Name: `DEEPSEEK_API_KEY`
-   - Value: 你的 DeepSeek API Key（<https://platform.deepseek.com> 获取）
+   - Name: `GEMINI_API_KEY`
+   - Value: 你的 Gemini API Key（<https://aistudio.google.com/apikey> 获取）
    - GitHub Actions 要求必须配置；本地运行未配置时会降级为直接使用 RSS 原文摘要。
 2. **开启 GitHub Pages**：仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 3. 推送代码后，到 Actions 页面手动触发一次 **Daily News** workflow（workflow_dispatch）验证。
@@ -81,7 +81,7 @@ GitHub Actions (每日 UTC 22:00 / 北京 06:00，或 main 分支收到推送)
 - **调整 LLM 批量**：`feeds.yaml` 中 `settings.batch_size`（一次请求处理几条摘要，默认 6；越大越省调用，越容易漏项）。
 - **搜索索引体积**：`hugo.toml` 中 `params.searchIndexDays`（默认 365 天）、`params.searchIndexChars`（每条正文截断字数，默认 400）。
 - **调整发布时间**：修改 `.github/workflows/daily.yml` 中的 cron 表达式（UTC 时间）。
-- **换模型**：设置环境变量 `DEEPSEEK_MODEL`（默认 `deepseek-v4-flash`，thinking 模式开启）或 `DEEPSEEK_BASE_URL`（任意 OpenAI 兼容接口）。
+- **换模型**：设置环境变量 `LLM_MODELS`（逗号分隔，按顺序使用，前一个当天额度用完就换下一个；默认 `gemini-3.5-flash-lite,gemini-3.8-flash`）。`LLM_MIN_INTERVAL` 是两次请求的最小间隔（默认 6.5 秒），`LLM_BASE_URL` 可换成其他 OpenAI 兼容接口。各模型的免费额度见 <https://aistudio.google.com/rate-limit>。
 
 ## 本地开发
 
@@ -90,7 +90,7 @@ git clone --recurse-submodules https://github.com/HachGo/news_auto.git
 cd news_auto
 pip install -r scripts/requirements.txt        # 运行依赖
 pip install -r scripts/requirements-dev.txt    # 含 pytest，跑测试需要
-export DEEPSEEK_API_KEY=sk-xxx   # 可选
+export GEMINI_API_KEY=xxx   # 可选
 python scripts/fetch_news.py     # 生成当日文章
 python -m pytest -q              # 跑测试（无 hugo / 无主题时相关用例自动 skip）
 hugo server                       # 需要 Hugo extended >= 0.146

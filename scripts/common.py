@@ -14,6 +14,8 @@ from pathlib import Path
 import yaml
 from dateutil import parser as dtparser
 
+from llm import LLMExhausted, build_llm_client, chat_json  # noqa: F401  其他模块从 common 引入
+
 CST = timezone(timedelta(hours=8))  # 北京时间
 
 # 历史兼容；深度版面现按刊物 category 分组
@@ -156,9 +158,6 @@ def is_blocked(entry, block_keywords):
 ROOT = Path(__file__).resolve().parent.parent
 SEEN_FILE_DEFAULT = ROOT / "data" / "seen.json"
 
-DEEPSEEK_BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
-DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-flash")
-
 
 def load_seen(path=None):
     path = path or SEEN_FILE_DEFAULT
@@ -193,19 +192,6 @@ def atomic_write_text(path, content):
         except FileNotFoundError:
             pass
         raise
-
-
-def build_llm_client():
-    api_key = os.environ.get("DEEPSEEK_API_KEY")
-    if not api_key:
-        print("[warn] DEEPSEEK_API_KEY 未设置，跳过 LLM，使用 RSS 原始摘要", file=sys.stderr)
-        return None
-    try:
-        from openai import OpenAI
-        return OpenAI(api_key=api_key, base_url=DEEPSEEK_BASE_URL)
-    except Exception as exc:
-        print(f"[warn] 初始化 LLM 客户端失败: {exc}", file=sys.stderr)
-        return None
 
 
 # 评分标准：LLM prompt 与前台「网站规则」页共用
@@ -324,16 +310,7 @@ def rank_and_select(client, candidates, config):
 
     for attempt in range(2):
         try:
-            resp = client.chat.completions.create(
-                model=DEEPSEEK_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"},
-                reasoning_effort="high",
-                max_tokens=8000,
-                timeout=180,
-                extra_body={"thinking": {"type": "enabled"}},
-            )
-            data = json.loads(resp.choices[0].message.content)
+            data = json.loads(chat_json(client, prompt, 8000, timeout=180, effort="medium"))
             picked = []
             seen_idx = set()
             for entry in data.get("selected", []):
@@ -430,19 +407,12 @@ def _llm_call(client, prompt, max_tokens, retries, parse=None, timeout=120):
     """调用 LLM 并把回复交给 parse()；parse 返回 None 就重试，最终失败返回 None。"""
     for attempt in range(retries + 1):
         try:
-            resp = client.chat.completions.create(
-                model=DEEPSEEK_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"},
-                reasoning_effort="high",
-                max_tokens=max_tokens,
-                timeout=timeout,
-                extra_body={"thinking": {"type": "enabled"}},
-            )
-            value = parse(resp.choices[0].message.content) if parse else json.loads(
-                resp.choices[0].message.content)
+            content = chat_json(client, prompt, max_tokens, timeout=timeout)
+            value = parse(content) if parse else json.loads(content)
             if value is not None:
                 return value
+        except LLMExhausted:
+            return None
         except Exception as exc:
             print(f"[warn] LLM 调用失败 (attempt {attempt + 1}): {exc}", file=sys.stderr)
         time.sleep(2 * (attempt + 1))
@@ -471,14 +441,7 @@ def translate_lines(client, lines, retries=1):
     prompt = TRANSLATE_LINES_TMPL.format(count=len(lines), lines="\n".join(lines))
     for attempt in range(retries + 1):
         try:
-            resp = client.chat.completions.create(
-                model=DEEPSEEK_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"},
-                max_tokens=2000,
-                timeout=120,
-            )
-            data = json.loads(resp.choices[0].message.content)
+            data = json.loads(chat_json(client, prompt, 2000))
             out = data.get("lines") if isinstance(data, dict) else None
             if isinstance(out, list) and len(out) == len(lines) and all(isinstance(x, str) for x in out):
                 return [x.strip() or orig for x, orig in zip(out, lines)]
@@ -489,7 +452,7 @@ def translate_lines(client, lines, retries=1):
 
 
 def summarize(client, item, retries=2):
-    """调用 DeepSeek 生成中文标题与摘要；失败时返回 None（降级为原始内容）。"""
+    """调用 LLM 生成中文标题与摘要；失败时返回 None（降级为原始内容）。"""
     return _llm_summarize(client, item, PROMPT_TMPL, 500, retries=retries)
 
 

@@ -15,7 +15,7 @@ class FakeClient:
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
 
     def _create(self, **kwargs):
-        self.prompts.append(kwargs["messages"][0]["content"])
+        self.prompts.append(kwargs["messages"][-1]["content"])
         if not self.responses:
             raise RuntimeError("没有更多预设回复")
         item = self.responses.pop(0)

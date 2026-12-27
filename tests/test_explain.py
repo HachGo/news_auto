@@ -12,7 +12,7 @@ class FakeClient:
 
     def create(self, messages, **_):
         self.calls += 1
-        self.prompts.append(messages[0]["content"])
+        self.prompts.append(messages[-1]["content"])
         message = type("M", (), {"content": json.dumps(self.reply)})
         return type("R", (), {"choices": [type("C", (), {"message": message})]})
 

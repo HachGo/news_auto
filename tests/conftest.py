@@ -9,6 +9,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 
 @pytest.fixture(autouse=True)
+def fast_llm(monkeypatch):
+    """测试不等待请求间隔，模型额度状态也不跨测试保留。"""
+    import llm
+    monkeypatch.setattr(llm, "LLM_MIN_INTERVAL", 0)
+    monkeypatch.setattr(llm, "_exhausted", set())
+    monkeypatch.setattr(llm, "_cooling", {})
+
+
+@pytest.fixture(autouse=True)
 def offline_idea_sources(monkeypatch):
     """主流程测试不访问真实创意来源；需要来源的测试显式传入。"""
     import ideas
