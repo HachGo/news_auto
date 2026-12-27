@@ -2490,19 +2490,19 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "娱乐与内容需求最热",
-     "title_en": "Entertainment is the hottest",
-     "body_zh": "娱乐与内容需求热度最高达31.6%，证据来自B站热搜和App Store付费榜。",
-     "body_en": "Entertainment heat reaches 31.6%, evidenced by Bilibili and App Store.",
+     "title_zh": "娱乐需求当前最热",
+     "title_en": "Entertainment is hottest",
+     "body_zh": "娱乐与内容需求份额最高，达到31.6%，证据来自B站热搜与App Store付费榜，数据还在积累。",
+     "body_en": "Entertainment reaches 31.6% share, shown in Bilibili and App Store charts, data is still accumulating.",
      "needs": [
       "fun"
      ]
     },
     {
-     "title_zh": "安全与信任受到关注",
-     "title_en": "Safety needs attention",
-     "body_zh": "安全与信任需求热度达4.9%，证据来自百度热搜和百度民生榜。",
-     "body_en": "Safety heat reaches 4.9%, evidenced by Baidu search and livelihood lists.",
+     "title_zh": "安全与信任受关注",
+     "title_en": "Safety is concerned",
+     "body_zh": "安全与信任需求活跃，证据来自百度热搜和百度民生榜，相对对照期变化还在积累。",
+     "body_en": "Safety needs are active, evidenced by Baidu search and livelihood lists, change data is accumulating.",
      "needs": [
       "safety"
      ]
@@ -2511,12 +2511,12 @@
    "main_needs": [
     {
      "name": {
-      "zh": "娱乐与内容",
-      "en": "Entertainment"
+      "zh": "娱乐与内容消费",
+      "en": "Entertainment and content"
      },
      "desc": {
-      "zh": "人们想要解压、追剧和听歌。",
-      "en": "People want relaxation, dramas and music."
+      "zh": "人们想要寻找解压、追剧、听歌等娱乐内容来放松身心。",
+      "en": "People want entertainment content like relaxing games and shows to unwind."
      },
      "need": "fun",
      "weight": 33.28,
@@ -2572,11 +2572,11 @@
     {
      "name": {
       "zh": "AI 与效率工具",
-      "en": "AI and tools"
+      "en": "AI and efficiency tools"
      },
      "desc": {
-      "zh": "人们想要用 AI 办公答疑和搜索。",
-      "en": "People want AI for work and search."
+      "zh": "人们想要使用AI助手来帮助办公、答疑和搜索资料。",
+      "en": "People want to use AI assistants for office work, queries, and searching."
      },
      "need": "ai",
      "weight": 27.3,
@@ -2632,11 +2632,11 @@
     {
      "name": {
       "zh": "省钱与生活成本",
-      "en": "Cost saving"
+      "en": "Saving money"
      },
      "desc": {
-      "zh": "人们想要购物省钱、二手变现和团购。",
-      "en": "People want to save money and find deals."
+      "zh": "人们希望通过网购省钱、买二手和团购来降低生活开支。",
+      "en": "People want to lower living costs through shopping discounts and second-hand deals."
      },
      "need": "cost",
      "weight": 25.68,
@@ -2690,12 +2690,131 @@
     },
     {
      "name": {
-      "zh": "安全与信任",
-      "en": "Safety"
+      "zh": "出行与旅游",
+      "en": "Mobility and travel"
      },
      "desc": {
-      "zh": "人们关注网络身份防泄露与化工厂爆炸安全。",
-      "en": "People focus on online safety and explosion news."
+      "zh": "人们有远行旅行、订机票和打车出行的需求。",
+      "en": "People have needs for traveling, booking flights, and taking rides."
+     },
+     "need": "mobility",
+     "weight": 23.8,
+     "sources": [
+      "app_cn",
+      "app_cn_paid"
+     ],
+     "members": [
+      {
+       "zh": "远行探索旅行",
+       "en": "explore far travel"
+      },
+      {
+       "zh": "查航班订机票",
+       "en": "flight booking and status"
+      },
+      {
+       "zh": "打车骑车出行",
+       "en": "get around town"
+      },
+      {
+       "zh": "买火车票出行",
+       "en": "book train tickets"
+      },
+      {
+       "zh": "导航打车出行",
+       "en": "navigate and hail rides"
+      }
+     ],
+     "examples": [
+      {
+       "title": "FarView 远迹:看更大的世界，去更远的地方",
+       "url": "https://apps.apple.com/cn/app/farview-%E8%BF%9C%E8%BF%B9-%E7%9C%8B%E6%9B%B4%E5%A4%A7%E7%9A%84%E4%B8%96%E7%95%8C-%E5%8E%BB%E6%9B%B4%E8%BF%9C%E7%9A%84%E5%9C%B0%E6%96%B9/id6833608280",
+       "source": "app_cn_paid"
+      },
+      {
+       "title": "航旅纵横PRO-民航官方直销平台",
+       "url": "https://apps.apple.com/cn/app/%E8%88%AA%E6%97%85%E7%BA%B5%E6%A8%AApro-%E6%B0%91%E8%88%AA%E5%AE%98%E6%96%B9%E7%9B%B4%E9%94%80%E5%B9%B3%E5%8F%B0/id768160271",
+       "source": "app_cn_paid"
+      },
+      {
+       "title": "滴滴-打车骑车顺风车火车票租车代驾送货加油充电",
+       "url": "https://apps.apple.com/cn/app/%E6%BB%B4%E6%BB%B4-%E6%89%93%E8%BD%A6%E9%AA%91%E8%BD%A6%E9%A1%BA%E9%A3%8E%E8%BD%A6%E7%81%AB%E8%BD%A6%E7%A5%A8%E7%A7%9F%E8%BD%A6%E4%BB%A3%E9%A9%BE%E9%80%81%E8%B4%A7%E5%8A%A0%E6%B2%B9%E5%85%85%E7%94%B5/id554499054",
+       "source": "app_cn"
+      },
+      {
+       "title": "铁路12306",
+       "url": "https://apps.apple.com/cn/app/%E9%93%81%E8%B7%AF12306/id564818797",
+       "source": "app_cn"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "理财与支付",
+      "en": "Finance and payment"
+     },
+     "desc": {
+      "zh": "人们需要进行手机支付、办税缴税和查话费等财务操作。",
+      "en": "People need to handle mobile payments, taxes, and phone bills."
+     },
+     "need": "money",
+     "weight": 22.06,
+     "sources": [
+      "app_cn"
+     ],
+     "members": [
+      {
+       "zh": "查话费办套餐",
+       "en": "manage phone bills"
+      },
+      {
+       "zh": "手机支付付款",
+       "en": "mobile payments"
+      },
+      {
+       "zh": "线上办税缴税",
+       "en": "file taxes online"
+      },
+      {
+       "zh": "手机银行转账",
+       "en": "mobile banking"
+      },
+      {
+       "zh": "个税申报退税",
+       "en": "file tax returns"
+      }
+     ],
+     "examples": [
+      {
+       "title": "中国移动（手机营业厅）",
+       "url": "https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8-%E6%89%8B%E6%9C%BA%E8%90%A5%E4%B8%9A%E5%8E%85/id583700738",
+       "source": "app_cn"
+      },
+      {
+       "title": "云闪付-银行业统一移动支付App",
+       "url": "https://apps.apple.com/cn/app/%E4%BA%91%E9%97%AA%E4%BB%98-%E9%93%B6%E8%A1%8C%E4%B8%9A%E7%BB%9F%E4%B8%80%E7%A7%BB%E5%8A%A8%E6%94%AF%E4%BB%98app/id600273928",
+       "source": "app_cn"
+      },
+      {
+       "title": "电子税务局",
+       "url": "https://apps.apple.com/cn/app/%E7%94%B5%E5%AD%90%E7%A8%8E%E5%8A%A1%E5%B1%80/id6468941332",
+       "source": "app_cn"
+      },
+      {
+       "title": "中国农业银行",
+       "url": "https://apps.apple.com/cn/app/%E4%B8%AD%E5%9B%BD%E5%86%9C%E4%B8%9A%E9%93%B6%E8%A1%8C/id515651240",
+       "source": "app_cn"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "安全与信任",
+      "en": "Safety and trust"
+     },
+     "desc": {
+      "zh": "人们关注网络身份防泄露以及化工厂爆炸等安全事件。",
+      "en": "People care about online security and safety events like factory explosions."
      },
      "need": "safety",
      "weight": 21.9,
@@ -2749,6 +2868,67 @@
        "title": "山西化工厂突发爆炸 现场画面曝光",
        "url": "https://m.baidu.com/s?word=%E5%B1%B1%E8%A5%BF%E5%8C%96%E5%B7%A5%E5%8E%82%E7%AA%81%E5%8F%91%E7%88%86%E7%82%B8+%E7%8E%B0%E5%9C%BA%E7%94%BB%E9%9D%A2%E6%9B%9D%E5%85%89&sa=fyb_news",
        "source": "baidu"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "学习与文档管理",
+      "en": "Learning and documents"
+     },
+     "desc": {
+      "zh": "人们想要扫描文档归档、管理日程和存储网盘资料。",
+      "en": "People want to scan documents, manage schedules, and store files."
+     },
+     "need": "learn",
+     "weight": 18.35,
+     "sources": [
+      "app_cn",
+      "app_cn_paid",
+      "douban"
+     ],
+     "members": [
+      {
+       "zh": "扫描文档归档",
+       "en": "scan and organize docs"
+      },
+      {
+       "zh": "倒计时管日程",
+       "en": "countdown task reminders"
+      },
+      {
+       "zh": "网盘存资料共享",
+       "en": "store and share files"
+      },
+      {
+       "zh": "发现女作家佳作",
+       "en": "rediscover women writers"
+      },
+      {
+       "zh": "AI陪写英文日记",
+       "en": "AI English diary"
+      }
+     ],
+     "examples": [
+      {
+       "title": "扫描全能王 - 官方出品1元畅用版，扫描PDF文件，文字识别",
+       "url": "https://apps.apple.com/cn/app/%E6%89%AB%E6%8F%8F%E5%85%A8%E8%83%BD%E7%8E%8B-%E5%AE%98%E6%96%B9%E5%87%BA%E5%93%811%E5%85%83%E7%95%85%E7%94%A8%E7%89%88-%E6%89%AB%E6%8F%8Fpdf%E6%96%87%E4%BB%B6-%E6%96%87%E5%AD%97%E8%AF%86%E5%88%AB/id388624839",
+       "source": "app_cn_paid"
+      },
+      {
+       "title": "时间规划局 - 倒计时与提醒事项",
+       "url": "https://apps.apple.com/cn/app/%E6%97%B6%E9%97%B4%E8%A7%84%E5%88%92%E5%B1%80-%E5%80%92%E8%AE%A1%E6%97%B6%E4%B8%8E%E6%8F%90%E9%86%92%E4%BA%8B%E9%A1%B9/id1439723850",
+       "source": "app_cn_paid"
+      },
+      {
+       "title": "百度网盘",
+       "url": "https://apps.apple.com/cn/app/%E7%99%BE%E5%BA%A6%E7%BD%91%E7%9B%98/id547166701",
+       "source": "app_cn"
+      },
+      {
+       "title": "最近在整理被低估的女作家",
+       "url": "https://www.douban.com/group/topic/508803693/",
+       "source": "douban"
       }
      ]
     }
@@ -6301,50 +6481,39 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "数据积累不足以计算变化",
-     "title_en": "Data History Insufficient for Trend Analysis",
-     "body_zh": "快照仅记录 8 天，数据还在积累，各平台相对对照期变化无从谈起。",
-     "body_en": "Snapshot is only 8 days; data is still accumulating, leaving relative period changes unavailable.",
-     "needs": [
-      "fun",
-      "ai",
-      "cost",
-      "learn"
-     ]
-    },
-    {
-     "title_zh": "娱乐内容在装机层占最高份额",
-     "title_en": "Entertainment Dominates App Store Installs",
-     "body_zh": "娱乐需求热度达 22.0%，在装的 App Store 美国免费和付费榜均占超 49%。",
-     "body_en": "Fun holds 22.0% heat, claiming over 49% share in both US free and paid App Store charts.",
-     "needs": [
-      "fun"
-     ]
-    },
-    {
-     "title_zh": "AI 讨论集中在技术圈与长期关注",
-     "title_en": "AI Discussion Concentrated in Tech Forum",
-     "body_zh": "AI 需求在说的 Ask HN 占 48.0%，维基长期关注同比提升 58.4%。",
-     "body_en": "AI takes 48.0% on Ask HN and shows a 58.4% year-over-year lift in Wikipedia attention.",
+     "title_zh": "AI 与效率需求升温",
+     "title_en": "AI demand rising",
+     "body_zh": "AI 与效率工具需求升温，证据来自长期关注层和 Ask HN 平台。",
+     "body_en": "Demand for AI tools is rising, evidenced by attention layer and Ask HN.",
      "needs": [
       "ai"
+     ]
+    },
+    {
+     "title_zh": "娱乐与内容热度最高",
+     "title_en": "Highest entertainment heat",
+     "body_zh": "娱乐与内容是当前最热的需求，证据来自 App Store 平台。",
+     "body_en": "Entertainment is the current top need, evidenced by App Store platforms.",
+     "needs": [
+      "fun"
      ]
     }
    ],
    "main_needs": [
     {
      "name": {
-      "zh": "社交与线上内容消费",
-      "en": "Socializing and Content Consumption"
+      "zh": "娱乐与内容",
+      "en": "Entertainment"
      },
      "desc": {
-      "zh": "用户希望与熟人社交、看视频直播及获取有趣内容",
-      "en": "Users want friend socializing, live events, short dramas, and engaging feeds"
+      "zh": "当地人希望通过社交、短剧、拍照和直播获得娱乐内容。",
+      "en": "Local users seek entertainment through social, short dramas, photography, and live streaming."
      },
      "need": "fun",
-     "weight": 58.69,
+     "weight": 114.6,
      "sources": [
       "app_us",
+      "app_us_paid",
       "askhn"
      ],
      "members": [
@@ -6361,8 +6530,32 @@
        "en": "watch live events"
       },
       {
+       "zh": "玩胶片相机",
+       "en": "35mm film photos"
+      },
+      {
+       "zh": "手机随手画画",
+       "en": "draw on phone"
+      },
+      {
+       "zh": "手机当游戏手柄",
+       "en": "phone as game controller"
+      },
+      {
+       "zh": "拍氛围感照片",
+       "en": "moody night photos"
+      },
+      {
+       "zh": "电子DIY折腾",
+       "en": "reverse-engineer old chips"
+      },
+      {
        "zh": "看海外短剧",
        "en": "watch short dramas"
+      },
+      {
+       "zh": "剪视频做作品",
+       "en": "edit videos and photos"
       },
       {
        "zh": "看高清短剧",
@@ -6373,6 +6566,10 @@
        "en": "videos and live streams"
       },
       {
+       "zh": "手机做音乐",
+       "en": "mobile music making"
+      },
+      {
        "zh": "和朋友聊天",
        "en": "message friends and family"
       },
@@ -6381,8 +6578,32 @@
        "en": "watch videos online"
       },
       {
+       "zh": "拍彩色照片",
+       "en": "creative photo shooting"
+      },
+      {
+       "zh": "手机拍照更好看",
+       "en": "better phone photos"
+      },
+      {
        "zh": "看图刷短视频",
        "en": "share photos and reels"
+      },
+      {
+       "zh": "听歌和播客",
+       "en": "music and podcasts"
+      },
+      {
+       "zh": "双人共享播客",
+       "en": "shared podcast app"
+      },
+      {
+       "zh": "非AI的多样内容",
+       "en": "AI-free diverse feed"
+      },
+      {
+       "zh": "磁带怀旧听歌",
+       "en": "cassette nostalgia music"
       },
       {
        "zh": "看帖聊话题",
@@ -6399,10 +6620,6 @@
       {
        "zh": "刷实时动态",
        "en": "scroll real-time feed"
-      },
-      {
-       "zh": "非AI的多样内容",
-       "en": "AI-free diverse feed"
       }
      ],
      "examples": [
@@ -6422,88 +6639,84 @@
        "source": "app_us"
       },
       {
-       "title": "PineDrama - Short Dramas",
-       "url": "https://apps.apple.com/us/app/pinedrama-short-dramas/id6754134922",
-       "source": "app_us"
+       "title": "ROLLIE'S: 35mm Film Camera",
+       "url": "https://apps.apple.com/us/app/rollies-35mm-film-camera/id6805318319",
+       "source": "app_us_paid"
       }
      ]
     },
     {
      "name": {
-      "zh": "手机影像与创意制作",
-      "en": "Mobile Creative and Media Production"
+      "zh": "学习与技能",
+      "en": "Learning"
      },
      "desc": {
-      "zh": "利用手机拍摄胶片或氛围感照片，进行绘画和音视频创作",
-      "en": "Taking retro photos, drawing, editing videos, and making music on mobile"
+      "zh": "当地人希望通过背诵、笔记和搜信息来学习新技能。",
+      "en": "Users want to learn skills through flashcards, notes, and search."
      },
-     "need": "fun",
-     "weight": 35.24,
+     "need": "learn",
+     "weight": 28.28,
      "sources": [
       "app_us",
       "app_us_paid"
      ],
      "members": [
       {
-       "zh": "玩胶片相机",
-       "en": "35mm film photos"
+       "zh": "卡片记忆背诵",
+       "en": "flashcard memorization study"
       },
       {
-       "zh": "手机随手画画",
-       "en": "draw on phone"
+       "zh": "手写笔记记录",
+       "en": "handwritten note taking"
       },
       {
-       "zh": "拍氛围感照片",
-       "en": "moody night photos"
+       "zh": "学编程小工具",
+       "en": "learn coding basics"
       },
       {
-       "zh": "剪视频做作品",
-       "en": "edit videos and photos"
+       "zh": "搜信息找答案",
+       "en": "search for information"
       },
       {
-       "zh": "手机做音乐",
-       "en": "mobile music making"
+       "zh": "乐器调音打拍",
+       "en": "instrument tuning metronome"
       },
       {
-       "zh": "拍彩色照片",
-       "en": "creative photo shooting"
-      },
-      {
-       "zh": "手机拍照更好看",
-       "en": "better phone photos"
+       "zh": "收发邮件办公",
+       "en": "work email access"
       }
      ],
      "examples": [
       {
-       "title": "ROLLIE'S: 35mm Film Camera",
-       "url": "https://apps.apple.com/us/app/rollies-35mm-film-camera/id6805318319",
+       "title": "AnkiMobile Flashcards",
+       "url": "https://apps.apple.com/us/app/ankimobile-flashcards/id373493387",
        "source": "app_us_paid"
       },
       {
-       "title": "Procreate Pocket",
-       "url": "https://apps.apple.com/us/app/procreate-pocket/id916366645",
+       "title": "TypeDraw: Your Notebook",
+       "url": "https://apps.apple.com/us/app/typedraw-your-notebook/id6822194774",
        "source": "app_us_paid"
       },
       {
-       "title": "2AM CAM",
-       "url": "https://apps.apple.com/us/app/2am-cam/id6793744610",
+       "title": "Tiny Computers",
+       "url": "https://apps.apple.com/us/app/tiny-computers/id6816896250",
        "source": "app_us_paid"
       },
       {
-       "title": "CapCut: Video & Photo Editor",
-       "url": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883",
+       "title": "Google",
+       "url": "https://apps.apple.com/us/app/google/id284815942",
        "source": "app_us"
       }
      ]
     },
     {
      "name": {
-      "zh": "AI 工具使用与体验诉求",
-      "en": "AI Assistance and Tool Reliability"
+      "zh": "AI 与效率工具",
+      "en": "AI and Tools"
      },
      "desc": {
-      "zh": "用 AI 协助问答、查资料和写作，并希望减少限制与拒绝",
-      "en": "Using AI for Q&A, writing, and research while needing fewer tool limitations"
+      "zh": "当地人想要使用 AI 问答、写作和编程等工具来辅助做事。",
+      "en": "Users want AI tools for Q&A, writing, and coding assistance."
      },
      "need": "ai",
      "weight": 24.97,
@@ -6562,72 +6775,12 @@
     },
     {
      "name": {
-      "zh": "日常学习与技能记录",
-      "en": "Daily Learning and Skill Records"
+      "zh": "省钱与生活成本",
+      "en": "Cost Saving"
      },
      "desc": {
-      "zh": "使用卡片背诵、手写笔记、查信息及借助工具辅助技能学习",
-      "en": "Flashcard memorization, handwritten notes, searching answers, and skill practice tools"
-     },
-     "need": "learn",
-     "weight": 24.18,
-     "sources": [
-      "app_us",
-      "app_us_paid"
-     ],
-     "members": [
-      {
-       "zh": "卡片记忆背诵",
-       "en": "flashcard memorization study"
-      },
-      {
-       "zh": "手写笔记记录",
-       "en": "handwritten note taking"
-      },
-      {
-       "zh": "学编程小工具",
-       "en": "learn coding basics"
-      },
-      {
-       "zh": "搜信息找答案",
-       "en": "search for information"
-      },
-      {
-       "zh": "乐器调音打拍",
-       "en": "instrument tuning metronome"
-      }
-     ],
-     "examples": [
-      {
-       "title": "AnkiMobile Flashcards",
-       "url": "https://apps.apple.com/us/app/ankimobile-flashcards/id373493387",
-       "source": "app_us_paid"
-      },
-      {
-       "title": "TypeDraw: Your Notebook",
-       "url": "https://apps.apple.com/us/app/typedraw-your-notebook/id6822194774",
-       "source": "app_us_paid"
-      },
-      {
-       "title": "Tiny Computers",
-       "url": "https://apps.apple.com/us/app/tiny-computers/id6816896250",
-       "source": "app_us_paid"
-      },
-      {
-       "title": "Google",
-       "url": "https://apps.apple.com/us/app/google/id284815942",
-       "source": "app_us"
-      }
-     ]
-    },
-    {
-     "name": {
-      "zh": "生活省钱与二手交易",
-      "en": "Budget Shopping and Secondhand Deals"
-     },
-     "desc": {
-      "zh": "通过二手交易、比价和生鲜日用品优惠来削减开支",
-      "en": "Saving money through secondhand trading, price comparisons, and grocery discounts"
+      "zh": "当地人希望通过二手交易和比价来节省日常开支。",
+      "en": "Users want to save daily expenses through secondhand trading and price comparison."
      },
      "need": "cost",
      "weight": 19.36,
@@ -6676,53 +6829,6 @@
        "title": "DoorDash: Food, Grocery, More",
        "url": "https://apps.apple.com/us/app/doordash-food-grocery-more/id719972451",
        "source": "app_us"
-      }
-     ]
-    },
-    {
-     "name": {
-      "zh": "工作排班与远程办公",
-      "en": "Work Scheduling and Remote Office"
-     },
-     "desc": {
-      "zh": "查看上班排班安排，或通过远程方式连接电脑处理工作与邮件",
-      "en": "Checking work shifts and remotely connecting to computers or email for work"
-     },
-     "need": "income",
-     "weight": 13.9,
-     "sources": [
-      "app_us",
-      "app_us_paid"
-     ],
-     "members": [
-      {
-       "zh": "排班上班查看",
-       "en": "work shift scheduling"
-      },
-      {
-       "zh": "收发邮件办公",
-       "en": "work email access"
-      },
-      {
-       "zh": "远程连电脑办公",
-       "en": "remote desktop work"
-      }
-     ],
-     "examples": [
-      {
-       "title": "HotSchedules",
-       "url": "https://apps.apple.com/us/app/hotschedules/id294934058",
-       "source": "app_us_paid"
-      },
-      {
-       "title": "Gmail - Email by Google",
-       "url": "https://apps.apple.com/us/app/gmail-email-by-google/id422689480",
-       "source": "app_us"
-      },
-      {
-       "title": "Jump Desktop (RDP, VNC, Fluid)",
-       "url": "https://apps.apple.com/us/app/jump-desktop-rdp-vnc-fluid/id364876095",
-       "source": "app_us_paid"
       }
      ]
     }
@@ -9388,33 +9494,33 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "娱乐需求热度最高",
-     "title_en": "Highest heat in entertainment",
-     "body_zh": "娱乐与内容需求份额最高，达到 24.1%，主要来自 App Store 日本免费榜。",
-     "body_en": "Fun and content demand has the highest share at 24.1%, mainly from App Store Japan free charts.",
+     "title_zh": "娱乐与内容需求最热",
+     "title_en": "Fun needs rank highest",
+     "body_zh": "娱乐与内容类在本地注意力份额占 24.1%，主要集中在 App Store 日本免费榜。",
+     "body_en": "Fun and content accounts for 24.1% of local attention, mainly on App Store Japan.",
      "needs": [
       "fun"
      ]
     },
     {
-     "title_zh": "省钱成本关注度位居第二",
-     "title_en": "Second highest cost concern",
-     "body_zh": "省钱与生活成本需求份额为 11.1%，主要集中在 はてなブックマーク·暮らし。",
-     "body_en": "Cost and living expenses demand share is 11.1%, mainly concentrated in Hatena Bookmark Life.",
+     "title_zh": "AI 与效率工具受关注",
+     "title_en": "AI tools attract attention",
+     "body_zh": "AI 与效率工具类占 9.1% 的注意力份额，集中体现在 App Store 日本免费榜中。",
+     "body_en": "AI and efficiency tools hold 9.1% attention share, centered on App Store Japan.",
      "needs": [
-      "cost"
+      "ai"
      ]
     }
    ],
    "main_needs": [
     {
      "name": {
-      "zh": "娱乐内容与社交",
-      "en": "Fun and Social"
+      "zh": "娱乐与内容获取",
+      "en": "Fun and Content"
      },
      "desc": {
-      "zh": "寻找日常娱乐、短剧、餐厅预订与社交玩法。",
-      "en": "Looking for daily entertainment, short dramas, dining reservations, and social play."
+      "zh": "当地人希望通过应用获得创意社交、追短剧和订座等娱乐体验。",
+      "en": "Locals seek creative socialization, short dramas, and table reservations."
      },
      "need": "fun",
      "weight": 25.4,
@@ -9469,11 +9575,11 @@
     {
      "name": {
       "zh": "AI 与效率工具",
-      "en": "AI and Efficiency"
+      "en": "AI and Tools"
      },
      "desc": {
-      "zh": "使用 AI 助手聊天、查资料和协助写作。",
-      "en": "Using AI assistants for chatting, searching info, and writing help."
+      "zh": "用户通过 App 使用 AI 进行聊天、查资料、问答和写作协助。",
+      "en": "Users leverage apps for AI chatting, information search, and writing."
      },
      "need": "ai",
      "weight": 23.02,
@@ -9527,12 +9633,73 @@
     },
     {
      "name": {
-      "zh": "省钱与生活成本",
-      "en": "Cost and Saving"
+      "zh": "安全与信任",
+      "en": "Safety and Trust"
      },
      "desc": {
-      "zh": "关注购物比价、预算控制与物价上涨。",
-      "en": "Focusing on shopping comparison, budget control, and price increases."
+      "zh": "当地关注位置共享、证件办理及防范诈骗等安全信任问题。",
+      "en": "Locals care about location sharing, digital ID, and fraud prevention."
+     },
+     "need": "safety",
+     "weight": 12.5,
+     "sources": [
+      "app_jp",
+      "gt_jp",
+      "hatena"
+     ],
+     "members": [
+      {
+       "zh": "好友位置共享",
+       "en": "friend location sharing"
+      },
+      {
+       "zh": "电子证件办理",
+       "en": "digital ID services"
+      },
+      {
+       "zh": "防AI诈骗假新闻",
+       "en": "guard against AI scams"
+      },
+      {
+       "zh": "账号双重验证",
+       "en": "account 2FA security"
+      },
+      {
+       "zh": "地震速报提醒",
+       "en": "earthquake alerts"
+      }
+     ],
+     "examples": [
+      {
+       "title": "Bump（旧Zenly）",
+       "url": "https://apps.apple.com/jp/app/bump-%E6%97%A7zenly/id6471519217",
+       "source": "app_jp"
+      },
+      {
+       "title": "マイナアプリ（旧マイナポータルアプリ）",
+       "url": "https://apps.apple.com/jp/app/%E3%83%9E%E3%82%A4%E3%83%8A%E3%82%A2%E3%83%97%E3%83%AA-%E6%97%A7%E3%83%9E%E3%82%A4%E3%83%8A%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA/id1476359069",
+       "source": "app_jp"
+      },
+      {
+       "title": "生のインターネットに触れる時間は、残り少ないのかもしれない｜深津 貴之 (fladdict)",
+       "url": "https://note.com/fladdict/n/n6bb0df1f7b20",
+       "source": "hatena"
+      },
+      {
+       "title": "Microsoft Authenticator",
+       "url": "https://apps.apple.com/jp/app/microsoft-authenticator/id983156458",
+       "source": "app_jp"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "省钱与生活成本",
+      "en": "Cost and Living"
+     },
+     "desc": {
+      "zh": "人们关注购物比价、餐饮预算和各类优惠活动来应对生活成本。",
+      "en": "People focus on price comparison, dining budgets, and discounts."
      },
      "need": "cost",
      "weight": 10.18,
@@ -9581,65 +9748,6 @@
       {
        "title": "「ラーメン1杯に1,000円以上はおかしい」この投稿にリュウジさんが「1,000円でもギリ」と反論→この投稿に納得できない意見があるも、回転率を考えると難しい問題だった",
        "url": "https://togetter.com/li/2789383",
-       "source": "hatena"
-      }
-     ]
-    },
-    {
-     "name": {
-      "zh": "心理与陪伴",
-      "en": "Mind and Companion"
-     },
-     "desc": {
-      "zh": "寻找生活习惯、心理迷茫与情感陪伴的共鸣。",
-      "en": "Finding resonance in lifestyle habits, psychological confusion, and emotional companionship."
-     },
-     "need": "mind",
-     "weight": 6.01,
-     "sources": [
-      "hatena"
-     ],
-     "members": [
-      {
-       "zh": "先完成再完美",
-       "en": "finish things badly first"
-      },
-      {
-       "zh": "不想回婆家过年",
-       "en": "avoid in-law holiday visit"
-      },
-      {
-       "zh": "养成好习惯",
-       "en": "building better habits"
-      },
-      {
-       "zh": "悼念逝去朋友",
-       "en": "grieving a friend"
-      },
-      {
-       "zh": "人生脱轨的迷茫",
-       "en": "lost off life's track"
-      }
-     ],
-     "examples": [
-      {
-       "title": "人生を前に進めるにはウンコみたいなクオリティでも物事を完了させるしかない｜nutridr",
-       "url": "https://note.com/nutridr/n/nef789290947e",
-       "source": "hatena"
-      },
-      {
-       "title": "年末年始の帰省問題：夫の実家に行きたくない妻 - 団塊シニアのひとりごと",
-       "url": "https://se278019.hatenablog.com/entry/2026/12/22/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%B8%B0%E7%9C%81%E5%95%8F%E9%A1%8C%EF%BC%9A%E5%A4%AB%E3%81%AE%E5%AE%9F%E5%AE%B6%E3%81%AB%E8%A1%8C%E3%81%8D%E3%81%9F%E3%81%8F%E3%81%AA%E3%81%84%E5%A6%BB",
-       "source": "hatena"
-      },
-      {
-       "title": "習慣化おたくが2026年に取り入れてよかった9の習慣｜ゆい（庄子ゆい）",
-       "url": "https://note.com/yuitabi1990/n/nb84684963009",
-       "source": "hatena"
-      },
-      {
-       "title": "追悼｜Masafumi Gotoh",
-       "url": "https://note.com/gotch_akg/n/n889a54d5ab1f",
        "source": "hatena"
       }
      ]
@@ -11769,19 +11877,19 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "AI 需求热度最高",
-     "title_en": "AI demand is highest",
-     "body_zh": "数据还还在积累。AI 与效率工具类热度占比达到 17.7%，证据来自 App Store 韩国免费榜。",
-     "body_en": "Data is still accumulating. AI tools reach 17.7% heat share on App Store South Korea.",
+     "title_zh": "AI 与效率工具最热",
+     "title_en": "AI tools are hottest",
+     "body_zh": "AI 与效率工具需求当前热度最高，份额达 17.7%，证据来自 App Store 韩国免费榜。",
+     "body_en": "AI and efficiency tools have the highest heat at 17.7%, evidenced by App Store Korea.",
      "needs": [
       "ai"
      ]
     },
     {
-     "title_zh": "娱乐内容受关注",
-     "title_en": "Entertainment gets attention",
-     "body_zh": "数据还在积累。娱乐与内容类热度占比为 14.2%，证据来自 App Store 韩国免费榜。",
-     "body_en": "Data is accumulating. Fun and content share is 14.2% on App Store South Korea.",
+     "title_zh": "娱乐内容需求活跃",
+     "title_en": "Active entertainment demand",
+     "body_zh": "娱乐与内容类需求热度达 14.2%，证据来自 App Store 韩国免费榜。",
+     "body_en": "Entertainment and content demand reaches 14.2% heat, from App Store Korea.",
      "needs": [
       "fun"
      ]
@@ -11790,12 +11898,12 @@
    "main_needs": [
     {
      "name": {
-      "zh": "AI 与效率工具",
-      "en": "AI and tools"
+      "zh": "AI 辅助工具",
+      "en": "AI Assistance"
      },
      "desc": {
-      "zh": "当地人希望通过 AI 代理和助手来完成创作、写作与查资料。",
-      "en": "Locals want AI agents and assistants for creation and writing."
+      "zh": "当地用户希望通过各类 AI 工具协助写作、创作和聊天查资料。",
+      "en": "Local users want AI tools to help with writing, creation, and searching."
      },
      "need": "ai",
      "weight": 26.36,
@@ -11849,12 +11957,12 @@
     },
     {
      "name": {
-      "zh": "娱乐与内容",
-      "en": "Fun and content"
+      "zh": "生活娱乐服务",
+      "en": "Lifestyle & Fun"
      },
      "desc": {
-      "zh": "人们在寻找追短剧、餐厅预订和视频剪辑等娱乐与生活服务。",
-      "en": "People look for short dramas, dining reservations, and video editing."
+      "zh": "用户关注咖啡店会员、追短剧和餐厅排队预订等日常娱乐。",
+      "en": "Users care about daily entertainment like cafe memberships and short dramas."
      },
      "need": "fun",
      "weight": 16.64,
@@ -11902,6 +12010,112 @@
       {
        "title": "CapCut: 사진 및 동영상 에디터",
        "url": "https://apps.apple.com/kr/app/capcut-%EC%82%AC%EC%A7%84-%EB%B0%8F-%EB%8F%99%EC%98%81%EC%83%81-%EC%97%90%EB%94%94%ED%84%B0/id1500855883",
+       "source": "app_kr"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "金融支付便利",
+      "en": "Financial Payments"
+     },
+     "desc": {
+      "zh": "手机银行与便捷支付是用户的核心金融需求。",
+      "en": "Mobile banking and convenient payments are core financial needs."
+     },
+     "need": "money",
+     "weight": 9.1,
+     "sources": [
+      "app_kr",
+      "gt_kr"
+     ],
+     "members": [
+      {
+       "zh": "手机银行",
+       "en": "mobile banking"
+      },
+      {
+       "zh": "实损保险理赔",
+       "en": "insurance claim check"
+      },
+      {
+       "zh": "手机便捷支付",
+       "en": "mobile payment"
+      },
+      {
+       "zh": "手机转账支付",
+       "en": "easy mobile payments"
+      },
+      {
+       "zh": "青年储蓄优惠",
+       "en": "youth savings account"
+      }
+     ],
+     "examples": [
+      {
+       "title": "하나은행, 새로워진 하나원큐를 경험해 보세요",
+       "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%82%98%EC%9D%80%ED%96%89-%EC%83%88%EB%A1%9C%EC%9B%8C%EC%A7%84-%ED%95%98%EB%82%98%EC%9B%90%ED%81%90%EB%A5%BC-%EA%B2%BD%ED%97%98%ED%95%B4-%EB%B3%B4%EC%84%B8%EC%9A%94/id6743190232",
+       "source": "app_kr"
+      },
+      {
+       "title": "실손24",
+       "url": "https://apps.apple.com/kr/app/%EC%8B%A4%EC%86%9024/id6553966660",
+       "source": "app_kr"
+      },
+      {
+       "title": "네이버페이",
+       "url": "https://apps.apple.com/kr/app/%EB%84%A4%EC%9D%B4%EB%B2%84%ED%8E%98%EC%9D%B4/id1554807824",
+       "source": "app_kr"
+      },
+      {
+       "title": "토스",
+       "url": "https://apps.apple.com/kr/app/%ED%86%A0%EC%8A%A4/id839333328",
+       "source": "app_kr"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "出行票务管理",
+      "en": "Travel Management"
+     },
+     "desc": {
+      "zh": "用户需要机场快速通关、航班值机管理及旅行预订服务。",
+      "en": "Users need airport fast track, flight check-in, and travel booking."
+     },
+     "need": "mobility",
+     "weight": 8.23,
+     "sources": [
+      "app_kr"
+     ],
+     "members": [
+      {
+       "zh": "机场快速通关",
+       "en": "airport fast pass"
+      },
+      {
+       "zh": "航班值机管理",
+       "en": "flight check-in"
+      },
+      {
+       "zh": "旅行预订",
+       "en": "travel booking"
+      }
+     ],
+     "examples": [
+      {
+       "title": "ICN SMARTPASS (인천공항 스마트패스)",
+       "url": "https://apps.apple.com/kr/app/icn-smartpass-%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8C%A8%EC%8A%A4/id6443837919",
+       "source": "app_kr"
+      },
+      {
+       "title": "대한항공 My",
+       "url": "https://apps.apple.com/kr/app/%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5-my/id1512918989",
+       "source": "app_kr"
+      },
+      {
+       "title": "Trip.com 트립닷컴 - 여행 할인 예약",
+       "url": "https://apps.apple.com/kr/app/trip-com-%ED%8A%B8%EB%A6%BD%EB%8B%B7%EC%BB%B4-%EC%97%AC%ED%96%89-%ED%95%A0%EC%9D%B8-%EC%98%88%EC%95%BD/id681752345",
        "source": "app_kr"
       }
      ]
@@ -14490,32 +14704,41 @@
    "findings": [
     {
      "title_zh": "娱乐与内容需求最热",
-     "title_en": "Entertainment leads heat",
-     "body_zh": "娱乐与内容是当前最热需求，注意力份额占 21.4%，证据来自 App Store 英国、德国、法国免费榜。",
-     "body_en": "Entertainment is currently the hottest need with 21.4% heat share, evidenced by App Store free charts in UK, Germany, and France.",
+     "title_en": "Entertainment Demand",
+     "body_zh": "娱乐与内容是当前最热需求，热度占比达 21.4%，证据来自 App Store 榜单。",
+     "body_en": "Entertainment is the hottest demand with 21.4% heat share, evidenced by App Store charts.",
      "needs": [
       "fun"
      ]
     },
     {
-     "title_zh": "AI 与效率工具持续活跃",
-     "title_en": "AI tools remain active",
-     "body_zh": "AI 与效率工具注意力份额为 11.5%，数据来自 App Store 德国和法国免费榜，数据积累尚在进行中。",
-     "body_en": "AI tools hold 11.5% heat share based on App Store Germany and France free charts, and data accumulation is still ongoing.",
+     "title_zh": "AI 与效率工具热度高",
+     "title_en": "AI Tools Heat",
+     "body_zh": "AI 与效率工具热度占比达 11.5%，主要证据来自 App Store 榜单。",
+     "body_en": "AI tools reached 11.5% heat share, mainly evidenced by App Store charts.",
      "needs": [
       "ai"
+     ]
+    },
+    {
+     "title_zh": "省钱与生活成本关注度高",
+     "title_en": "Cost Saving Focus",
+     "body_zh": "省钱与生活成本热度占比达 10.7%，证据来自 App Store 榜单。",
+     "body_en": "Cost saving reached 10.7% heat share, evidenced by App Store charts.",
+     "needs": [
+      "cost"
      ]
     }
    ],
    "main_needs": [
     {
      "name": {
-      "zh": "AI 与效率工具",
-      "en": "AI and tools"
+      "zh": "AI 辅助工具",
+      "en": "AI Assistance"
      },
      "desc": {
-      "zh": "当地人希望通过 AI 获取写作与问答协助",
-      "en": "People want AI assistance for writing and queries"
+      "zh": "当地人希望使用 AI 协助写作、问答与聊天查资料。",
+      "en": "Locals want AI to assist with writing, Q&A, and research."
      },
      "need": "ai",
      "weight": 57.77,
@@ -14572,12 +14795,12 @@
     },
     {
      "name": {
-      "zh": "娱乐与内容",
+      "zh": "娱乐与内容消费",
       "en": "Entertainment"
      },
      "desc": {
-      "zh": "用户关注追剧、游戏及社交等娱乐内容",
-      "en": "Users focus on streaming, gaming and social fun"
+      "zh": "用户想要追剧、玩游戏和进行创意社交。",
+      "en": "Users want to watch shows, play games, and engage in creative social."
      },
      "need": "fun",
      "weight": 28.11,
@@ -14634,11 +14857,11 @@
     {
      "name": {
       "zh": "省钱与生活成本",
-      "en": "Cost saving"
+      "en": "Cost Saving"
      },
      "desc": {
-      "zh": "人们需要一体化购物与超市省钱积分服务",
-      "en": "People need shopping and supermarket savings"
+      "zh": "消费者关注一体化购物及超市优惠积分来省钱。",
+      "en": "Consumers focus on integrated shopping and supermarket points to save money."
      },
      "need": "cost",
      "weight": 26.73,
@@ -14694,20 +14917,72 @@
     },
     {
      "name": {
-      "zh": "安全与信任",
-      "en": "Safety and trust"
+      "zh": "健康与医疗服务",
+      "en": "Health Services"
      },
      "desc": {
-      "zh": "用户有政府身份登录与数字身份钱包需求",
-      "en": "Users need government login and digital ID"
+      "zh": "人们关注运动健康监测与医保身份验证。",
+      "en": "People care about fitness monitoring and medical insurance verification."
      },
-     "need": "safety",
-     "weight": 11.47,
+     "need": "health",
+     "weight": 12.73,
      "sources": [
       "app_de",
       "app_fr",
-      "app_gb",
-      "gt_fr"
+      "app_gb"
+     ],
+     "members": [
+      {
+       "zh": "运动健康监测",
+       "en": "track fitness health"
+      },
+      {
+       "zh": "医保身份验证",
+       "en": "health ID verification"
+      },
+      {
+       "zh": "健康保险保障",
+       "en": "health insurance"
+      }
+     ],
+     "examples": [
+      {
+       "title": "Garmin Connect™",
+       "url": "https://apps.apple.com/de/app/garmin-connect/id583446403",
+       "source": "app_de"
+      },
+      {
+       "title": "Garmin Connect IQ™",
+       "url": "https://apps.apple.com/fr/app/garmin-connect-iq/id1317652970",
+       "source": "app_fr"
+      },
+      {
+       "title": "AOK Ident",
+       "url": "https://apps.apple.com/de/app/aok-ident/id6737608605",
+       "source": "app_de"
+      },
+      {
+       "title": "Alan Assurance Santé",
+       "url": "https://apps.apple.com/fr/app/alan-assurance-sant%C3%A9/id1277025964",
+       "source": "app_fr"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "安全与身份验证",
+      "en": "Safety & Identity"
+     },
+     "desc": {
+      "zh": "民众需要通过数字身份钱包和政府身份进行登录。",
+      "en": "Citizens need digital identity wallets and government login."
+     },
+     "need": "safety",
+     "weight": 10.47,
+     "sources": [
+      "app_de",
+      "app_fr",
+      "app_gb"
      ],
      "members": [
       {
@@ -14725,10 +15000,6 @@
       {
        "zh": "手机电子身份证",
        "en": "digital ID wallet"
-      },
-      {
-       "zh": "孩子上网更安全",
-       "en": "child online safety"
       }
      ],
      "examples": [
@@ -16917,19 +17188,19 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "娱乐内容最热",
-     "title_en": "Fun is hottest",
-     "body_zh": "娱乐与内容需求当前最热，注意力份额占 21.8%，证据来自 App Store 印度免费榜。",
-     "body_en": "Fun demand is hottest with 21.8% attention share from App Store India.",
+     "title_zh": "娱乐内容需求最高",
+     "title_en": "Highest Entertainment Demand",
+     "body_zh": "娱乐与内容需求当前最热，注意力份额达到 21.8%，证据来自 App Store 印度免费榜。",
+     "body_en": "Entertainment is currently hottest with 21.8% heat share, based on App Store India.",
      "needs": [
       "fun"
      ]
     },
     {
-     "title_zh": "数据积累中",
-     "title_en": "Data accumulating",
-     "body_zh": "历史快照为 8 天，数据还在积累，暂无对照期变化。",
-     "body_en": "History is 8 days, data is still accumulating without period changes.",
+     "title_zh": "安全与天气关注度高",
+     "title_en": "High Safety Focus",
+     "body_zh": "安全与信任需求份额为 14.0%，证据来自 Google 搜索趋势和 App Store 印度免费榜。",
+     "body_en": "Safety and trust demand reaches 14.0%, evidenced by Google Search and App Store India.",
      "needs": [
       "safety"
      ]
@@ -16938,12 +17209,12 @@
    "main_needs": [
     {
      "name": {
-      "zh": "娱乐与内容",
-      "en": "Fun and Content"
+      "zh": "娱乐与内容消费",
+      "en": "Entertainment and Content"
      },
      "desc": {
-      "zh": "当地用户想要玩创意社交、剪辑短视频和看影视直播。",
-      "en": "Users want to play social apps and watch videos."
+      "zh": "当地人希望通过短视频、直播和社交获得休闲与娱乐。",
+      "en": "Local people seek leisure through short videos and social apps."
      },
      "need": "fun",
      "weight": 19.57,
@@ -16997,12 +17268,12 @@
     },
     {
      "name": {
-      "zh": "省钱与生活成本",
-      "en": "Cost Saving"
+      "zh": "省钱与生活购物",
+      "en": "Cost Saving and Shopping"
      },
      "desc": {
-      "zh": "当地用户想要网购便宜商品、买生鲜杂货和点外卖送餐。",
-      "en": "Users want cheap goods and grocery delivery."
+      "zh": "居民有网购便宜商品、点外卖和购买生鲜杂货的需求。",
+      "en": "Residents want to buy cheap goods and order food delivery."
      },
      "need": "cost",
      "weight": 18.9,
@@ -17057,12 +17328,12 @@
     },
     {
      "name": {
-      "zh": "AI 与效率工具",
-      "en": "AI Tools"
+      "zh": "AI 辅助工具",
+      "en": "AI and Efficiency"
      },
      "desc": {
-      "zh": "当地用户想要 AI 问答帮忙和 AI 协助写作。",
-      "en": "Users want AI Q&A and writing assistance."
+      "zh": "用户希望使用 AI 工具来帮忙问答、写作和查阅资料。",
+      "en": "Users want AI tools to help with questions and writing."
      },
      "need": "ai",
      "weight": 14.17,
@@ -17103,12 +17374,12 @@
     },
     {
      "name": {
-      "zh": "安全与信任",
-      "en": "Safety and Trust"
+      "zh": "安全与天气应对",
+      "en": "Safety and Weather"
      },
      "desc": {
-      "zh": "当地用户想要电子身份证明和应对寒潮雨雪。",
-      "en": "Users want digital ID and weather updates."
+      "zh": "用户关注证件安全以及应对寒潮和暴雪等天气变化。",
+      "en": "Users care about ID security and coping with severe weather."
      },
      "need": "safety",
      "weight": 13.04,
@@ -17157,6 +17428,62 @@
       {
        "title": "मौसम",
        "url": "https://trends.google.com/trends/explore?geo=IN&q=%E0%A4%AE%E0%A5%8C%E0%A4%B8%E0%A4%AE",
+       "source": "gt_in"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "日常出行导航",
+      "en": "Daily Mobility"
+     },
+     "desc": {
+      "zh": "人们需要打车、导航以及查询列车到站信息来完成出行。",
+      "en": "People need taxi, navigation, and train tracking for travel."
+     },
+     "need": "mobility",
+     "weight": 12.5,
+     "sources": [
+      "app_in",
+      "gt_in"
+     ],
+     "members": [
+      {
+       "zh": "打摩的坐出租",
+       "en": "bike taxi rides"
+      },
+      {
+       "zh": "导航找路出行",
+       "en": "maps and navigation"
+      },
+      {
+       "zh": "查火车到站",
+       "en": "track train status"
+      },
+      {
+       "zh": "偏远地区通航",
+       "en": "remote area flights"
+      }
+     ],
+     "examples": [
+      {
+       "title": "Rapido: Bike-Taxi, Auto & Cabs",
+       "url": "https://apps.apple.com/in/app/rapido-bike-taxi-auto-cabs/id1198464606",
+       "source": "app_in"
+      },
+      {
+       "title": "Google Maps",
+       "url": "https://apps.apple.com/in/app/google-maps/id585027354",
+       "source": "app_in"
+      },
+      {
+       "title": "Where is My Train - by Google",
+       "url": "https://apps.apple.com/in/app/where-is-my-train-by-google/id6738965857",
+       "source": "app_in"
+      },
+      {
+       "title": "nubra valley civilian airport",
+       "url": "https://trends.google.com/trends/explore?geo=IN&q=nubra%20valley%20civilian%20airport",
        "source": "gt_in"
       }
      ]
@@ -19248,93 +19575,34 @@
     {
      "title_zh": "娱乐与内容需求最热",
      "title_en": "Entertainment is hottest",
-     "body_zh": "娱乐与内容是当前最热需求，注意力份额达 27.7%，证据来自 App Store 巴西和墨西哥免费榜。",
-     "body_en": "Entertainment is the hottest need with 27.7% heat share, based on App Store Brazil and Mexico free charts.",
+     "body_zh": "娱乐与内容是当前最热的需求，份额占比达 27.7%，证据来自 App Store 巴西与墨西哥免费榜。",
+     "body_en": "Entertainment is the hottest need with 27.7% share, evidenced by App Store free charts in Brazil and Mexico.",
      "needs": [
       "fun"
      ]
     },
     {
-     "title_zh": "数据积累中",
-     "title_en": "Data accumulating",
-     "body_zh": "历史快照仅 8 天，数据还在积累，暂无对照期变化。",
-     "body_en": "History is 8 days, data is still accumulating, no period comparison yet.",
+     "title_zh": "出行需求表现活跃",
+     "title_en": "Mobility demand is active",
+     "body_zh": "出行与旅游需求保持活跃，份额占 7.6%，证据来自 App Store 巴西和墨西哥免费榜。",
+     "body_en": "Mobility demand remains active with 7.6% share, evidenced by App Store free charts in Brazil and Mexico.",
      "needs": [
-      "fun",
-      "mobility",
-      "ai",
-      "money"
+      "mobility"
      ]
     }
    ],
    "main_needs": [
     {
      "name": {
-      "zh": "AI 与效率工具",
-      "en": "AI Tools"
+      "zh": "娱乐与内容消费",
+      "en": "Entertainment & Content"
      },
      "desc": {
-      "zh": "当地人想要 AI 问答帮忙和聊天助手。",
-      "en": "People want AI Q&A and chat assistants."
-     },
-     "need": "ai",
-     "weight": 25.34,
-     "sources": [
-      "app_br",
-      "app_mx"
-     ],
-     "members": [
-      {
-       "zh": "AI 问答帮忙",
-       "en": "ask an AI assistant"
-      },
-      {
-       "zh": "AI 助手聊天",
-       "en": "chat with AI assistant"
-      },
-      {
-       "zh": "AI 聊天助手",
-       "en": "AI chat assistant"
-      },
-      {
-       "zh": "AI 协助写作",
-       "en": "AI writing assistant"
-      }
-     ],
-     "examples": [
-      {
-       "title": "ChatGPT",
-       "url": "https://apps.apple.com/br/app/chatgpt/id6448311069",
-       "source": "app_br"
-      },
-      {
-       "title": "Muse da Meta",
-       "url": "https://apps.apple.com/br/app/muse-da-meta/id6760173601",
-       "source": "app_br"
-      },
-      {
-       "title": "Muse de Meta",
-       "url": "https://apps.apple.com/mx/app/muse-de-meta/id6760173601",
-       "source": "app_mx"
-      },
-      {
-       "title": "Claude by Anthropic",
-       "url": "https://apps.apple.com/br/app/claude-by-anthropic/id6473753684",
-       "source": "app_br"
-      }
-     ]
-    },
-    {
-     "name": {
-      "zh": "娱乐与短剧",
-      "en": "Entertainment"
-     },
-     "desc": {
-      "zh": "当地人想要刷短视频和追剧看电影娱乐。",
-      "en": "People want to watch short videos and dramas."
+      "zh": "当地人想要刷视频、追短剧和听音乐来娱乐消遣。",
+      "en": "Locals want to watch short videos, dramas and listen to music."
      },
      "need": "fun",
-     "weight": 23.03,
+     "weight": 28.83,
      "sources": [
       "app_br",
       "app_mx"
@@ -19347,6 +19615,10 @@
       {
        "zh": "看视频娱乐",
        "en": "watch videos online"
+      },
+      {
+       "zh": "手机当游戏手柄",
+       "en": "phone as game controller"
       },
       {
        "zh": "追短剧刷剧",
@@ -19374,23 +19646,83 @@
        "source": "app_mx"
       },
       {
-       "title": "PineDrama - Séries Curtas",
-       "url": "https://apps.apple.com/br/app/pinedrama-s%C3%A9ries-curtas/id6754134922",
+       "title": "Netflix Game Controller",
+       "url": "https://apps.apple.com/br/app/netflix-game-controller/id6447582581",
        "source": "app_br"
       }
      ]
     },
     {
      "name": {
-      "zh": "出行与导航",
-      "en": "Mobility"
+      "zh": "AI 与效率工具",
+      "en": "AI & Tools"
      },
      "desc": {
-      "zh": "当地人想要导航找路和打车出行。",
-      "en": "People want map navigation and ridesharing."
+      "zh": "当地人想要通过 AI 问答、聊天和写作来帮忙。",
+      "en": "Locals want AI Q&A, chatting and writing assistance."
+     },
+     "need": "ai",
+     "weight": 27.17,
+     "sources": [
+      "app_br",
+      "app_mx"
+     ],
+     "members": [
+      {
+       "zh": "AI 问答帮忙",
+       "en": "ask an AI assistant"
+      },
+      {
+       "zh": "AI 助手聊天",
+       "en": "chat with AI assistant"
+      },
+      {
+       "zh": "AI 聊天助手",
+       "en": "AI chat assistant"
+      },
+      {
+       "zh": "AI 协助写作",
+       "en": "AI writing assistant"
+      },
+      {
+       "zh": "语音助手管家",
+       "en": "voice assistant at home"
+      }
+     ],
+     "examples": [
+      {
+       "title": "ChatGPT",
+       "url": "https://apps.apple.com/br/app/chatgpt/id6448311069",
+       "source": "app_br"
+      },
+      {
+       "title": "Muse da Meta",
+       "url": "https://apps.apple.com/br/app/muse-da-meta/id6760173601",
+       "source": "app_br"
+      },
+      {
+       "title": "Muse de Meta",
+       "url": "https://apps.apple.com/mx/app/muse-de-meta/id6760173601",
+       "source": "app_mx"
+      },
+      {
+       "title": "Claude by Anthropic",
+       "url": "https://apps.apple.com/br/app/claude-by-anthropic/id6473753684",
+       "source": "app_br"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "出行与交通导航",
+      "en": "Mobility & Navigation"
+     },
+     "desc": {
+      "zh": "当地人想要导航找路、打车出行和点外卖。",
+      "en": "Locals want navigation, taxi services and food delivery."
      },
      "need": "mobility",
-     "weight": 19.83,
+     "weight": 22.0,
      "sources": [
       "app_br",
       "app_mx"
@@ -19411,6 +19743,10 @@
       {
        "zh": "打车出行",
        "en": "ride hailing"
+      },
+      {
+       "zh": "租滑板车代步",
+       "en": "rent scooters to ride"
       }
      ],
      "examples": [
@@ -19438,15 +19774,15 @@
     },
     {
      "name": {
-      "zh": "理财与银行",
-      "en": "Finance"
+      "zh": "理财与银行服务",
+      "en": "Finance & Banking"
      },
      "desc": {
-      "zh": "当地人想要手机银行理财和数字账户收款。",
-      "en": "People want mobile banking and digital accounts."
+      "zh": "当地人想要用手机银行理财和数字账户收付款。",
+      "en": "Locals want mobile banking, digital accounts and investing."
      },
      "need": "money",
-     "weight": 15.17,
+     "weight": 16.54,
      "sources": [
       "app_br",
       "app_mx",
@@ -19468,6 +19804,10 @@
       {
        "zh": "抄底比特币",
        "en": "bitcoin buying opportunity"
+      },
+      {
+       "zh": "数字银行收付",
+       "en": "digital bank payments"
       }
      ],
      "examples": [
@@ -19489,6 +19829,66 @@
       {
        "title": "Mercado Pago: cuenta digital",
        "url": "https://apps.apple.com/mx/app/mercado-pago-cuenta-digital/id925436649",
+       "source": "app_mx"
+      }
+     ]
+    },
+    {
+     "name": {
+      "zh": "省钱与购物消费",
+      "en": "Shopping & Saving"
+     },
+     "desc": {
+      "zh": "当地人想要网购比价、买便宜货和购买礼物。",
+      "en": "Locals want online shopping, comparison and buying goods."
+     },
+     "need": "cost",
+     "weight": 13.07,
+     "sources": [
+      "app_br",
+      "app_mx"
+     ],
+     "members": [
+      {
+       "zh": "网购比价下单",
+       "en": "shop online cheaply"
+      },
+      {
+       "zh": "点外卖送餐",
+       "en": "food delivery"
+      },
+      {
+       "zh": "圣诞购物买礼物",
+       "en": "buy Christmas gifts"
+      },
+      {
+       "zh": "线上买便宜货",
+       "en": "shop online deals"
+      },
+      {
+       "zh": "低价买日用",
+       "en": "buy groceries cheaply"
+      }
+     ],
+     "examples": [
+      {
+       "title": "Mercado Libre: Compras Online",
+       "url": "https://apps.apple.com/mx/app/mercado-libre-compras-online/id463624852",
+       "source": "app_mx"
+      },
+      {
+       "title": "iFood: pedir delivery em casa",
+       "url": "https://apps.apple.com/br/app/ifood-pedir-delivery-em-casa/id483017239",
+       "source": "app_br"
+      },
+      {
+       "title": "Mercado Livre: Presentes Natal",
+       "url": "https://apps.apple.com/br/app/mercado-livre-presentes-natal/id463624852",
+       "source": "app_br"
+      },
+      {
+       "title": "Amazon Compras en Línea",
+       "url": "https://apps.apple.com/mx/app/amazon-compras-en-l%C3%ADnea/id297606951",
        "source": "app_mx"
       }
      ]
@@ -21852,121 +22252,93 @@
    "findings_by": "llm",
    "findings": [
     {
-     "title_zh": "娱乐内容为当前最热需求",
-     "title_en": "Entertainment Dominates Current Attention",
-     "body_zh": "娱乐与内容在总注意力中占 24.0% 居首，主要来自装层（App Store 印尼榜达 46.4%）；历史天数仅 8 天，变化趋势还在积累。",
-     "desc_zh": "娱乐与内容在总注意力中占 24.0% 居首，主要来自装层（App Store 印尼榜达 46.4%）；历史天数仅 8 天，变化趋势还在积累。",
+     "title_zh": "娱乐内容需求最热",
+     "title_en": "Fun Needs Lead",
+     "body_zh": "娱乐与内容类需求在当地最热，注意力份额达 24.0%，证据来自 App Store 印尼和越南免费榜。",
+     "body_en": "Fun and content needs are the hottest locally, with a 24.0% attention share from App Store free charts in Indonesia and Vietnam.",
      "needs": [
       "fun"
-     ],
-     "body_en": "娱乐与内容在总注意力中占 24.0% 居首，主要来自装层（App Store 印尼榜达 46.4%）；历史天数仅 8 天，变化趋势还在积累。"
+     ]
     },
     {
-     "title_zh": "理财与支付应用需求集中",
-     "title_en": "High Demand for Finance and Payment Apps",
-     "body_zh": "理财与投资热度达 12.7%，证据主要来自装层（印尼与越南 App Store 各占 20.7%）；当前无对照期，变化仍在积累中。",
-     "desc_zh": "理财与投资热度达 12.7%，证据主要来自装层（印尼与越南 App Store 各占 20.7%）；当前无对照期，变化仍在积累中。",
+     "title_zh": "理财支付活跃",
+     "title_en": "Payment is Active",
+     "body_zh": "理财与投资类需求当前较热，份额为 12.7%，证据来自 App Store 印尼和越南免费榜及越南 Google 搜索趋势。",
+     "body_en": "Money needs are currently active with a 12.7% share, evidenced by app store charts and Vietnam Google search trends.",
      "needs": [
       "money"
-     ],
-     "body_en": "理财与投资热度达 12.7%，证据主要来自装层（印尼与越南 App Store 各占 20.7%）；当前无对照期，变化仍在积累中。"
-    },
-    {
-     "title_zh": "越南装层显现 AI 工具需求",
-     "title_en": "AI Tools Demand Emerges in Vietnam App Store",
-     "body_zh": "AI 与效率工具总份额 4.7%，在搜层印尼和越南均为 0.0%，证据来自装层（App Store 越南榜占 16.3%）；8 天数据无法计算变化。",
-     "desc_zh": "AI 与效率工具总份额 4.7%，在搜层印尼和越南均为 0.0%，证据来自装层（App Store 越南榜占 16.3%）；8 天数据无法计算变化。",
-     "needs": [
-      "ai"
-     ],
-     "body_en": "AI 与效率工具总份额 4.7%，在搜层印尼和越南均为 0.0%，证据来自装层（App Store 越南榜占 16.3%）；8 天数据无法计算变化。"
+     ]
     }
    ],
    "main_needs": [
     {
      "name": {
-      "zh": "移动支付与理财报税",
-      "en": "Mobile Payment and Tax Filing"
+      "zh": "娱乐与短剧内容",
+      "en": "Fun and Content"
      },
      "desc": {
-      "zh": "通过手机完成扫码转账、钱包支付、报税及银行存理财",
-      "en": "Managing payments, money transfers, tax filing, and digital banking on mobile"
+      "zh": "当地人希望观看短剧、视频及进行图像处理等娱乐活动。",
+      "en": "Local people want to watch short dramas, videos, and edit images."
      },
-     "need": "money",
-     "weight": 36.98,
+     "need": "fun",
+     "weight": 28.92,
      "sources": [
       "app_id",
       "app_vn"
      ],
      "members": [
       {
-       "zh": "手机报税缴税",
-       "en": "file taxes mobile"
+       "zh": "剪视频做作品",
+       "en": "edit videos and photos"
       },
       {
-       "zh": "扫码转账支付",
-       "en": "scan QR to pay"
+       "zh": "追短剧看不停",
+       "en": "stream short dramas"
       },
       {
-       "zh": "支付转账理财",
-       "en": "digital payments finance"
+       "zh": "AI 修图美颜",
+       "en": "AI photo editing"
       },
       {
-       "zh": "电子钱包转账",
-       "en": "digital wallet payments"
+       "zh": "看帖聊话题",
+       "en": "join social conversations"
       },
       {
-       "zh": "扫码支付转账",
-       "en": "scan and pay"
-      },
-      {
-       "zh": "电子钱包支付",
-       "en": "digital wallet payments"
-      },
-      {
-       "zh": "手机银行存款",
-       "en": "mobile banking savings"
-      },
-      {
-       "zh": "AI 管钱支付",
-       "en": "AI money assistant"
-      },
-      {
-       "zh": "手机银行转账",
-       "en": "mobile banking transfers"
+       "zh": "免费听歌看视频",
+       "en": "free music video"
       }
      ],
      "examples": [
       {
-       "title": "eTax Mobile",
-       "url": "https://apps.apple.com/vn/app/etax-mobile/id1589750682",
-       "source": "app_vn"
-      },
-      {
-       "title": "GoPay: Transfer, Payment, QRIS",
-       "url": "https://apps.apple.com/id/app/gopay-transfer-payment-qris/id6446321594",
+       "title": "CapCut: Video & Photo Editor",
+       "url": "https://apps.apple.com/id/app/capcut-video-photo-editor/id1500855883",
        "source": "app_id"
       },
       {
-       "title": "ShopeePay - Tài Chính Dễ Dàng",
-       "url": "https://apps.apple.com/vn/app/shopeepay-t%C3%A0i-ch%C3%ADnh-d%E1%BB%85-d%C3%A0ng/id1032301823",
-       "source": "app_vn"
+       "title": "ReelShort - Stream Drama & TV",
+       "url": "https://apps.apple.com/id/app/reelshort-stream-drama-tv/id1636235979",
+       "source": "app_id"
       },
       {
-       "title": "DANA Dompet Digital Indonesia",
-       "url": "https://apps.apple.com/id/app/dana-dompet-digital-indonesia/id1437123008",
+       "title": "Meitu: AI Photo & Video Editor",
+       "url": "https://apps.apple.com/id/app/meitu-ai-photo-video-editor/id416048305",
+       "source": "app_id"
+      },
+      {
+       "title": "Threads",
+       "url": "https://apps.apple.com/id/app/threads/id6446901002",
        "source": "app_id"
       }
      ]
     },
     {
      "name": {
-      "zh": "地图导航与打车出行",
-      "en": "Navigation and Ride Hailing"
+      "zh": "出行与交通",
+      "en": "Mobility and Travel"
      },
      "desc": {
-      "zh": "查询路线路况，使用打车、电动出租车及订票出行服务",
-      "en": "Navigating routes, checking traffic, calling rides, and booking travel"
+      "zh": "满足日常导航、打车、查路况以及预订机票酒店的出行需求。",
+      "en": "Meet daily needs for navigation, taxi hailing, and booking trips."
      },
      "need": "mobility",
      "weight": 24.97,
@@ -22021,85 +22393,72 @@
     },
     {
      "name": {
-      "zh": "刷视频看短剧娱乐",
-      "en": "Video and Short Drama Entertainment"
+      "zh": "支付与理财",
+      "en": "Payment and Finance"
      },
      "desc": {
-      "zh": "在线刷短视频、追国内外短剧及看剧看视频消遣",
-      "en": "Watching short dramas, videos, and streaming content for entertainment"
+      "zh": "用户需要进行电子钱包转账、扫码支付和手机报税等金融操作。",
+      "en": "Users need to make digital wallet transfers and pay taxes by mobile."
      },
-     "need": "fun",
-     "weight": 24.73,
+     "need": "money",
+     "weight": 24.87,
      "sources": [
       "app_id",
-      "app_vn",
-      "gt_id"
+      "app_vn"
      ],
      "members": [
       {
-       "zh": "追短剧看不停",
-       "en": "stream short dramas"
+       "zh": "手机报税缴税",
+       "en": "file taxes mobile"
       },
       {
-       "zh": "看海外短剧",
-       "en": "watch short dramas"
+       "zh": "扫码转账支付",
+       "en": "scan QR to pay"
       },
       {
-       "zh": "看短视频短剧",
-       "en": "watch short movies"
+       "zh": "支付转账理财",
+       "en": "digital payments finance"
       },
       {
-       "zh": "刷短视频娱乐",
-       "en": "short video fun"
+       "zh": "电子钱包转账",
+       "en": "digital wallet payments"
       },
       {
-       "zh": "刷短剧追剧",
-       "en": "watch short dramas"
-      },
-      {
-       "zh": "看视频娱乐",
-       "en": "watch videos online"
-      },
-      {
-       "zh": "刷短剧追更",
-       "en": "binge short dramas"
-      },
-      {
-       "zh": "追哈利波特剧集",
-       "en": "Stream Harry Potter series"
+       "zh": "扫码支付转账",
+       "en": "scan and pay"
       }
      ],
      "examples": [
       {
-       "title": "ReelShort - Stream Drama & TV",
-       "url": "https://apps.apple.com/id/app/reelshort-stream-drama-tv/id1636235979",
+       "title": "eTax Mobile",
+       "url": "https://apps.apple.com/vn/app/etax-mobile/id1589750682",
+       "source": "app_vn"
+      },
+      {
+       "title": "GoPay: Transfer, Payment, QRIS",
+       "url": "https://apps.apple.com/id/app/gopay-transfer-payment-qris/id6446321594",
        "source": "app_id"
       },
       {
-       "title": "PineDrama - Short Dramas",
-       "url": "https://apps.apple.com/id/app/pinedrama-short-dramas/id6754134922",
-       "source": "app_id"
+       "title": "ShopeePay - Tài Chính Dễ Dàng",
+       "url": "https://apps.apple.com/vn/app/shopeepay-t%C3%A0i-ch%C3%ADnh-d%E1%BB%85-d%C3%A0ng/id1032301823",
+       "source": "app_vn"
       },
       {
-       "title": "Melolo - Short Movie & TV",
-       "url": "https://apps.apple.com/id/app/melolo-short-movie-tv/id6737513497",
-       "source": "app_id"
-      },
-      {
-       "title": "TikTok-Global Video Community",
-       "url": "https://apps.apple.com/id/app/tiktok-global-video-community/id1235601864",
+       "title": "DANA Dompet Digital Indonesia",
+       "url": "https://apps.apple.com/id/app/dana-dompet-digital-indonesia/id1437123008",
        "source": "app_id"
       }
      ]
     },
     {
      "name": {
-      "zh": "数字身份与账户安全",
-      "en": "Digital Identity and Account Security"
+      "zh": "安全与验证",
+      "en": "Safety and Verification"
      },
      "desc": {
-      "zh": "使用电子证件认证身份，并借助两步验证保障上网安全",
-      "en": "Verifying digital identity and securing accounts through two-step verification"
+      "zh": "关注账号登录安全、电子身份认证及购买保险防范风险。",
+      "en": "Focus on login security, digital identity verification, and insurance."
      },
      "need": "safety",
      "weight": 18.99,
@@ -22154,12 +22513,12 @@
     },
     {
      "name": {
-      "zh": "AI 助手与创作工具",
-      "en": "AI Assistance and Creative Tools"
+      "zh": "AI 与效率工具",
+      "en": "AI and Efficiency"
      },
      "desc": {
-      "zh": "使用 AI 工具协助问答、查资料、写作与修图视频制作",
-      "en": "Using AI tools and apps for answering questions, writing, and multimedia creation"
+      "zh": "利用 AI 助手进行问答帮忙、聊天查资料和协助写作。",
+      "en": "Use AI assistants for Q&A, chatting, and writing assistance."
      },
      "need": "ai",
      "weight": 17.54,
@@ -22204,67 +22563,6 @@
       {
        "title": "Claude by Anthropic",
        "url": "https://apps.apple.com/vn/app/claude-by-anthropic/id6473753684",
-       "source": "app_vn"
-      }
-     ]
-    },
-    {
-     "name": {
-      "zh": "网购省钱与缴生活费",
-      "en": "Cost Saving and Utility Payments"
-     },
-     "desc": {
-      "zh": "线上买日用便宜货、寻找批发货源以及查询缴纳电费油价",
-      "en": "Buying low-cost goods online, finding wholesale items, and paying utility bills"
-     },
-     "need": "cost",
-     "weight": 15.7,
-     "sources": [
-      "app_id",
-      "app_vn",
-      "gt_vn"
-     ],
-     "members": [
-      {
-       "zh": "查缴电费",
-       "en": "pay electricity bills"
-      },
-      {
-       "zh": "网购日用品",
-       "en": "online shopping deals"
-      },
-      {
-       "zh": "网购买便宜货",
-       "en": "shop online cheaply"
-      },
-      {
-       "zh": "源头工厂批发",
-       "en": "factory direct wholesale"
-      },
-      {
-       "zh": "关注油价调整",
-       "en": "fuel price update"
-      }
-     ],
-     "examples": [
-      {
-       "title": "EVN CSKH",
-       "url": "https://apps.apple.com/vn/app/evn-cskh/id6754793134",
-       "source": "app_vn"
-      },
-      {
-       "title": "Shopee Indonesia",
-       "url": "https://apps.apple.com/id/app/shopee-indonesia/id959841443",
-       "source": "app_id"
-      },
-      {
-       "title": "Shopee: Mua Sắm Online",
-       "url": "https://apps.apple.com/vn/app/shopee-mua-s%E1%BA%AFm-online/id959841449",
-       "source": "app_vn"
-      },
-      {
-       "title": "1688: Factory Direct",
-       "url": "https://apps.apple.com/vn/app/1688-factory-direct/id507097717",
        "source": "app_vn"
       }
      ]
@@ -23611,10 +23909,10 @@
  "global_findings": [
   {
    "kind": "common",
-   "title_zh": "娱乐内容在各地区普遍占据最高份额",
-   "title_en": "Entertainment dominates attention across regions",
-   "body_zh": "娱乐与内容在所有地区都是核心需求，平均热度达 23.4%，在中国、拉美等多地均位列关注度首位。",
-   "body_en": "Entertainment leads attention globally with an average heat of 23.4%, ranking top in regions like China and LATAM.",
+   "title_zh": "娱乐与内容需求普遍最高",
+   "title_en": "High demand for entertainment",
+   "body_zh": "娱乐与内容在各地区平均热度达23.4%，其中中国和拉美地区热度分别达到31.6%和27.7%。",
+   "body_en": "Entertainment averages 23.4% heat, with China and Latin America reaching 31.6% and 27.7% respectively.",
    "needs": [
     "fun"
    ],
@@ -23622,10 +23920,10 @@
   },
   {
    "kind": "distinct",
-   "title_zh": "美韩对 AI 与效率工具关注度突出",
-   "title_en": "AI tools demand peaks in US and South Korea",
-   "body_zh": "AI 与效率工具全球平均热度为 10.4%，而美国达 18.3%、韩国达 17.7%，明显高于其他地区。",
-   "body_en": "Interest in AI tools reaches 18.3% in the US and 17.7% in South Korea, well above the 10.4% global average.",
+   "title_zh": "美国AI与效率工具热度突出",
+   "title_en": "Distinct high AI demand in US",
+   "body_zh": "美国的AI与效率工具热度达到18.3%，明显高于10.4%的地区平均水平。",
+   "body_en": "AI and efficiency tools in the US reached 18.3% heat, significantly above the 10.4% average.",
    "needs": [
     "ai"
    ],
@@ -23633,21 +23931,10 @@
   },
   {
    "kind": "distinct",
-   "title_zh": "印度在安全与信任上的需求明显偏高",
-   "title_en": "Safety and trust demand is distinctively high in India",
-   "body_zh": "印度安全与信任热度达到 14.0%，是该类别全球平均热度 6.5% 的两倍以上。",
-   "body_en": "Safety and trust heat in India reaches 14.0%, more than double the global average of 6.5%.",
-   "needs": [
-    "safety"
-   ],
-   "regions": []
-  },
-  {
-   "kind": "distinct",
-   "title_zh": "东南亚理财与投资关注度显著高于均值",
-   "title_en": "Southeast Asia leads in finance and investment attention",
-   "body_zh": "东南亚在理财与投资上的热度达 12.7%，显著高于各地区 5.8% 的平均水平。",
-   "body_en": "Southeast Asia records a 12.7% heat in finance and investment, far exceeding the global average of 5.8%.",
+   "title_zh": "东南亚理财与投资需求较高",
+   "title_en": "High finance demand in Southeast Asia",
+   "body_zh": "东南亚的理财与投资热度为12.7%，显著高于5.8%的地区平均水平。",
+   "body_en": "Finance and investment in Southeast Asia hit 12.7%, well above the 5.8% regional average.",
    "needs": [
     "money"
    ],
@@ -23655,10 +23942,10 @@
   },
   {
    "kind": "shift",
-   "title_zh": "历史数据仅 8 天，趋势动量仍待积累",
-   "title_en": "Trend momentum is still accumulating with only 8 days of data",
-   "body_zh": "当前快照仅有 8 天，未满 14 天门槛，且仅美国有动量统计，暂无法得出跨地区同向升降温趋势。",
-   "body_en": "With only 8 days of history and momentum limited to the US, cross-region shift trends are still accumulating.",
+   "title_zh": "快照天数不足数据积累中",
+   "title_en": "Data accumulation in progress",
+   "body_zh": "当前每日快照天数为8天，不足14天，暂无足够的变化趋势数据可供分析。",
+   "body_en": "Current daily snapshots are at 8 days, under 14 days, lacking sufficient trend data for analysis.",
    "needs": [],
    "regions": []
   }

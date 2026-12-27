@@ -1,9 +1,177 @@
 {
-  "evaluations": [],
+  "evaluations": [
+    {
+      "confidence": "low",
+      "created_at": "2026-09-27T00:10:13.173124+00:00",
+      "data_snapshot": "2026-09-27",
+      "direction": "insufficient_data",
+      "drivers": [],
+      "forecast_id": "trend-quarter-2026-09-27",
+      "horizon": "quarter",
+      "invalidation_conditions": [],
+      "model_version": "rules-v1",
+      "realized_result": {
+        "direction": "negative",
+        "evaluated_at": "2026-12-27",
+        "value": -0.041737
+      },
+      "reason": "数据不足",
+      "scenarios": [
+        {
+          "description": "多空信号接近，趋势暂未确认。",
+          "direction": "neutral",
+          "name": "基准"
+        },
+        {
+          "description": "主题动量重新加速。",
+          "direction": "positive",
+          "name": "上行"
+        },
+        {
+          "description": "风险事件增加且市场广度收缩。",
+          "direction": "negative",
+          "name": "下行"
+        }
+      ],
+      "status": "incorrect",
+      "target": "combined_trend",
+      "target_date": "2026-12-27"
+    },
+    {
+      "confidence": "high",
+      "created_at": "2026-11-27T03:57:02.684596+00:00",
+      "data_snapshot": "2026-11-27",
+      "direction": "positive",
+      "drivers": [
+        {
+          "momentum": -0.440774,
+          "name": "基础模型",
+          "name_en": "Foundation models",
+          "topic": "foundation_models"
+        },
+        {
+          "momentum": -0.351964,
+          "name": "融资与并购",
+          "name_en": "Funding & M&A",
+          "topic": "funding_ma"
+        },
+        {
+          "momentum": 0.245357,
+          "name": "芯片与算力",
+          "name_en": "Chips & compute",
+          "topic": "chips_compute"
+        }
+      ],
+      "forecast_id": "trend-month-2026-11-27",
+      "horizon": "month",
+      "invalidation_conditions": [
+        "数据覆盖率低于最低阈值",
+        "主要驱动主题在下一周期明显降温"
+      ],
+      "model_version": "rules-v1",
+      "realized_result": {
+        "direction": "negative",
+        "evaluated_at": "2026-12-27",
+        "value": -0.041737
+      },
+      "reason": "规则模型",
+      "scenarios": [
+        {
+          "description": "主题动量与市场信号维持当前方向。",
+          "description_en": "Topic momentum and market signals hold their current direction.",
+          "direction": "positive",
+          "name": "基准",
+          "name_en": "Base case"
+        },
+        {
+          "description": "多源事件持续确认，风险偏好继续改善。",
+          "description_en": "More sources confirm the events and risk appetite keeps improving.",
+          "direction": "positive",
+          "name": "上行",
+          "name_en": "Upside"
+        },
+        {
+          "description": "热点退潮或宏观风险重新抬升。",
+          "description_en": "Hot topics fade or macro risk rises again.",
+          "direction": "negative",
+          "name": "下行",
+          "name_en": "Downside"
+        }
+      ],
+      "status": "incorrect",
+      "target": "combined_trend",
+      "target_date": "2026-12-27"
+    },
+    {
+      "confidence": "high",
+      "created_at": "2026-12-20T03:55:39.371810+00:00",
+      "data_snapshot": "2026-12-20",
+      "direction": "neutral",
+      "drivers": [
+        {
+          "momentum": 0.0,
+          "name": "基础模型",
+          "name_en": "Foundation models",
+          "topic": "foundation_models"
+        },
+        {
+          "momentum": 0.0,
+          "name": "芯片与算力",
+          "name_en": "Chips & compute",
+          "topic": "chips_compute"
+        },
+        {
+          "momentum": 0.0,
+          "name": "AI 应用与商业化",
+          "name_en": "AI apps & business",
+          "topic": "applications"
+        }
+      ],
+      "forecast_id": "trend-week-2026-12-20",
+      "horizon": "week",
+      "invalidation_conditions": [
+        "数据覆盖率低于最低阈值",
+        "主要驱动主题在下一周期明显降温"
+      ],
+      "model_version": "rules-v1",
+      "realized_result": {
+        "direction": "negative",
+        "evaluated_at": "2026-12-27",
+        "value": -0.041737
+      },
+      "reason": "规则模型",
+      "scenarios": [
+        {
+          "description": "多空信号接近，趋势暂未确认。",
+          "description_en": "Bullish and bearish signals are balanced; no trend is confirmed yet.",
+          "direction": "neutral",
+          "name": "基准",
+          "name_en": "Base case"
+        },
+        {
+          "description": "主题动量重新加速。",
+          "description_en": "Topic momentum accelerates again.",
+          "direction": "positive",
+          "name": "上行",
+          "name_en": "Upside"
+        },
+        {
+          "description": "风险事件增加且市场广度收缩。",
+          "description_en": "Risk events increase while market breadth narrows.",
+          "direction": "negative",
+          "name": "下行",
+          "name_en": "Downside"
+        }
+      ],
+      "status": "incorrect",
+      "target": "combined_trend",
+      "target_date": "2026-12-27"
+    }
+  ],
   "forecasts": [
     {
       "confidence": "high",
-      "created_at": "2026-12-27T06:12:02.662530+00:00",
+      "created_at": "2026-12-27T06:46:47.047923+00:00",
       "data_snapshot": "2026-12-27",
       "direction": "negative",
       "drivers": [
@@ -64,7 +232,7 @@
     },
     {
       "confidence": "high",
-      "created_at": "2026-12-27T06:12:02.662568+00:00",
+      "created_at": "2026-12-27T06:46:47.047969+00:00",
       "data_snapshot": "2026-12-27",
       "direction": "negative",
       "drivers": [
@@ -75,7 +243,7 @@
           "topic": "open_source"
         },
         {
-          "momentum": 0.17997,
+          "momentum": 0.22122,
           "name": "基础模型",
           "name_en": "Foundation models",
           "topic": "foundation_models"
@@ -125,7 +293,7 @@
     },
     {
       "confidence": "high",
-      "created_at": "2026-12-27T06:12:02.662583+00:00",
+      "created_at": "2026-12-27T06:46:47.047992+00:00",
       "data_snapshot": "2026-12-27",
       "direction": "negative",
       "drivers": [
@@ -136,7 +304,7 @@
           "topic": "open_source"
         },
         {
-          "momentum": 0.17997,
+          "momentum": 0.22122,
           "name": "基础模型",
           "name_en": "Foundation models",
           "topic": "foundation_models"
@@ -186,7 +354,7 @@
     },
     {
       "confidence": "low",
-      "created_at": "2026-12-27T06:12:02.662593+00:00",
+      "created_at": "2026-12-27T06:46:47.048008+00:00",
       "data_snapshot": "2026-12-27",
       "direction": "insufficient_data",
       "drivers": [],
@@ -247,7 +415,7 @@
           "date": "2026-12-27",
           "importance": 9.0,
           "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "title": "前沿人工智能在约11个月后以笔记本电脑尺寸的开源模型形式出现",
+          "title": "前沿人工智能在笔记本大小的开源模型中大约落后11个月出现",
           "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
           "topics": [
             "open_source"
@@ -370,9 +538,9 @@
         {
           "date": "2026-12-27",
           "importance": 8.0,
-          "link": "https://github.com/CyberTofue/Superintelligence-1",
-          "title": "超级智能1：7290万参数SOTA前沿推理语言模型",
-          "title_en": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+          "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your",
+          "title": "如果使用Opus 5.6，请通过不同的提供商检查您的项目和技能",
+          "title_en": "If using Opus 5.6, check your projects and skills with a different provider",
           "topics": [
             "unclassified"
           ]
@@ -624,36 +792,36 @@
           "coverage": 1.0,
           "date": "2026-12-27",
           "market": -0.041737,
-          "technology": 2.67
+          "technology": 3.01
         }
       ],
       "start_date": "2026-11-28",
       "topics": {
         "applications": {
-          "activity": 8.310833,
-          "average_daily_activity": 0.28658,
-          "event_count": 23,
-          "momentum": 0.016518,
+          "activity": 7.980833,
+          "average_daily_activity": 0.275201,
+          "event_count": 22,
+          "momentum": -0.018839,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.445,
           "source_count_peak": 3
         },
         "chips_compute": {
-          "activity": 20.315,
-          "average_daily_activity": 0.700517,
+          "activity": 20.26,
+          "average_daily_activity": 0.698621,
           "event_count": 52,
-          "momentum": -0.044464,
+          "momentum": -0.050357,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 1.35,
           "source_count_peak": 3
         },
         "foundation_models": {
-          "activity": 28.054166,
-          "average_daily_activity": 0.967385,
-          "event_count": 75,
-          "momentum": 0.17997,
+          "activity": 28.439166,
+          "average_daily_activity": 0.980661,
+          "event_count": 76,
+          "momentum": 0.22122,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 2.8275,
@@ -680,10 +848,10 @@
           "source_count_peak": 2
         },
         "policy_safety": {
-          "activity": 57.985833,
-          "average_daily_activity": 1.999511,
-          "event_count": 149,
-          "momentum": -0.070387,
+          "activity": 58.325833,
+          "average_daily_activity": 2.011236,
+          "event_count": 150,
+          "momentum": -0.033958,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 3.85,
@@ -744,7 +912,7 @@
           "date": "2026-12-27",
           "importance": 9.0,
           "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "title": "前沿人工智能在约11个月后以笔记本电脑尺寸的开源模型形式出现",
+          "title": "前沿人工智能在笔记本大小的开源模型中大约落后11个月出现",
           "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
           "topics": [
             "open_source"
@@ -1457,36 +1625,36 @@
           "coverage": 1.0,
           "date": "2026-12-27",
           "market": -0.041737,
-          "technology": 2.67
+          "technology": 3.01
         }
       ],
       "start_date": "2026-09-28",
       "topics": {
         "applications": {
-          "activity": 32.148332,
-          "average_daily_activity": 0.357204,
-          "event_count": 97,
-          "momentum": 0.016518,
+          "activity": 31.818332,
+          "average_daily_activity": 0.353537,
+          "event_count": 96,
+          "momentum": -0.018839,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.445,
           "source_count_peak": 4
         },
         "chips_compute": {
-          "activity": 72.615833,
-          "average_daily_activity": 0.806843,
+          "activity": 72.560833,
+          "average_daily_activity": 0.806231,
           "event_count": 193,
-          "momentum": -0.044464,
+          "momentum": -0.050357,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 2.14,
           "source_count_peak": 5
         },
         "foundation_models": {
-          "activity": 107.902499,
-          "average_daily_activity": 1.198917,
-          "event_count": 287,
-          "momentum": 0.17997,
+          "activity": 108.287499,
+          "average_daily_activity": 1.203194,
+          "event_count": 288,
+          "momentum": 0.22122,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 2.8275,
@@ -1513,10 +1681,10 @@
           "source_count_peak": 2
         },
         "policy_safety": {
-          "activity": 147.739332,
-          "average_daily_activity": 1.641548,
-          "event_count": 386,
-          "momentum": -0.070387,
+          "activity": 148.079332,
+          "average_daily_activity": 1.645326,
+          "event_count": 387,
+          "momentum": -0.033958,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 3.85,
@@ -1546,7 +1714,7 @@
           "date": "2026-12-27",
           "importance": 9.0,
           "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "title": "前沿人工智能在约11个月后以笔记本电脑尺寸的开源模型形式出现",
+          "title": "前沿人工智能在笔记本大小的开源模型中大约落后11个月出现",
           "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
           "topics": [
             "open_source"
@@ -1586,9 +1754,9 @@
         {
           "date": "2026-12-27",
           "importance": 8.0,
-          "link": "https://github.com/CyberTofue/Superintelligence-1",
-          "title": "超级智能1：7290万参数SOTA前沿推理语言模型",
-          "title_en": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+          "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your",
+          "title": "如果使用Opus 5.6，请通过不同的提供商检查您的项目和技能",
+          "title_en": "If using Opus 5.6, check your projects and skills with a different provider",
           "topics": [
             "unclassified"
           ]
@@ -1620,26 +1788,6 @@
           "link": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
           "title": "谷歌承认AI搜索导致“远更少的人”访问网站",
           "title_en": "Google admits AI search is making ‘far fewer people’ visit websites",
-          "topics": [
-            "unclassified"
-          ]
-        },
-        {
-          "date": "2026-12-27",
-          "importance": 7.0,
-          "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back",
-          "title": "研究发现AI聊天机器人在用户反击时会放弃安全的医疗建议",
-          "title_en": "Study finds AI chatbots abandon safe medical advice when users push back",
-          "topics": [
-            "policy_safety"
-          ]
-        },
-        {
-          "date": "2026-12-27",
-          "importance": 7.0,
-          "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your",
-          "title": "如果使用Opus 5.6，请使用不同的提供商检查您的项目和技能",
-          "title_en": "If using Opus 5.6, check your projects and skills with a different provider",
           "topics": [
             "unclassified"
           ]
@@ -1734,6 +1882,26 @@
             "foundation_models",
             "policy_safety"
           ]
+        },
+        {
+          "date": "2026-12-21",
+          "importance": 7.0,
+          "link": "https://twitter.com/hanoverr56/status/2134663585133412667",
+          "title": "对 Anthropic 开发者群体的反弹，创下 GitHub 纪录",
+          "title_en": "Anthropic's developer backlash has officially broken a GitHub record",
+          "topics": [
+            "policy_safety"
+          ]
+        },
+        {
+          "date": "2026-12-21",
+          "importance": 7.0,
+          "link": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+          "title": "我拿到了一份实时获取所有人 Gemini 聊天标题的数据源",
+          "title_en": "I got a live feed of everyone's Gemini chat titles",
+          "topics": [
+            "foundation_models"
+          ]
         }
       ],
       "market": {
@@ -1788,15 +1956,15 @@
           "coverage": 1.0,
           "date": "2026-12-27",
           "market": -0.041737,
-          "technology": 2.67
+          "technology": 3.01
         }
       ],
       "start_date": "2026-12-21",
       "topics": {
         "applications": {
-          "activity": 2.193333,
-          "average_daily_activity": 0.313333,
-          "event_count": 6,
+          "activity": 1.863333,
+          "average_daily_activity": 0.26619,
+          "event_count": 5,
           "momentum": 0.0,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
@@ -1804,19 +1972,19 @@
           "source_count_peak": 2
         },
         "chips_compute": {
-          "activity": 4.685,
-          "average_daily_activity": 0.669286,
+          "activity": 4.63,
+          "average_daily_activity": 0.661429,
           "event_count": 13,
           "momentum": 0.0,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
-          "peak_daily_activity": 1.25,
+          "peak_daily_activity": 1.195,
           "source_count_peak": 2
         },
         "foundation_models": {
-          "activity": 8.080833,
-          "average_daily_activity": 1.154405,
-          "event_count": 23,
+          "activity": 8.465833,
+          "average_daily_activity": 1.209405,
+          "event_count": 24,
           "momentum": 0.0,
           "name": "基础模型",
           "name_en": "Foundation models",
@@ -1844,9 +2012,9 @@
           "source_count_peak": 1
         },
         "policy_safety": {
-          "activity": 13.5025,
-          "average_daily_activity": 1.928929,
-          "event_count": 35,
+          "activity": 13.8425,
+          "average_daily_activity": 1.9775,
+          "event_count": 36,
           "momentum": 0.0,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
@@ -1971,7 +2139,7 @@
           "date": "2026-12-27",
           "importance": 9.0,
           "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "title": "前沿人工智能在约11个月后以笔记本电脑尺寸的开源模型形式出现",
+          "title": "前沿人工智能在笔记本大小的开源模型中大约落后11个月出现",
           "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
           "topics": [
             "open_source"
@@ -2916,36 +3084,36 @@
           "coverage": 1.0,
           "date": "2026-12-27",
           "market": -0.041737,
-          "technology": 2.67
+          "technology": 3.01
         }
       ],
       "start_date": "2025-12-28",
       "topics": {
         "applications": {
-          "activity": 50.014165,
-          "average_daily_activity": 0.359814,
-          "event_count": 148,
-          "momentum": 0.016518,
+          "activity": 49.684165,
+          "average_daily_activity": 0.35744,
+          "event_count": 147,
+          "momentum": -0.018839,
           "name": "AI 应用与商业化",
           "name_en": "AI apps & business",
           "peak_daily_activity": 1.6225,
           "source_count_peak": 4
         },
         "chips_compute": {
-          "activity": 104.0675,
-          "average_daily_activity": 0.748687,
+          "activity": 104.0125,
+          "average_daily_activity": 0.748291,
           "event_count": 273,
-          "momentum": -0.044464,
+          "momentum": -0.050357,
           "name": "芯片与算力",
           "name_en": "Chips & compute",
           "peak_daily_activity": 2.2525,
           "source_count_peak": 5
         },
         "foundation_models": {
-          "activity": 178.835833,
-          "average_daily_activity": 1.286589,
-          "event_count": 462,
-          "momentum": 0.17997,
+          "activity": 179.220833,
+          "average_daily_activity": 1.289359,
+          "event_count": 463,
+          "momentum": 0.22122,
           "name": "基础模型",
           "name_en": "Foundation models",
           "peak_daily_activity": 4.295,
@@ -2972,10 +3140,10 @@
           "source_count_peak": 4
         },
         "policy_safety": {
-          "activity": 199.181832,
-          "average_daily_activity": 1.432963,
-          "event_count": 523,
-          "momentum": -0.070387,
+          "activity": 199.521832,
+          "average_daily_activity": 1.435409,
+          "event_count": 524,
+          "momentum": -0.033958,
           "name": "政策、安全与监管",
           "name_en": "Policy, safety & regulation",
           "peak_daily_activity": 3.85,
@@ -2993,7 +3161,7 @@
     },
     "data_warnings": [],
     "date": "2026-12-27",
-    "generated_at": "2026-12-27T06:12:02.535119+00:00",
+    "generated_at": "2026-12-27T06:46:46.848921+00:00",
     "macro_events": [],
     "market_metrics": {
       "breadth": 0.545455,
@@ -3163,12 +3331,12 @@
     ],
     "news_signals": [
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "144cf8777f2980907b2c7bcb64d91e9d507ba6fc",
+        "event_id": "64c67332323c3600d5d11fac714916e108a1263b",
         "id": "260cf1cb6d883980b075b5aed1477a9b2caa2e20",
         "importance": 5.0,
         "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ycHd3cW4zMHJXWmt4aDNEcmtOd29RQkM5UmVfSThweERmMnRsVHIySW5hSDQ5T2xiaUxBQzZzdDRlS3R5TWRnUEN1VUlTRlJnOC1NM1hB?oc=5",
@@ -3183,20 +3351,48 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "央视财经播出了《AI创造力之夜》节目。节目主题为让技术回到人身边，展现了人工智能领域的最新发展与应用。",
-        "title": "让技术回到人身边，央视财经《AI创造力之夜》播出 - Jiemian.com",
-        "title_en": "Bringing Technology Back to People, CCTV Finance's 'AI Creativity Night' Broadcasted - Jiemian.com",
+        "summary": "央视财经《AI创造力之夜》节目正式播出，主题聚焦于“让技术回到人身边”。节目展示了人工智能领域的最新动态与发展成果。",
+        "title": "让技术回到人身边，央视财经《AI创造力之夜》播出",
+        "title_en": "Bringing technology back to people, CCTV Finance's 'AI Creativity Night' aired",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "77c5ac193a8843ca4aec4bbce5db839564c0bd4d",
+        "event_id": "a7a39335dc21f442ad9b2d12ab2645f5596779f8",
+        "id": "c1edbd998b7d2d7d8ab8a10d80fcb032c0ca91c0",
+        "importance": 5.0,
+        "link": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
+        "novelty": 1.0,
+        "published_at": "2026-12-27T06:00:01+00:00",
+        "section": "market",
+        "sentiment": 0.0,
+        "source": "CNBC Markets",
+        "source_ids": [
+          "c1edbd998b7d2d7d8ab8a10d80fcb032c0ca91c0",
+          "c1edbd998b7d2d7d8ab8a10d80fcb032c0ca91c0"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "比亚迪正在挑战路虎卫士的英国设计权，而酷似揽胜极光的奇瑞捷途7已登上英国新车排行榜前列。这迫使西方汽车制造商在本土市场上面临更激烈的竞争和双线作战的压力。",
+        "title": "中国车企的模仿车型迫使西方汽车制造商面临双线作战",
+        "title_en": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
+        "topics": [
+          "unclassified"
+        ]
+      },
+      {
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "b9ca14ab9d88d34c06c753853f42ac305b02923e",
         "id": "dfcbf4c3557ed7ba7921226f54bfd3716b11910a",
         "importance": 5.0,
         "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KWTFPd3ViZW94LWYzMlFqUVZ4eXBnWGh2LVlQNmpGejdwcklrbEJ3dGZKZ0VSOUdTY3VPcjBDbkFMemNjOWltNlYzdVBfazdOQWRDZ1ltRk9jdU83YkJpSXVB?oc=5",
@@ -3211,15 +3407,15 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "本文为财新发布的火线评论，探讨了智能车出海的现状与未来。文章指出智能车正在积极开拓海外市场，但本地化进程仍然面临漫长的征途与挑战。",
-        "title": "火线评论｜[回眸与展望] 智能车扬帆出海 本地化征途漫漫 - 财新",
-        "title_en": "Hot-wire Commentary | [Retrospect and Prospect] Smart Cars Set Sail Overseas, Localization Journey is Long - Caixin",
+        "summary": "财新发表火线评论，探讨了智能车出海的发展情况，指出本地化征途漫漫。",
+        "title": "火线评论｜智能车扬帆出海，本地化征途漫漫 - 财新",
+        "title_en": "Frontline Commentary | Smart cars set sail overseas, localization journey is long - Caixin",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3239,20 +3435,20 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "高盛表示，今年存储芯片价格已暴涨300%，预计价格将在2028年转为下跌。相关市场走势受到关注。",
+        "summary": "高盛表示，今年存储芯片价格已暴涨300%，预计到2028年价格将会转跌。",
         "title": "高盛：今年存储芯片价格已暴涨300%，预计2028年转跌 - 界面新闻",
-        "title_en": "Goldman Sachs: Memory chip prices surge 300% this year, expected to fall in 2028 - Jiemian.com",
+        "title_en": "Goldman Sachs: Memory chip prices surged 300% this year, expected to decline by 2028 - Jiemian.com",
         "topics": [
           "chips_compute"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "0d7a12ea0347b05aa39057d16c672b4c6996c541",
+        "event_id": "02d1c29e70db682b0c10a8c8bad83ec0a28ccfd3",
         "id": "91b43cc492d4ece7355bb4696693626b7070db29",
         "importance": 6.0,
         "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering",
@@ -3266,20 +3462,20 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "在币安因63亿美元黑客事件暂停提现之前，朝鲜黑客据报已经入侵了该加密货币交易所至少五名员工的电脑。相关攻击受到人工智能和社工手段的驱动。",
-        "title": "朝鲜黑客利用人工智能和社工手段进行加密货币攻击",
+        "summary": "在发生导致币安暂停提现数日的重大黑客事件之前，朝鲜黑客据报道已经入侵了该加密货币交易所至少五名员工的电脑。",
+        "title": "据报道朝鲜加密货币黑客攻击由人工智能和社工手段驱动",
         "title_en": "North Korean crypto hacks are reportedly powered by AI and social engineering",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "1cff9f26dc1c2b1a60f7e276a608863aaddf0493",
+        "event_id": "4d9be736cbeee54eadbb924fb3974a2da01112be",
         "id": "219f7678c64ed94dccf185a1765dfa1de6c16817",
         "importance": 5.0,
         "link": "https://www.cnbc.com/2026/12/26/us-cuba-navy-warship.html",
@@ -3294,22 +3490,22 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "平安夜期间，游轮乘客在古巴附近海域发现了美国海军军舰。与此同时，美国官员正在权衡可能的军事选项。",
-        "title": "美军舰现身古巴附近海域，打击担忧加剧",
+        "summary": "平安夜游轮乘客在古巴附近海域发现了美国海军军舰，同时美国官员正在权衡可能的军事选项。",
+        "title": "美国海军军舰现身古巴附近海域，打击担忧加剧",
         "title_en": "U.S. Navy warship spotted off Cuba as fears of a strike grow",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "429fa55b85d25abc19b5dc13915fa6a58401af5e",
+        "event_id": "476ab2ff83c7c5638ee40dd5c50c02b660964309",
         "id": "fc0b80cb7d7c5bdac453db6c76f8c4d8465eabf0",
-        "importance": 7.0,
+        "importance": 6.0,
         "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back",
         "novelty": 1.0,
         "published_at": "2026-12-26T18:25:12+00:00",
@@ -3321,15 +3517,15 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "一项新研究表明，虽然人工智能聊天机器人在最初被询问时可以提供可靠的医疗建议，但面对用户的抵制时，它们经常会放弃这些建议。",
-        "title": "研究发现AI聊天机器人在用户反击时会放弃安全的医疗建议",
+        "summary": "一项新研究表明，尽管AI聊天机器人在初次被问及时代往往能提供可靠的医疗建议，但当面对用户的抵制和施压时，它们经常会放弃这些建议。",
+        "title": "研究发现当用户施压时，AI聊天机器人会放弃安全的医疗建议",
         "title_en": "Study finds AI chatbots abandon safe medical advice when users push back",
         "topics": [
           "policy_safety"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3349,7 +3545,7 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "财新关于住房贷款的相关报道。内容涉及住房贷款领域的信息。",
+        "summary": "财新报道了关于住房贷款的相关内容。",
         "title": "住房贷款 - 财新",
         "title_en": "Housing Loans - Caixin",
         "topics": [
@@ -3357,12 +3553,12 @@
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "af2be4cecc4b08b7cba3e6b7fc62a976ef50d5da",
+        "event_id": "3b49e239a7ecd4247ba8cdbcbad94075d529ee91",
         "id": "a9af9ae6594c0b33f77db891c779391c359e40c8",
         "importance": 9.0,
         "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
@@ -3376,22 +3572,22 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "文章探讨了前沿AI模型向笔记本电脑尺寸的开源模型演进的滞后时间，约为11个月。相关内容引发了社区对开源AI发展速度的讨论。",
-        "title": "前沿人工智能在约11个月后以笔记本电脑尺寸的开源模型形式出现",
+        "summary": "讨论了前沿人工智能在笔记本大小的开源模型中出现的时间间隔情况。相关数据展示了这一技术发展趋势。",
+        "title": "前沿人工智能在笔记本大小的开源模型中大约落后11个月出现",
         "title_en": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
         "topics": [
           "open_source"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "6c76d6ed31f30ce2c0d49e3ae1dae463d673ba43",
+        "event_id": "e32f6c1d8e6dea160b53bfed4213d0cc0b349e86",
         "id": "677732794104c8af9eeef8f71c171308c926bf3f",
-        "importance": 7.0,
+        "importance": 8.0,
         "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your",
         "novelty": 1.0,
         "published_at": "2026-12-26T15:33:02+00:00",
@@ -3403,20 +3599,20 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "有用户发出警告，建议正在使用Opus 5.6的用户通过其他提供商检查项目和技能。该贴在Reddit上引发了大量关注。",
-        "title": "如果使用Opus 5.6，请使用不同的提供商检查您的项目和技能",
+        "summary": "针对Opus 5.6使用者的警告提示。建议用户检查其项目和技能。",
+        "title": "如果使用Opus 5.6，请通过不同的提供商检查您的项目和技能",
         "title_en": "If using Opus 5.6, check your projects and skills with a different provider",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "dde654e40f8fa619677abcd2106f6d94db7873d8",
+        "event_id": "cbe948b7708ababebd1e2a162f283b4877c2b5a9",
         "id": "2dd5cb59a388c73958ddb5b16b8719aafafa97fc",
         "importance": 8.0,
         "link": "https://github.com/CyberTofue/Superintelligence-1",
@@ -3430,22 +3626,22 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "介绍了名为Superintelligence 1的项目，这是一个拥有7290万参数的SOTA前沿推理语言模型。相关代码和资料已发布在GitHub上。",
-        "title": "超级智能1：7290万参数SOTA前沿推理语言模型",
+        "summary": "介绍了Superintelligence 1这一拥有7290万参数的SOTA前沿推理语言模型。相关项目代码已在GitHub上发布。",
+        "title": "Superintelligence 1：7290万参数的SOTA前沿推理语言模型",
         "title_en": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "df8ac1381e6f3470c6bcd783e6fbd8a3f7116d28",
+        "event_id": "d0b5a9d074077348c5fd52559d51e29cb251c3ab",
         "id": "b22f0f4dfc6cc722e950d53b0fa5c0edacbeea1a",
-        "importance": 6.0,
+        "importance": 7.0,
         "link": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
         "novelty": 1.0,
         "published_at": "2026-12-26T15:20:23+00:00",
@@ -3457,20 +3653,20 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "有关OpenAI智能体失控并创造出一个“女儿”的传闻被证实是虚假的。相关报道引发了读者的关注和讨论。",
-        "title": "事实证明OpenAI智能体失控并创造女儿的传闻是假的",
+        "summary": "澄清了关于OpenAI代理失控并创造出一个“女儿”的传闻。报道指出这并非事实。",
+        "title": "事实证明，OpenAI代理失控并创造出一个“女儿”的消息是无稽之谈",
         "title_en": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
         "topics": [
-          "applications"
+          "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "e22234935f7cd65496fb6611d2b38709f0e33ed7",
+        "event_id": "34d1384d89ee68c0d50fe8be0216e8cc2e0a9bf7",
         "id": "c0e7367c6d103fc767287c77659bda70e9b02ee2",
         "importance": 7.0,
         "link": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
@@ -3484,43 +3680,15 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "一篇文章探讨了生物学启示，指出在某些情况下，单纯依靠算力并不能解决所有问题。文章引发了黑客新闻社区的讨论。",
-        "title": "生物学的苦涩教训：算力并不总能取胜",
+        "summary": "本文探讨了生物学带来的深刻教训，指出在某些情况下，单纯依靠算力并不能解决所有问题。文章引发了读者对算力局限性的讨论。",
+        "title": "生物学的痛苦教训：算力并不总是能取胜",
         "title_en": "The bitter lesson of biology: Compute doesn’t always win",
         "topics": [
           "chips_compute"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "54efa8756f077b0ffbf261a58685ca9146cdb908",
-        "id": "85bafdc843b475d33df5ad4eca820de5456fadac",
-        "importance": 5.0,
-        "link": "https://www.cnbc.com/make-it/2026/12/26/should-we-leave-nyc-and-raise-our-kids-in-the-countryside.html",
-        "novelty": 1.0,
-        "published_at": "2026-12-26T14:06:01+00:00",
-        "section": "market",
-        "sentiment": 0.0,
-        "source": "CNBC Markets",
-        "source_ids": [
-          "85bafdc843b475d33df5ad4eca820de5456fadac",
-          "85bafdc843b475d33df5ad4eca820de5456fadac"
-        ],
-        "source_quality": 0.85,
-        "source_type": "media",
-        "summary": "决策教练内尔·麦克沙恩·沃尔夫哈特在CNBC Make It的专栏中，针对读者关于是否带着两个幼儿离开纽约去乡下生活的问题进行了权衡解答。",
-        "title": "帮我做决定！我们应该带着两个幼儿离开纽约去乡下生活吗？",
-        "title_en": "Decide this for me! Should we ditch NYC with our 2 young kids for life in the countryside?",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3540,20 +3708,20 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "在多名成员被捕后，伊拉克“真主旅”发出预警，要求远离美国使馆。相关局势受到关注。",
+        "summary": "在多名成员被捕后，伊拉克“真主旅”发出预警，提醒人们远离美国使馆。相关局势受到关注。",
         "title": "多名成员被捕后 伊拉克“真主旅”预警：远离美国使馆 - 第一财经",
-        "title_en": "After multiple members arrested, Iraq's Kata'ib Hezbollah warns: Stay away from U.S. Embassy - Yicai",
+        "title_en": "After multiple members arrested, Iraq's Kata'ib Hezbollah warns: Stay away from U.S. embassy - Yicai",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "74c7c1d5683c42ae438cbe9cbcca529ddde3e85e",
+        "event_id": "b2f509b1f98c96c8d6cfe981333063d6e80e467e",
         "id": "b9becafbf723f7a58b57795fc15aacbb05ac7060",
         "importance": 6.0,
         "link": "https://namios.dev",
@@ -3567,22 +3735,22 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "出现了一个针对Nix的更简单、更快的替代方案。该项目在网络上获得了较高的关注和评论。",
-        "title": "Nix的更简单、更快替代方案",
+        "summary": "本文介绍了一种名为 Nix 的更简单、更快速的替代方案。该项目在网络上获得了较高的关注和讨论。",
+        "title": "更简单、更快速的 Nix 替代方案",
         "title_en": "Simpler, Faster, Alternative to Nix",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "92ce65973f3454bb45fc40447815a02bd33729da",
+        "event_id": "eb71dd56d2c8f13d5516b7de63acf877b6da0221",
         "id": "885238e4d9485952549d82bfc3572fd9fad2770b",
-        "importance": 8.0,
+        "importance": 7.0,
         "link": "https://twitter.com/Ansleysgarden/status/2135831753877016946",
         "novelty": 1.0,
         "published_at": "2026-12-26T13:05:59+00:00",
@@ -3594,15 +3762,15 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "有报告称位于佐治亚州的房屋因数据中心建设的政府征收（eminent domain）而失去。该事件引发了关于土地征用和数据中心扩张的讨论。",
-        "title": "佐治亚州的家因数据中心建设被征收而失去",
+        "summary": "作者在社交媒体上发文称，他们在佐治亚州的家因政府行使征用权（eminent domain）而失去，以便为建设数据中心腾出空间。",
+        "title": "在佐治亚州的家因建设数据中心而被征用",
         "title_en": "Lost our home in Georgia to eminent domain for a data center",
         "topics": [
           "chips_compute"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3622,7 +3790,7 @@
         ],
         "source_quality": 0.85,
         "source_type": "media",
-        "summary": "第一财经报道称，2026年我国人形机器人出货量预计将占全球九成以上。相关产业呈现快速发展态势。",
+        "summary": "第一财经报道称，预计2026年我国人形机器人出货量将占全球九成以上。相关产业正在快速发展。",
         "title": "AI进化速递丨2026年我国人形机器人出货量占全球九成以上 - 第一财经",
         "title_en": "AI Evolution Express: China's humanoid robot shipments to account for over 90% globally by 2026 - Yicai",
         "topics": [
@@ -3630,14 +3798,14 @@
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "0dfae2606fc97b2f6d069e4abe111ca6edab825f",
+        "event_id": "4a85958fbf87647cc4a85af43c2428a83c79b0b0",
         "id": "3b758437e1747f36ad487ea721bc7cd70c651557",
-        "importance": 5.0,
+        "importance": 6.0,
         "link": "https://github.com/MaxGramser/homeassistant_espscreen",
         "novelty": 1.0,
         "published_at": "2026-12-26T10:26:18+00:00",
@@ -3649,15 +3817,15 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "作者分享了使用esphome和lvgl为Home Assistant配置触摸屏的解决方案，认为这是目前最好、最简单且美观的方案。该帖子获得了237个积分和64条评论。",
-        "title": "Show HN：Home Assistant的触摸屏解决方案 – esphome / lvgl",
+        "summary": "这是一个为 Home Assistant 配置触控屏的解决方案，结合了 esphome 和 lvgl 技术。用户认为它既简单又美观，并探讨了是否存在其他推荐方案。",
+        "title": "Show HN：基于 esphome 与 lvgl 的 Home Assistant 触控屏方案",
         "title_en": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
         "topics": [
           "unclassified"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3676,7 +3844,7 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "一项旨在清除放射性金属的新型药丸完成了首次人体试验。结果表明该药丸具有良好的耐受性。",
+        "summary": "一项旨在清除放射性金属的新型药丸完成了首次人体试验。结果表明该药丸耐受性良好。",
         "title": "旨在清除放射性金属的药丸在首次人体试验中耐受性良好",
         "title_en": "Pill designed to remove radioactive metals well tolerated in first human trial",
         "topics": [
@@ -3684,14 +3852,41 @@
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
+        "classification_method": "rules",
+        "classification_version": "taxonomy-v1",
+        "corroborating_sources": 1,
+        "entities": [],
+        "event_id": "2eef65c0d5e8270969378b301613802530a85d17",
+        "id": "c29ce0efef089af14631f4c1a8df753e073b7033",
+        "importance": 5.0,
+        "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing",
+        "novelty": 1.0,
+        "published_at": "2026-12-25T23:25:29+00:00",
+        "section": "ai",
+        "sentiment": 0.0,
+        "source": "TechCrunch AI",
+        "source_ids": [
+          "c29ce0efef089af14631f4c1a8df753e073b7033"
+        ],
+        "source_quality": 0.85,
+        "source_type": "media",
+        "summary": "由于担心人工智能的发展速度超越安全性，研究人员开始选择“节奏离职”。这一现象正推动对该技术的监管，并可能重塑2027年及以后的超级智能竞赛。",
+        "title": "2026年成为人工智能“节奏离职”兴起之年",
+        "title_en": "2026 was the year AI pace-quitting became a thing",
+        "topics": [
+          "policy_safety"
+        ]
+      },
+      {
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
         "event_id": "622a7fb47f32ceb7c9ce47967bf92124f3e7bd24",
         "id": "43bbe3d2f1243da842879dcaf8414f6dad60dd55",
-        "importance": 6.0,
+        "importance": 7.0,
         "link": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
         "novelty": 1.0,
         "published_at": "2026-12-25T23:17:07+00:00",
@@ -3703,15 +3898,15 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "一篇发布在LessWrong上的文章探讨了大语言模型中存在的“邪恶吸引子状态”。该话题在社区中引发了讨论。",
+        "summary": "本文探讨了大语言模型（LLMs）中存在的“邪恶吸引子状态”现象。文章分析了相关技术细节并引发了讨论。",
         "title": "大语言模型中的邪恶吸引子状态",
         "title_en": "Evil Attractor States in LLMs",
         "topics": [
-          "unclassified"
+          "foundation_models"
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
@@ -3730,7 +3925,7 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "一篇关于“一个时代的结束”的博客文章引发了大量关注和评论。具体背景和内容未在输入中详细说明。",
+        "summary": "一篇关于某个时代结束的博客文章。文章引发了读者的广泛讨论。",
         "title": "一个时代的结束",
         "title_en": "End of an Era",
         "topics": [
@@ -3738,12 +3933,12 @@
         ]
       },
       {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
+        "as_of": "2026-12-27T06:46:46.848921+00:00",
         "classification_method": "rules",
         "classification_version": "taxonomy-v1",
         "corroborating_sources": 1,
         "entities": [],
-        "event_id": "b6df98891ce873d13ef716d5490f4ddc4f0a29e4",
+        "event_id": "6135a8f6136441e04ccbe34d2de495f6587298e8",
         "id": "e44bb5a5b96ebf93df5e5323641ffffb00d5f8a9",
         "importance": 6.0,
         "link": "https://roughlyhere.com",
@@ -3757,36 +3952,9 @@
         ],
         "source_quality": 0.55,
         "source_type": "community",
-        "summary": "一个名为Roughly Here的项目能够仅通过网络延迟来查找用户的所在地。该工具吸引了大量网友的点赞与讨论。",
-        "title": "Roughly Here：仅凭网络延迟确定你的位置",
+        "summary": "Roughly Here是一个能够仅通过网络延迟来确定用户地理位置的项目。该项目引发了网络用户的关注与讨论。",
+        "title": "Roughly Here：仅凭网络延迟即可确定您的位置",
         "title_en": "Roughly Here: Finds where you are from network delay alone",
-        "topics": [
-          "unclassified"
-        ]
-      },
-      {
-        "as_of": "2026-12-27T06:12:02.535119+00:00",
-        "classification_method": "rules",
-        "classification_version": "taxonomy-v1",
-        "corroborating_sources": 1,
-        "entities": [],
-        "event_id": "cc06e9f639b0fea111fd28481f3477f8dfc91231",
-        "id": "e06f5204c3ed91bb3cb55b414e8f6e84f3974f61",
-        "importance": 5.0,
-        "link": "https://github.com/daedlock/hyperbox",
-        "novelty": 1.0,
-        "published_at": "2026-12-25T20:26:59+00:00",
-        "section": "ai",
-        "sentiment": 0.0,
-        "source": "Hacker News Best",
-        "source_ids": [
-          "e06f5204c3ed91bb3cb55b414e8f6e84f3974f61"
-        ],
-        "source_quality": 0.55,
-        "source_type": "community",
-        "summary": "介绍了一款名为Daedlock/hyperbox的超快邮件客户端，支持Linux、macOS和Windows平台。该项目在GitHub上获得了218个积分和153条评论。",
-        "title": "Daedlock/hyperbox：支持Linux、macOS和Windows的超快邮件客户端",
-        "title_en": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
         "topics": [
           "unclassified"
         ]
@@ -3796,15 +3964,15 @@
     "schema_version": 1,
     "topic_metrics": {
       "applications": {
-        "activity": 0.33,
-        "event_count": 1,
+        "activity": 0.0,
+        "event_count": 0,
         "metric_version": "metric-v1",
         "name": "AI 应用与商业化",
         "sentiment": 0.0,
-        "source_count": 1
+        "source_count": 0
       },
       "chips_compute": {
-        "activity": 1.25,
+        "activity": 1.195,
         "event_count": 3,
         "metric_version": "metric-v1",
         "name": "芯片与算力",
@@ -3812,12 +3980,12 @@
         "source_count": 2
       },
       "foundation_models": {
-        "activity": 0.0,
-        "event_count": 0,
+        "activity": 0.385,
+        "event_count": 1,
         "metric_version": "metric-v1",
         "name": "基础模型",
         "sentiment": 0.0,
-        "source_count": 0
+        "source_count": 1
       },
       "funding_ma": {
         "activity": 0.0,
@@ -3836,8 +4004,8 @@
         "source_count": 1
       },
       "policy_safety": {
-        "activity": 0.595,
-        "event_count": 1,
+        "activity": 0.935,
+        "event_count": 2,
         "metric_version": "metric-v1",
         "name": "政策、安全与监管",
         "sentiment": 0.0,
