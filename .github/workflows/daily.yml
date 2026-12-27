@@ -102,7 +102,15 @@ jobs:
             echo "::error::GEMINI_API_KEY secret 未配置！请到 Settings -> Secrets and variables -> Actions -> Repository secrets 添加，名称必须为 GEMINI_API_KEY"
             exit 1
           fi
-          echo "API key 已配置 (长度: ${#GEMINI_API_KEY})"
+          # 先确认 key 有效再抓取：无效时停在这里，避免用 RSS 原文覆盖已有日报。只查询模型列表，不生成内容
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 \
+            -H "Authorization: Bearer $GEMINI_API_KEY" \
+            https://generativelanguage.googleapis.com/v1beta/openai/models || true)
+          case "$code" in
+            200) echo "API key 有效" ;;
+            400|401|403) echo "::error::GEMINI_API_KEY 无效（HTTP $code），请重新粘贴 secret"; exit 1 ;;
+            *) echo "::warning::暂时无法验证 GEMINI_API_KEY（HTTP $code），继续运行" ;;
+          esac
 
       - name: Fetch and summarize news
         if: github.event_name != 'push' || github.actor != 'github-actions[bot]'

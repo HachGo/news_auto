@@ -347,9 +347,9 @@ PROMPT_TMPL = """你是双语新闻编辑。请阅读下面这条新闻（原文
 """
 
 DEEP_PROMPT_TMPL = """你是深度刊物编辑。请将下面这篇长读翻译并写导读，返回 JSON（不要包含其他文字）：
-{{"title_zh": "中文标题", "summary_zh": "中文导读，3-4句话，180字以内，客观精炼，并点明为何值得深入阅读",
+{{"title_zh": "中文标题", "summary_zh": "中文导读，1-4句话，180字以内，客观精炼，直接写文章讲了什么、有哪些具体事实或观点；不写“阅读本文可以……”“文章探讨了……”这类套话",
 "title_en": "English headline; keep the original wording if the source is already English",
-"summary_en": "English blurb, 3-4 sentences, under 90 words, neutral, saying why it is worth reading"}}
+"summary_en": "English blurb, 1-4 sentences, under 90 words, neutral, stating the article's concrete facts or arguments; no filler such as 'this article explores' or 'read this to understand'"}}
 
 英文标题: {title}
 英文内容: {summary}
@@ -375,7 +375,7 @@ BATCH_PROMPT_TMPL = """你是双语新闻编辑。下面有 {count} 条新闻（
 
 SUMMARY_RULES = {
     "short": "中文摘要，2-3句话，120字以内，客观精炼",
-    "deep": "中文导读，3-4句话，180字以内，客观精炼，并点明为何值得深入阅读",
+    "deep": "中文导读，1-4句话，180字以内，客观精炼，直接写文章讲了什么、有哪些具体事实或观点；不写“阅读本文可以……”“文章探讨了……”这类套话",
 }
 
 BATCH_SIZE = 6
@@ -468,7 +468,7 @@ def _batch_prompt(items, style, summary_chars):
     ]
     return BATCH_PROMPT_TMPL.format(
         count=len(items), rule=SUMMARY_RULES[style],
-        rule_en=("English blurb, 3-4 sentences, under 90 words, neutral, saying why it is worth reading"
+        rule_en=("English blurb, 1-4 sentences, under 90 words, neutral, stating the article's concrete facts or arguments; no filler such as 'this article explores' or 'read this to understand'"
                  if style == "deep" else "English summary, 2-3 sentences, under 60 words, neutral and concise"),
         blocks="\n\n".join(blocks))
 
