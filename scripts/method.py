@@ -13,13 +13,13 @@ from lab import load_trackers
 from ledger import charter, resolve as ledger_resolve
 from ideas import FETCH_LIMIT as IDEA_FETCH_LIMIT, HALF_LIFE_DAYS as IDEA_HALF_LIFE, SITE_BOOST as IDEA_BOOST
 from ideas import SOURCE_MODULES as IDEA_SOURCES, WEIGHTS as IDEA_WEIGHTS
+from llm import LLM_MODELS
 from common import (
     atomic_write_text,
     category_en,
     SCORE_BANDS,
     RANK_RULES,
     HIGHLIGHT_SCORE,
-    DEEPSEEK_MODEL,
     load_config,
 )
 
@@ -198,7 +198,7 @@ def build_rules(config):
         ]),
         section("analyze", [3, 5], "分析", "Analyze", "评分、趋势与预测", "Scoring, trends and forecasts", [
             group("内容分析", "Content analysis", [
-                _row("模型", "Model", _pair(DEEPSEEK_MODEL, DEEPSEEK_MODEL)),
+                _row("模型", "Model", _pair(" → ".join(LLM_MODELS), " → ".join(LLM_MODELS))),
                 _row("重要性评分", "Importance bands", kind="list", chips=[{"label": _pair(b, b), "desc": _pair(d, SCORE_BANDS_EN[b])} for b, d in SCORE_BANDS]),
                 _row("排序规则", "Ranking rules", kind="list", chips=[{"label": _pair(str(i + 1), str(i + 1)), "desc": _pair(r, RANK_RULES_EN[i])} for i, r in enumerate(RANK_RULES)]),
                 _row("重点门槛", "Highlight threshold", _pair(f"≥ {HIGHLIGHT_SCORE}", f"≥ {HIGHLIGHT_SCORE}")),

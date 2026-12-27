@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from common import DEEPSEEK_MODEL, atomic_write_text
+from common import atomic_write_text, chat_json
 
 PROMPT = """你是数据新闻编辑。下面每个话题在今天的报道量明显高于近 30 天基线。
 请只依据每个话题下给出的标题，用一两句话说明它为什么在上升；不要加入标题之外的事实、数字或推测。
@@ -45,11 +45,7 @@ def explain(client, entries):
     prompt = PROMPT.format(topics="\n\n".join(blocks))
     ids = {entry["id"] for entry in entries}
     try:
-        response = client.chat.completions.create(
-            model=DEEPSEEK_MODEL, messages=[{"role": "user", "content": prompt}],
-            response_format={"type": "json_object"}, max_tokens=4000, timeout=120,
-        )
-        data = json.loads(response.choices[0].message.content)
+        data = json.loads(chat_json(client, prompt, 4000))
     except Exception as exc:
         print(f"[warn] 趋势解释生成失败: {exc}", file=sys.stderr)
         return {}

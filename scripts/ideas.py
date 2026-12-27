@@ -18,7 +18,7 @@ from pathlib import Path
 
 from cluster import _text, cosine, tfidf_vectors
 from common import (
-    CST, DEEPSEEK_MODEL, atomic_write_text, has_cjk, is_blocked,
+    CST, atomic_write_text, chat_json, has_cjk, is_blocked,
 )
 from sources.ideas import github, hackaday, show_hn, sspai, v2ex
 
@@ -170,11 +170,7 @@ def _note(entry, batch):
 def _chat_json(client, prompt, retries=1):
     for attempt in range(retries + 1):
         try:
-            response = client.chat.completions.create(
-                model=DEEPSEEK_MODEL, messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"}, max_tokens=8000, timeout=180,
-            )
-            data = json.loads(response.choices[0].message.content)
+            data = json.loads(chat_json(client, prompt, 8000, timeout=180))
             if isinstance(data, dict):
                 return data
         except Exception as exc:

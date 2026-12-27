@@ -123,7 +123,7 @@ class FakeClient:
         self.completions = self
 
     def create(self, **kw):
-        self.prompts.append(kw["messages"][0]["content"])
+        self.prompts.append(kw["messages"][-1]["content"])
         msg = type("M", (), {"content": self.content})
         return type("R", (), {"choices": [type("C", (), {"message": msg, "finish_reason": "stop"})]})
 

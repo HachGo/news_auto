@@ -63,7 +63,7 @@ def test_apec_reaches_llm_ranking_and_can_be_highlighted(tmp_path, monkeypatch, 
 
     assert result["items"][0]["score"] == 9
     assert "【重点】" in result["path"].read_text(encoding="utf-8")
-    prompt = client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+    prompt = client.chat.completions.create.call_args.kwargs["messages"][-1]["content"]
     assert entry["title"] in prompt
     assert "分数给 1 分并跳过" not in prompt
 
